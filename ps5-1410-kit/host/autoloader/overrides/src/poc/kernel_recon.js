@@ -69,7 +69,6 @@ function krecon_build_requests() {
   krecon_req(SYSCALL.is_in_sandbox, [], { kind: 'val', name: 'sandbox' });
 
 // fw via kern.sdk_version: translate then read
-// fw via kern.sdk_version: translate then read
   const fw_name = krecon_string_arg('kern.sdk_version');
   const fw_mib = malloc(8);
   const fw_xlen = malloc(8);
@@ -87,14 +86,16 @@ function krecon_build_requests() {
   krecon_read([1, 3], 8, { kind: 'u32', name: 'osrevision' });
   krecon_read([1, 21], 16, { kind: 'hex', name: 'boottime' });
 
-  // top-level sysctl map
-  for (let node = 0; node < KRECON_TOPLEVEL; node++) krecon_probe([node], 'top' + node);
+  // top-level map (L2: slots -> taxonomy)
 
-// CTL_KERN map (k=22/23/32 -> L1 rung)
-  for (let k = 1; k <= KRECON_KERNSUB; k++) if (k !== 22 && k !== 23 && k !== 32) krecon_probe([1, k], 'kern' + k);
+// CTL_KERN map (L2: permitted + L1 slots)
+  for (let k = 1; k <= KRECON_KERNSUB; k++) if (k === 1 || k === 2 || k === 3 || k === 4 || k === 10 || k === 20 || k === 21 || k === 24 || k === 22 || k === 23 || k === 32) krecon_probe([1, k], 'kern' + k);
 
-// KERN_PROC subnode map vs pid 0
-  for (let x = 0; x < KRECON_PROCSUB; x++) krecon_probe([1, 14, x, 0], 'proc' + x);
+// KERN_PROC subnode map vs pid 0 (L2: keep 5)
+  for (let x = 0; x < 5; x++) krecon_probe([1, 14, x, 0], 'proc' + x);
+  // L2 rung: A3 taxonomy
+  for (let h = 0; h <= 30; h++) krecon_probe([6, h], 'hw' + h);
+  for (let n = 0; n <= 40; n++) krecon_probe([4, n], 'net' + n);
 
 // KERN_PROC_ALL
   const procall_buf = krecon_read([1, 14, 0], 0x1000, { kind: 'hex', name: 'procall' });
@@ -102,7 +103,7 @@ function krecon_build_requests() {
 // swapper kinfo_proc
   const kinfo_buf = krecon_read([1, 14, 1, 0], 0x600, { kind: 'hex', name: 'kinfo0' });
 
-  // L0 rung: guard + kldstat x2 (absent: LETHAL.md)
+  // L0 rung: guard + kldstat x2
   const stat_a = procall_buf; // 0x814 @+0; procall line now shows its head
   const stat_b = kinfo_buf + 0x60; // ends +0x874; kinfo report stays clean
   const act_buf = kinfo_buf + 0x990; // sigaction in free arena (past L1 masks)
@@ -114,8 +115,9 @@ function krecon_build_requests() {
   krecon_req(SYSCALL.sigaction, [12, act_buf, 0], { kind: 'val', name: '' });
   krecon_req(0x134, [1, stat_a, 0], { kind: 'hex', name: '', buf: stat_a + 0x400, len: 0x20 });
   krecon_req(0x134, [0, stat_b, 0], { kind: 'hex', name: '', buf: stat_b + 0x400, len: 0x20 });
-  // L1 rung: cpuset A/B + rtprio (errnos resolve numerics)
-  // three slots; masks in free arena; metas name='' identified by order
+
+  // L1 rung: cpuset A/B + rtprio (TDZ fix:
+  // after kinfo_buf decl)
   const mask_a = kinfo_buf + 0x880;
   const mask_b = kinfo_buf + 0x900;
   const rtp_buf = kinfo_buf + 0x980;
@@ -229,5 +231,4 @@ function recon_report() {
   flush_beacons();
 }
 //#endregion
-//                                                        
-//                                                                                                                                                                                                                                                                                                                        
+//                                                                                                                                                                                                                                                                                                                                 

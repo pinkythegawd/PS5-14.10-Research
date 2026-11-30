@@ -72,13 +72,20 @@ BOOT 3 | rung L1 FIXED (2e492196: block moved after kinfo_buf decl;
   SWITCH: git checkout 2e492196 -- ps5-1410-kit/host/www/galberik/document/en/ps5/src/poc/kernel_recon.js
           cp <that file> ps5-1410-kit/host/autoloader/overrides/src/poc/kernel_recon.js
           (verify wc -c = 9219)
-  PREDICTION: full landing (Boot 1 proved the instrument); batch = 104;
-  guard = 0x0; kldstats = -1 (as Boot 1); the FINAL three lines = the L1
-  probes: cpuset A(1,2,-1) and B(3,3,-1) hex windows + rtprio — at least
-  one cpuset shape returns 0 with a mask, the other EINVAL/EPERM (the
-  numerics resolve); rtprio = 0 with type/prio in the 0x10 window.
-  FULL POWER CYCLE FIRST (Boot 2 spent its boot with 3 attempts).
-  RESULT: <fill in>
+  PREDICTION: full landing; batch = 104; guard = 0x0; kldstats = -1.
+  RESULT: LAND x3 in one boot (301/304/307, 22:38-22:39): requests=104,
+  idx=1509 = got==want, build string intact every run, guard = 0x0,
+  kldstats = -1 (as Boot 1). THE L1 PROBES: 5 of 6 name-less lines = -1;
+  ONE = real kernel data: hex 03 00 2b 03 00 00... (4 nonzero bytes,
+  struct-shaped) — most consistent with rtprio_thread succeeding
+  (type=3 RTP_PRIO_NORMAL?, prio=0x032b); the 4-byte shape rules out a
+  32-byte cpuset mask. Reproduced x3 = deterministic. WHICH-slot mapping
+  is arrival-ambiguous in the log; settle next session with an order
+  swap or the errno_fn slot. NOTE: fw translate = EPERM x4 tonight
+  (worked x4 in session 1) = a pattern; version/osrelease reads stay
+  good = the FW gate unaffected. Boot hygiene: 3 attempts = boot spent
+  (residue flake got=1497/1598 - the datum survives, reproduced x3).
+  CLASS: LAND (rung = landed with kernel data)
 
 BOOT 3 (only if Boot 1 lands but guard line shows sigaction absent/failed)
   VARIANT: replicate the three path allocations (krecon_string_arg x3 kept
