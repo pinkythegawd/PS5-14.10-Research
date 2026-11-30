@@ -121,6 +121,21 @@ BOOT 6 | rung v6a = GATE ZERO (8296eb48)  <- NEXT BOOT
   (hypothesis c strengthened); a value = the translate is ok and the READ
   = permission-blocked (a new datum). (4) the hex windows = SELF-LABELED
   (the first 4 bytes = the slot id on failed probes).
+  RESULT: NOT CLEANLY MEASURED. 4 attempts (349/350/353/356): the first
+  two = 23:02 = BEFORE the v6a sync (~23:05) = the OLD file (the report =
+  v5 metas: no fwT/discriminator/errno_fn; requests=107 matched because
+  v5 is also 107). The last two = post-sync but spent-boot: the report
+  degraded to 9 lines, the v6a additions present but unmeasurable.
+  SURVIVING DATUM: the rtprio window across boots = 811 / 774 / 770 =
+  THREE DISTINCT VALUES = a live dynamic thread-priority readback
+  (constant within a webview, varying per boot) = the read is REAL.
+  Boot hygiene: 4 attempts = boot spent.
+  CLASS: PARTIAL (the v6a rung needs a redo)
+BOOT 6-REDO | rung v6a AGAIN (the tree = unchanged, still synced)  <- NEXT BOOT
+  Prediction: full landing; batch = 107; the discriminator = THE headline
+  (ENOENT=2 => rax=-errno confirmed, all |ret| = true errnos; -1 => the
+  cell-only regime); the errno_fn slot = 0x100xxxxxx; the fw translate
+  ret = visible; the hex windows = self-labeled. ONE ATTEMPT ONLY.
   BOOT 7 = v6b P0 (75cadbe0, staged): socket x2, open x2, pipe, kqueue =
   the capability matrix. FULL POWER CYCLE FIRST.
 BOOT 6 (candidate) | rung v6 = the A3 VALUES PASS (two-pass design)
