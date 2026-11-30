@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>PS5 14.10 - WebKit Entry</title>
+<style>
+  html,body{background:#000;color:#0f0;font:14px monospace;margin:0;padding:10px}
+  a{color:#0f0} h1{font-size:16px} h2{font-size:14px;color:#ff0}
+  button{background:#020;color:#0f0;border:1px solid #0f0;font:14px monospace;padding:8px 14px;margin:4px;cursor:pointer}
+  button:hover{background:#040}
+  #log{white-space:pre-wrap;border-top:1px solid #050;margin-top:8px;padding-top:8px;font-size:12px;max-height:55vh;overflow-y:auto}
+  .probe{display:block;margin:2px 0;font-size:12px}
+</style>
+</head>
+<body>
+<h1>PS5 14.10 WebKit Exploit Host</h1>
+<p>UA: <script>document.write(navigator.userAgent)</script></p>
+<h2>Exploit</h2>
+<button onclick="runExploit()">AUTO CHAIN: sweep → leak → canvas stage (14.10)</button>
+<button onclick="window.PS51410 && window.PS51410.battery(8)">VARIANT BATTERY (8 rounds)</button>
+<button onclick="window.PS51410 && window.PS51410.vtableHunt()">STAGE 4: VTABLE HUNT (slot reclaim)</button>
+<button onclick="runStage5()">STAGE 5: PLATFORM — leak + R/W alias + read oracle (stable)</button>
+<button onclick="location.href='galberik/document/en/ps5/index.html?v='+Date.now()">STAGE 6: GALBERIK USERLAND — full chain: UAF → read → module base → CFI ROP → native calls (Andrew-dll + 0xyg3n + jordyidk + timytookatimber + 5a796d, MIT)</button>
+<button onclick="loadProbes()">LIST ALL PROBES</button>
+<button onclick="document.getElementById('log').textContent=''">CLEAR LOG</button>
+<div id="probeList" style="display:none;max-height:30vh;overflow-y:auto"></div>
+<div id="log"></div>
+<script src="beacon.js?v=10"></script>
+<script src="exploit-1410.js?v=10"></script>
+<script>
+function runExploit(){
+  log('=== STAGE 1 start: ' + new Date().toISOString() + ' ===');
+  log('UA: ' + navigator.userAgent);
+  window.PS51410.runStage1();
+}
+function runStage5(){
+  log('[stage5] loading fonts.check oracle read walk (arbitrary read + VP hunt)');
+  // p5-oracle needs its own <pre id=out> log element
+  var out = document.getElementById('out');
+  if (!out) {
+    out = document.createElement('pre');
+    out.id = 'out';
+    out.style.cssText = 'color:#0f0;background:#000;font:12px monospace;padding:6px;white-space:pre-wrap;max-height:40vh;overflow:auto';
+    document.body.appendChild(out);
+  }
+  fetch('probes/p5-oracle-test.html?v=57').then(function(r){return r.text();}).then(function(html){
+    var m = html.match(/<script>([\s\S]*?)<\/script>/);
+    if (!m) { log('[stage5] script extraction failed'); return; }
+    log('[stage5] running (CRASH_CLASS: HIGH - a reload just means run it again)');
+    // injected into a completed document: boot start() ourselves
+    var code = m[1] + '\nif (typeof start === "function") setTimeout(function(){ try { start(); } catch(e){ log("[stage5] start error: " + e); } }, 40);';
+    try { (new Function(code))(); }
+    catch (e) { log('[stage5] error: ' + e); }
+  }).catch(function(e){ log('[stage5] fetch failed: ' + e); });
+}
+function loadProbes(){
+  fetch('probes/manifest.json').then(r=>r.json()).then(m=>{
+    var el = document.getElementById('probeList');
+    el.style.display='block';
+    el.innerHTML = m.probes.map(p=>{
+      var href = p.kind==='html' ? 'probes/'+p.file : '#';
+      return '<a class="probe" href="'+href+'">'+p.file+'</a>';
+    }).join('');
+    log('probe manifest: ' + m.count + ' files (HTML auto-run, JS = copy into console/runner)');
+  }).catch(function(e){ log('manifest load failed: ' + e); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- zetaHEN icon - Ziggy PS5 Community (Discord) + MikePinku (pinkythegawd on GitHub) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0518"/>
+      <stop offset="1" stop-color="#1a0b3d"/>
+    </linearGradient>
+    <linearGradient id="zeta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a86bff"/>
+      <stop offset="0.55" stop-color="#6a5cff"/>
+      <stop offset="1" stop-color="#00c2ff"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00c2ff"/>
+      <stop offset="1" stop-color="#a86bff"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- rounded dark tile -->
+  <rect x="8" y="8" width="496" height="496" rx="96" fill="url(#bg)" stroke="#3a2a6e" stroke-width="4"/>
+
+  <!-- power/button glow ring (PS5-inspired accent) -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#241a4d" stroke-width="10"/>
+
+  <!-- big zeta glyph -->
+  <text x="256" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+        font-size="300" font-style="italic" font-weight="bold"
+        fill="url(#zeta)" filter="url(#glow)">&#950;</text>
+
+  <!-- hen bar + wordmark -->
+  <rect x="128" y="368" width="256" height="10" rx="5" fill="url(#bar)"/>
+  <text x="256" y="440" text-anchor="middle" font-family="Verdana, Arial, sans-serif"
+        font-size="64" font-weight="bold" letter-spacing="6"
+        fill="#eae6ff">zeta<tspan fill="#00c2ff">HEN</tspan></text>
+
+  <!-- community credit line -->
+  <text x="256" y="480" text-anchor="middle" font-family="Verdana, Arial, sans-serif"
+        font-size="17" fill="#8f86c9">Ziggy PS5 Community &#183; MikePinku</text>
+</svg>

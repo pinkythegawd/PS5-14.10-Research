@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>zetaHEN File Manager</title>
+<style>
+ body{background:#0b0518;color:#eae6ff;font:14px monospace;margin:16px}
+ input,button{background:#1a0b3d;color:#eae6ff;border:1px solid #6a5cff;padding:6px 10px;font:14px monospace}
+ table{width:100%;border-collapse:collapse;margin-top:12px}
+ td{padding:4px 8px;border-bottom:1px solid #241a4d}
+ .dir{color:#00c2ff;cursor:pointer} .up{color:#a86bff;cursor:pointer}
+ #bar{position:fixed;top:0;left:0;height:3px;background:#00c2ff;width:0}
+</style></head>
+<body>
+<h2>zetaHEN File Manager</h2>
+<p>Console IP: <input id="ip" value="10.0.0.96" size="12">
+   <button onclick="load(document.getElementById('path').value)">Open</button></p>
+<p>Path: <input id="path" value="/data/" size="48"></p>
+<div id="bar"></div>
+<table id="files"></table>
+<script>
+/* Talks to the zetaHEN daemon REST API on the console (zeta_filemgr.c):
+ *   GET /zeta/api/list?path=...   returns {"entries":[{"name","size","dir"}]} */
+function esc(s){return encodeURIComponent(s)}
+function up(path){load(path.replace(/[^/]+\/?$/,'') || '/data/')}
+async function load(path){
+  var ip = document.getElementById('ip').value;
+  var bar = document.getElementById('bar'); bar.style.width='40%';
+  var t = document.getElementById('files');
+  t.innerHTML = '<tr><td>loading '+esc(path)+' ...</td></tr>';
+  try{
+    var r = await fetch('http://'+ip+'/zeta/api/list?path='+esc(path));
+    var j = await r.json(); bar.style.width='100%';
+    document.getElementById('path').value = path;
+    var rows = '<tr><th colspan="3"><span class="up" onclick="up(\''+path+'\')">[.. up]</span> '+esc(path)+'</th></tr>';
+    (j.entries||[]).forEach(function(e){
+      var click = e.dir ? 'onclick="load(\''+path+e.name+'/\' )"' : '';
+      rows += '<tr '+click+'><td class="'+(e.dir?'dir':'')+'">'+e.name+'</td><td>'+ (e.dir?'DIR':(e.size||'')) +'</td><td></td></tr>';
+    });
+    t.innerHTML = rows || '<tr><td>(empty)</td></tr>';
+  }catch(e){
+    t.innerHTML = '<tr><td>Cannot reach the zetaHEN daemon at '+esc(ip)+
+      '. Check the console IP, that zetaHEN is running, and that port 9090 (daemon HTTP) is reachable.</td></tr>';
+    bar.style.width='0';
+  }
+}
+load('/data/');
+</script></body></html>

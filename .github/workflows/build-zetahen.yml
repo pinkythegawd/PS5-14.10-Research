@@ -1,0 +1,55 @@
+# zetaHEN cloud builder — builds zetaHEN.bin with the ps5-payload-sdk v0.50
+# (official release zip; no container image dependency)
+name: build-zetahen
+
+on:
+  push:
+    paths: ["ps5-1410-kit/zetaHEN/**"]
+  workflow_dispatch:
+    inputs:
+      fw:
+        description: "Firmware (1410 or 1400)"
+        default: "1410"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        fw: ["1410", "1400"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain (ps5-payload-sdk v0.50)
+        run: |
+          curl -sL https://github.com/ps5-payload-dev/sdk/releases/download/v0.50/ps5-payload-sdk.zip -o sdk.zip
+          unzip -q sdk.zip -d $HOME/sdk
+          SDK=$(dirname $(find $HOME/sdk -name clang -type f | head -1))
+          echo "PS5_PAYLOAD_SDK=$(dirname $SDK)" >> $GITHUB_ENV
+          echo "$(dirname $SDK)/bin" >> $GITHUB_PATH
+
+      - name: Configure + build (fw ${{ matrix.fw }})
+        working-directory: ps5-1410-kit/zetaHEN/source
+        env:
+          PS5_PAYLOAD_SDK: ${{ env.PS5_PAYLOAD_SDK }}
+        run: |
+          ./ps5_cmake.sh ${{ matrix.fw }} || true
+          cmake --build build --parallel
+
+      - name: Collect payload
+        run: |
+          ELF=$(find ps5-1410-kit/zetaHEN/source -name daemon.elf | head -1)
+          if [ -n "$ELF" ]; then
+            cp "$ELF" zetaHEN-${{ matrix.fw }}.bin
+            echo "Built $(du -h zetaHEN-${{ matrix.fw }}.bin)"
+          else
+            echo "::warning::daemon.elf not produced - inspect build log"
+            exit 1
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zetaHEN-${{ matrix.fw }}.bin
+          path: zetaHEN-${{ matrix.fw }}.bin

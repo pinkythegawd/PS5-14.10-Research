@@ -1,0 +1,1745 @@
+{
+ "count": 435,
+ "probes": [
+  {
+   "file": "54g_webkit_kaslr.js",
+   "kind": "js"
+  },
+  {
+   "file": "p142-heap-survive.js",
+   "kind": "js"
+  },
+  {
+   "file": "p146-string-primary.js",
+   "kind": "js"
+  },
+  {
+   "file": "p156-bait-switch.js",
+   "kind": "js"
+  },
+  {
+   "file": "p160-relapse-test.js",
+   "kind": "js"
+  },
+  {
+   "file": "p161-length-window.js",
+   "kind": "js"
+  },
+  {
+   "file": "p162-engine-fingerprint.js",
+   "kind": "js"
+  },
+  {
+   "file": "p163-capability-map.js",
+   "kind": "js"
+  },
+  {
+   "file": "p164-case-control.js",
+   "kind": "js"
+  },
+  {
+   "file": "p164-case-oom.js",
+   "kind": "js"
+  },
+  {
+   "file": "p164-crash-oracle.js",
+   "kind": "js"
+  },
+  {
+   "file": "p166-canvas-reentrant-identity.js",
+   "kind": "js"
+  },
+  {
+   "file": "p166-corpus-runner.js",
+   "kind": "js"
+  },
+  {
+   "file": "p167-popup-controls.js",
+   "kind": "js"
+  },
+  {
+   "file": "p168-popup-depth.js",
+   "kind": "js"
+  },
+  {
+   "file": "p169-tap-popup.js",
+   "kind": "js"
+  },
+  {
+   "file": "p170-stage-ladder.js",
+   "kind": "js"
+  },
+  {
+   "file": "p171-popup-paths.js",
+   "kind": "js"
+  },
+  {
+   "file": "p172-jsc-corpus-runner.js",
+   "kind": "js"
+  },
+  {
+   "file": "p173-poly-proto-oom.js",
+   "kind": "js"
+  },
+  {
+   "file": "p174-regexp-nonbmp-hang.js",
+   "kind": "js"
+  },
+  {
+   "file": "p446-fontface-uaf.js",
+   "kind": "js"
+  },
+  {
+   "file": "p447-fontface-faithful.js",
+   "kind": "js"
+  },
+  {
+   "file": "p448-fontface-localise.js",
+   "kind": "js"
+  },
+  {
+   "file": "p449-fontface-cap.js",
+   "kind": "js"
+  },
+  {
+   "file": "p450-layout-in-getter.js",
+   "kind": "js"
+  },
+  {
+   "file": "p550-canvas-uaf-transform-leak.js",
+   "kind": "js"
+  },
+  {
+   "file": "p551-canvas-uaf-variants.js",
+   "kind": "js"
+  },
+  {
+   "file": "p552-canvas-uaf-desync-exploit.js",
+   "kind": "js"
+  },
+  {
+   "file": "p553-canvas-uaf-write-confirm.js",
+   "kind": "js"
+  },
+  {
+   "file": "p554-canvas-uaf-crosstype-offsetmap.js",
+   "kind": "js"
+  },
+  {
+   "file": "p554b-crosstype-lean.js",
+   "kind": "js"
+  },
+  {
+   "file": "p554c-crosstype-safe.js",
+   "kind": "js"
+  },
+  {
+   "file": "p554d-sametype-deep.js",
+   "kind": "js"
+  },
+  {
+   "file": "p555-reentrancy-timing.js",
+   "kind": "js"
+  },
+  {
+   "file": "p556-rab-offset-race.js",
+   "kind": "js"
+  },
+  {
+   "file": "p558-rab-escalation.js",
+   "kind": "js"
+  },
+  {
+   "file": "p559-rab-oob-values.js",
+   "kind": "js"
+  },
+  {
+   "file": "p560-sort-oob-write.js",
+   "kind": "js"
+  },
+  {
+   "file": "p561-transfer-sort-uaf.js",
+   "kind": "js"
+  },
+  {
+   "file": "p562-double-detach-uaf.js",
+   "kind": "js"
+  },
+  {
+   "file": "p563-canvas-crosstype-reclaim.js",
+   "kind": "js"
+  },
+  {
+   "file": "p563-fontface-reclaim-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p564-fontface-reclaim-template.html",
+   "kind": "html"
+  },
+  {
+   "file": "p565-bmalloc-delta.html",
+   "kind": "html"
+  },
+  {
+   "file": "p565_fontface_self_addr.js",
+   "kind": "js"
+  },
+  {
+   "file": "p566-bmalloc-fullmap.html",
+   "kind": "html"
+  },
+  {
+   "file": "p566_canvas2d_layout.js",
+   "kind": "js"
+  },
+  {
+   "file": "p567-field-sensitivity.html",
+   "kind": "html"
+  },
+  {
+   "file": "p567-vptr-detect.html",
+   "kind": "html"
+  },
+  {
+   "file": "p567_feature_detect.js",
+   "kind": "js"
+  },
+  {
+   "file": "p568-refcount-monitor.html",
+   "kind": "html"
+  },
+  {
+   "file": "p568-walk-path-isolate.html",
+   "kind": "html"
+  },
+  {
+   "file": "p568_arraybuffer_768_reclaim.js",
+   "kind": "js"
+  },
+  {
+   "file": "p569-boot-stability.html",
+   "kind": "html"
+  },
+  {
+   "file": "p569_fontface_canvas_combo.js",
+   "kind": "js"
+  },
+  {
+   "file": "p569b-baseline-mem.html",
+   "kind": "html"
+  },
+  {
+   "file": "p569c-fontface-steps.html",
+   "kind": "html"
+  },
+  {
+   "file": "p569d-then-isolation.html",
+   "kind": "html"
+  },
+  {
+   "file": "p570-forged-state-linedash.html",
+   "kind": "html"
+  },
+  {
+   "file": "p570_bmp_rle8_oob_leak.js",
+   "kind": "js"
+  },
+  {
+   "file": "p571-fontface-vtable-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p571_canvas_uaf_v14.js",
+   "kind": "js"
+  },
+  {
+   "file": "p572-vtable-forge-advanced.html",
+   "kind": "html"
+  },
+  {
+   "file": "p573-get-webkit-version.html",
+   "kind": "html"
+  },
+  {
+   "file": "p573_typedarray_overflow_gigacage.js",
+   "kind": "js"
+  },
+  {
+   "file": "p574-vtable-forge-behavior.html",
+   "kind": "html"
+  },
+  {
+   "file": "p575-combined-fontface-canvas-rw.html",
+   "kind": "html"
+  },
+  {
+   "file": "p576-diagnostic-forge-sweep.html",
+   "kind": "html"
+  },
+  {
+   "file": "p577-fontface-field-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p577-full-cssfontface-dump.html",
+   "kind": "html"
+  },
+  {
+   "file": "p578-lane-va-sweep.html",
+   "kind": "html"
+  },
+  {
+   "file": "p578-vtable-slot-discrimination.html",
+   "kind": "html"
+  },
+  {
+   "file": "p579-combined.html",
+   "kind": "html"
+  },
+  {
+   "file": "p579-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p579-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p579-v102.js",
+   "kind": "js"
+  },
+  {
+   "file": "p579-wrapper-chain-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p579-wrapper-slot-sweep.html",
+   "kind": "html"
+  },
+  {
+   "file": "p580-fontface-reentry.html",
+   "kind": "html"
+  },
+  {
+   "file": "p580-single-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p581-face-dump.html",
+   "kind": "html"
+  },
+  {
+   "file": "p581-fontface-table-class.html",
+   "kind": "html"
+  },
+  {
+   "file": "p582-sentinel-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p582-table-geometry-discrim.html",
+   "kind": "html"
+  },
+  {
+   "file": "p583-relative-neighbor.html",
+   "kind": "html"
+  },
+  {
+   "file": "p584-webprocess-persist.html",
+   "kind": "html"
+  },
+  {
+   "file": "p585-retrigger-scan.html",
+   "kind": "html"
+  },
+  {
+   "file": "p586-hashtable-grow.html",
+   "kind": "html"
+  },
+  {
+   "file": "p587-indocument-free.html",
+   "kind": "html"
+  },
+  {
+   "file": "p588-route-d-discriminator.html",
+   "kind": "html"
+  },
+  {
+   "file": "p588b-route-d-null-table.html",
+   "kind": "html"
+  },
+  {
+   "file": "p588c-second-walk-diag.html",
+   "kind": "html"
+  },
+  {
+   "file": "p588d-forge-chain-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p589-alpha-fontfaceset-trigger.html",
+   "kind": "html"
+  },
+  {
+   "file": "p590-two-uaf-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p591-forge-table-write.html",
+   "kind": "html"
+  },
+  {
+   "file": "p592-webaudio-diag.html",
+   "kind": "html"
+  },
+  {
+   "file": "p593-canvas-uaf-repro.html",
+   "kind": "html"
+  },
+  {
+   "file": "p594-statestack-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p595-apng-overread.html",
+   "kind": "html"
+  },
+  {
+   "file": "p595b-palette-overread.html",
+   "kind": "html"
+  },
+  {
+   "file": "p595c-truncated-idat.html",
+   "kind": "html"
+  },
+  {
+   "file": "p596-worker-race-errstack.html",
+   "kind": "html"
+  },
+  {
+   "file": "p597-family-read-diagnostic.html",
+   "kind": "html"
+  },
+  {
+   "file": "p598-write-primitive-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p599-gc-destructor-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p600-butterfly-gigacage.html",
+   "kind": "html"
+  },
+  {
+   "file": "p601-dataview-overflow-wasm.html",
+   "kind": "html"
+  },
+  {
+   "file": "p602-jit-detect-flattendict.html",
+   "kind": "html"
+  },
+  {
+   "file": "p602b-aggressive-flatten-race.html",
+   "kind": "html"
+  },
+  {
+   "file": "p603-jit-region-detect.html",
+   "kind": "html"
+  },
+  {
+   "file": "p604-dfg-nan-confusion.html",
+   "kind": "html"
+  },
+  {
+   "file": "p605-dfg-type-confusion.html",
+   "kind": "html"
+  },
+  {
+   "file": "p606-cve-2024-23222-race.html",
+   "kind": "html"
+  },
+  {
+   "file": "p607-dfg-race-fine.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608-cve-2024-44308-register-spill.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608b-int16-crash-isolate.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608c-uint16-first.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608d-min-compilations.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608e-count-to-crash.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608f-silent-corruption.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608g-crash-iteration.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608h-fine-iteration.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608i-ultra-fine.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608j-single-iteration.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608k-gc-force.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608l-gc-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608m-accumulation-threshold.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608n-burst-vs-count.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608o-single-function.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608p-no-dfg.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608q-no-dfg-fine.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608r-resizable-vs-normal.html",
+   "kind": "html"
+  },
+  {
+   "file": "p608s-corruption-detect.html",
+   "kind": "html"
+  },
+  {
+   "file": "p609-webp-vuln-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p609b-webp-oom-discriminate.html",
+   "kind": "html"
+  },
+  {
+   "file": "p610-png-heap-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p610-twophase-codeptr.html",
+   "kind": "html"
+  },
+  {
+   "file": "p611-svg-filter-overread.html",
+   "kind": "html"
+  },
+  {
+   "file": "p611-uaf-property-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p612-t-determinism.html",
+   "kind": "html"
+  },
+  {
+   "file": "p612-uaf-method-probe.html",
+   "kind": "html"
+  },
+  {
+   "file": "p613-80b-reclaim-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p613-heap-scan.html",
+   "kind": "html"
+  },
+  {
+   "file": "p614-family-after-uaf.html",
+   "kind": "html"
+  },
+  {
+   "file": "p614-structureid-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p615-metatable-overflow-v2.html",
+   "kind": "html"
+  },
+  {
+   "file": "p615-recon.html",
+   "kind": "html"
+  },
+  {
+   "file": "p615b-metatable-diag.html",
+   "kind": "html"
+  },
+  {
+   "file": "p615c-metatable-minimal.html",
+   "kind": "html"
+  },
+  {
+   "file": "p615d-metatable-scale.html",
+   "kind": "html"
+  },
+  {
+   "file": "p615e-metatable-38m-only.html",
+   "kind": "html"
+  },
+  {
+   "file": "p616-canvas2d-struct-probe.html",
+   "kind": "html"
+  },
+  {
+   "file": "p616-detach-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p617-canvas2d-reentrant-probe.html",
+   "kind": "html"
+  },
+  {
+   "file": "p617-fontfaceset-overlap.html",
+   "kind": "html"
+  },
+  {
+   "file": "p618-error-stack-jit-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p618-ffs-overlap-v2.html",
+   "kind": "html"
+  },
+  {
+   "file": "p619-canvas-crosstype-sizeclass.html",
+   "kind": "html"
+  },
+  {
+   "file": "p619-webgl-rtc-api-survey.html",
+   "kind": "html"
+  },
+  {
+   "file": "p620-canvas-string-reclaim.html",
+   "kind": "html"
+  },
+  {
+   "file": "p620-section-f-crash-backtrace.html",
+   "kind": "html"
+  },
+  {
+   "file": "p621-apng-overread.html",
+   "kind": "html"
+  },
+  {
+   "file": "p621-cve-2024-44308-dfg-putbyval.html",
+   "kind": "html"
+  },
+  {
+   "file": "p622-cve-2023-41993-type-confusion.html",
+   "kind": "html"
+  },
+  {
+   "file": "p622-fontface-local-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p625-state-stack-realloc-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p626-dfg-rab-iterator-race.html",
+   "kind": "html"
+  },
+  {
+   "file": "p627-cve-2023-28204-regex-oob.html",
+   "kind": "html"
+  },
+  {
+   "file": "p628-regex-oob-isolate.html",
+   "kind": "html"
+  },
+  {
+   "file": "p628b-regex-oob-exploit.html",
+   "kind": "html"
+  },
+  {
+   "file": "p629-canvas2d-offset-map.html",
+   "kind": "html"
+  },
+  {
+   "file": "p630-textbase-leak-survey.html",
+   "kind": "html"
+  },
+  {
+   "file": "p631-webp-cve-2023-4863-crash.html",
+   "kind": "html"
+  },
+  {
+   "file": "p632-cve-2025-43529-dfg-storebarrier.html",
+   "kind": "html"
+  },
+  {
+   "file": "p633-dom-stale-css-sidechannel.html",
+   "kind": "html"
+  },
+  {
+   "file": "p634-cve-2018-4416-structureid-reuse.html",
+   "kind": "html"
+  },
+  {
+   "file": "p635-cve-2026-43720-canvas-reentry.html",
+   "kind": "html"
+  },
+  {
+   "file": "p636-isoheap-gigacage-jit-verify.html",
+   "kind": "html"
+  },
+  {
+   "file": "p637-cve-2025-31277-regexp-habt.html",
+   "kind": "html"
+  },
+  {
+   "file": "p638-cve-2025-31277-escalate.html",
+   "kind": "html"
+  },
+  {
+   "file": "p639-habt-hole-write-discriminator.html",
+   "kind": "html"
+  },
+  {
+   "file": "p640-cross-realm-double-habt.html",
+   "kind": "html"
+  },
+  {
+   "file": "p640-fontface-status-writeback.js",
+   "kind": "js"
+  },
+  {
+   "file": "p641-canvas2d-uaf-stale-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p642-relapse-primitives-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p643-cve-2018-4233-createthis-v2.html",
+   "kind": "html"
+  },
+  {
+   "file": "p643-cve-2018-4233-createthis.html",
+   "kind": "html"
+  },
+  {
+   "file": "p644-cve-2021-1789-enumerator-oob.html",
+   "kind": "html"
+  },
+  {
+   "file": "p645-cve-2020-9802-arithnegate-oob.html",
+   "kind": "html"
+  },
+  {
+   "file": "p646-cve-2019-8623-licm-uninit.html",
+   "kind": "html"
+  },
+  {
+   "file": "p647-canvas2d-layout-map.html",
+   "kind": "html"
+  },
+  {
+   "file": "p648-canvas-ab-forge-sweep.html",
+   "kind": "html"
+  },
+  {
+   "file": "p648-daz-denormal-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649-canvas-forge-alive.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649b-canvas-forge-alive.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649c-save-offset-discovery.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649d-getter-only-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649e-hybrid-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649f-hybrid-patternB.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649g-wide-zone1.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649h-keepalive-forge.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649i-uniform-pattern.html",
+   "kind": "html"
+  },
+  {
+   "file": "p649j-field-diagnostic.html",
+   "kind": "html"
+  },
+  {
+   "file": "p650-setter-first.html",
+   "kind": "html"
+  },
+  {
+   "file": "p651-two-phase-address-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p652-load1-determinism.html",
+   "kind": "html"
+  },
+  {
+   "file": "p653-gc-freelist-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p654-ffload-gc-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p654-fontface-abi-slot-readback.html",
+   "kind": "html"
+  },
+  {
+   "file": "p655-canvas-state-boundary-verify.html",
+   "kind": "html"
+  },
+  {
+   "file": "p655-iframe-gc-trigger.html",
+   "kind": "html"
+  },
+  {
+   "file": "p656-two-phase-forge-test.html",
+   "kind": "html"
+  },
+  {
+   "file": "p657-apng-overread-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p658-statestack-realloc-alias.html",
+   "kind": "html"
+  },
+  {
+   "file": "p659-yarr-backreference-oob-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p660-webkit-fingerprint-2026.html",
+   "kind": "html"
+  },
+  {
+   "file": "p661-reflect-set-resize-toctou.html",
+   "kind": "html"
+  },
+  {
+   "file": "p662-reflect-set-all-angles.html",
+   "kind": "html"
+  },
+  {
+   "file": "p663-ftl-uninit-butterfly-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p664-ftl-butterfly-ptr-extract.html",
+   "kind": "html"
+  },
+  {
+   "file": "p665-ftl-confirm-and-osr-exit.html",
+   "kind": "html"
+  },
+  {
+   "file": "p666-stale-value-dump.html",
+   "kind": "html"
+  },
+  {
+   "file": "p667-oob-statestack-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p668-oob-statestack-careful.html",
+   "kind": "html"
+  },
+  {
+   "file": "p669-oob-statestack-v3.html",
+   "kind": "html"
+  },
+  {
+   "file": "p670-datalist-uaf-detect.html",
+   "kind": "html"
+  },
+  {
+   "file": "p671-private-fields-seal-freeze.html",
+   "kind": "html"
+  },
+  {
+   "file": "p672-iterateclients-callback-dispatch.html",
+   "kind": "html"
+  },
+  {
+   "file": "p672-wasm-sab-feature-detect.html",
+   "kind": "html"
+  },
+  {
+   "file": "p673-transformstream-type-confusion.html",
+   "kind": "html"
+  },
+  {
+   "file": "p674-multi-cve-safari26-27.html",
+   "kind": "html"
+  },
+  {
+   "file": "p675-datalist-uaf-click.html",
+   "kind": "html"
+  },
+  {
+   "file": "p676-resizable-ab-heap-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p677-canvas-uaf-getimagedata-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p678-canvas-uaf-pattern-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p679-double-uaf-cross-type.html",
+   "kind": "html"
+  },
+  {
+   "file": "p680-dfg-array-bounds-elim.html",
+   "kind": "html"
+  },
+  {
+   "file": "p680-fontface-leak-canvas-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p681-canvas-ab-reclaim-arbread.html",
+   "kind": "html"
+  },
+  {
+   "file": "p681-dfg-rab-resize-oob.html",
+   "kind": "html"
+  },
+  {
+   "file": "p682-dfg-structure-transition-oob.html",
+   "kind": "html"
+  },
+  {
+   "file": "p682_fontface_canvas_arbread.html",
+   "kind": "html"
+  },
+  {
+   "file": "p683-canvas-ab-property-sweep.html",
+   "kind": "html"
+  },
+  {
+   "file": "p683-dfg-osr-exit-valueof.html",
+   "kind": "html"
+  },
+  {
+   "file": "p684-canvas-ab-identify-reclaimer.html",
+   "kind": "html"
+  },
+  {
+   "file": "p684-dom-mutation-uaf.html",
+   "kind": "html"
+  },
+  {
+   "file": "p685-fontface-walk-dispatch.html",
+   "kind": "html"
+  },
+  {
+   "file": "p685-range-selection-uaf.html",
+   "kind": "html"
+  },
+  {
+   "file": "p686-fontface-impl-bisect.html",
+   "kind": "html"
+  },
+  {
+   "file": "p686-svg-animation-uaf.html",
+   "kind": "html"
+  },
+  {
+   "file": "p687-canvas-ab-safe-access.html",
+   "kind": "html"
+  },
+  {
+   "file": "p687-css-calc-overflow.html",
+   "kind": "html"
+  },
+  {
+   "file": "p688-css-counterstyle-oob.html",
+   "kind": "html"
+  },
+  {
+   "file": "p688-freelist-exhaustion.html",
+   "kind": "html"
+  },
+  {
+   "file": "p688b-freelist-exhaust-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p688c-freelist-uaf-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p688d-freelist-uaf-leak-v2.html",
+   "kind": "html"
+  },
+  {
+   "file": "p689-fetch-body-lifetime.html",
+   "kind": "html"
+  },
+  {
+   "file": "p689-walk-trigger-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p690-textdecoder-streaming.html",
+   "kind": "html"
+  },
+  {
+   "file": "p690-walk-forge-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p691-structureid-prediction.html",
+   "kind": "html"
+  },
+  {
+   "file": "p691-walk-forge-fixed.html",
+   "kind": "html"
+  },
+  {
+   "file": "p692-auxv-base-probe.html",
+   "kind": "html"
+  },
+  {
+   "file": "p692-base-scan.html",
+   "kind": "html"
+  },
+  {
+   "file": "p692-webkit-uaf-junsung.html",
+   "kind": "html"
+  },
+  {
+   "file": "p693-coop-vp-dispatch.html",
+   "kind": "html"
+  },
+  {
+   "file": "p693-delta-invariance.html",
+   "kind": "html"
+  },
+  {
+   "file": "p693-kptr-scan.html",
+   "kind": "html"
+  },
+  {
+   "file": "p693-memory-handling-pwn2car.html",
+   "kind": "html"
+  },
+  {
+   "file": "p694-heap-uaf-nanwang.html",
+   "kind": "html"
+  },
+  {
+   "file": "p694-walk-chain-reconstructed.html",
+   "kind": "html"
+  },
+  {
+   "file": "p695-dfg-range-analysis-oob.html",
+   "kind": "html"
+  },
+  {
+   "file": "p696-dfg-cse-stale-check.html",
+   "kind": "html"
+  },
+  {
+   "file": "p697-structureid-prediction.html",
+   "kind": "html"
+  },
+  {
+   "file": "p698-dfg-osr-exit-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p699-dfg-arguments-escape.html",
+   "kind": "html"
+  },
+  {
+   "file": "p700-jsc-ic-stub-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p701-jit-region-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p702-performance-api-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p703-css-font-timing-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p704-web-audio-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p705-indexeddb-heap-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p706-css-animation-sidechannel.html",
+   "kind": "html"
+  },
+  {
+   "file": "p707-webgl-shader-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p708-svg-filter-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p709-history-navigation-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p710-worker-postmessage-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p711-intl-icu-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p712-css-paint-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p713-mutation-observer-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p714-selection-range-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p715-grid-flex-layout-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p715-intersection-observer-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p716-crypto-timing-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p717-event-timing-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p718-promise-microtask-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p719-cve-2025-43265-oob-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p720-cve-2025-24213-float-typeconf.html",
+   "kind": "html"
+  },
+  {
+   "file": "p721-cve-2026-64718-canvas-uaf2.html",
+   "kind": "html"
+  },
+  {
+   "file": "p722-weakref-gc-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p723-arraybuffer-transfer-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p724-css-supports-feature-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p725-fetch-response-header-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p726-canvas-webgl-fingerprint.html",
+   "kind": "html"
+  },
+  {
+   "file": "p727-performance-mark-measure-leak.html",
+   "kind": "html"
+  },
+  {
+   "file": "p728-textencoder-stream-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p729-dom-treewalk-alloc-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p730-url-searchparams-parsing-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p731-formdata-construction-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p732-intersection-resize-observer-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p733-crypto-subtle-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p734-history-navigation-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p735-indexeddb-transaction-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p736-css-fontface-loading-state.html",
+   "kind": "html"
+  },
+  {
+   "file": "p737-svg-filter-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p738-eventsource-sse-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p739-selection-range-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p740-messageport-channel-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p741-canvas-webgl-fingerprint.html",
+   "kind": "html"
+  },
+  {
+   "file": "p742-domparser-xmlserializer-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p743-audio-video-element-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p744-css-counter-keyframes-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p745-intersection-resize-observer-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p746-promise-microtask-scheduling.html",
+   "kind": "html"
+  },
+  {
+   "file": "p747-weakref-registry-gc-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p748-fetch-request-response-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p749-textencoder-decoder-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p750-imagebitmap-createimagebitmap-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p751-performance-mark-measure-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p752-css-supports-media-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p753-formdata-history-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p754-intersection-resize-observer-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p755-error-stack-symbol-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p756-selection-range-treewalker-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p757-web-crypto-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p758-webaudio-context-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p759-css-custom-props-computed-style.html",
+   "kind": "html"
+  },
+  {
+   "file": "p760-mutation-observer-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p761-messagechannel-postmessage-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p762-css-animation-transition-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p763-arraybuffer-transfer-reuse.html",
+   "kind": "html"
+  },
+  {
+   "file": "p764-finalizationregistry-weakref-gc-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p765-jit-codeblock-heap-spray.html",
+   "kind": "html"
+  },
+  {
+   "file": "p766-structureid-transition-timing.html",
+   "kind": "html"
+  },
+  {
+   "file": "p767-typed-array-species-confusion.html",
+   "kind": "html"
+  },
+  {
+   "file": "p768-proxy-ic-jit-oracle.html",
+   "kind": "html"
+  },
+  {
+   "file": "p769-regexp-yarr-jit-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p770-imagebitmap-decode-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p771-webaudio-buffer-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p772-fetch-stream-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p773-css-computedstyle-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p774-dom-treewalker-nodeiterator-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p775-svg-filter-graphics-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p776-performance-api-timing-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p777-observer-api-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p778-history-domparser-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p779-websocket-eventsource-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p780-imagedata-offscreen-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p781-crypto-filereader-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p782-indexeddb-storage-abort-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p783-selection-treewalker-mutation-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p784-stylesheet-animation-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p785-shadowdom-streams-raf-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p786-intl-regexp-weakref-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p787-canvas-encoding-media-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p788-table-clipboard-editable-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p789-webgl-observer-messaging-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p790-svg-cssvars-perfobs-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p791-details-dialog-select-broadcast-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p792-capturestream-mediarecorder-audioctx-filter-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p793-touch-pointer-inputevent-composition-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p794-animation-keyframe-transition-timeline-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p795-streams-pipe-controller-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p796-texttrack-vttcue-css-conditional-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p797-clipboard-meter-progress-output-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p798-willchange-contain-contentvisibility-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p799-typed-om-paint-api-houdini-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p800-transformstream-typeconf.html",
+   "kind": "html"
+  },
+  {
+   "file": "p800-xml-xslt-xpath-processor-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p801-navigator-screen-csspage-counterstyle-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p802-embed-object-env-calc-residue.html",
+   "kind": "html"
+  },
+  {
+   "file": "p804-vtable-verify.html",
+   "kind": "html"
+  },
+  {
+   "file": "p807-base-discovery.html",
+   "kind": "html"
+  },
+  {
+   "file": "p808-gadget-scan.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809-elf-got-reader.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809fwd-redirect.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809fwd.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809v20.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809v24b.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809v25d.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809v25e.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809v25e10.html",
+   "kind": "html"
+  },
+  {
+   "file": "p809v25e37.html",
+   "kind": "html"
+  },
+  {
+   "file": "p810-gadget-scan.html",
+   "kind": "html"
+  },
+  {
+   "file": "p811-addrof-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p812-heap-scan.html",
+   "kind": "html"
+  },
+  {
+   "file": "p813-arw-read.html",
+   "kind": "html"
+  },
+  {
+   "file": "p813v2-feng-shui.html",
+   "kind": "html"
+  },
+  {
+   "file": "p814-ur-fengshui.html",
+   "kind": "html"
+  },
+  {
+   "file": "p815-wide-rs.html",
+   "kind": "html"
+  },
+  {
+   "file": "p816-diag.html",
+   "kind": "html"
+  },
+  {
+   "file": "p817-magic-base-discovery.html",
+   "kind": "html"
+  },
+  {
+   "file": "p_caps.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_close83.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_datalist.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_domfuzz.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ffset_ladder.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ffset_subst.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ffset_swap.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ffset_uaf.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ffset_v9.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_hold83.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_inflate.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_leakcat.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_leakscope.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_media.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_msbuf.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_msbuf2.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_mse.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_msrace.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_poc.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ppc.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_relapse_test.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_retest.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_svglayout.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ver.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_worker.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_ws.js",
+   "kind": "js"
+  },
+  {
+   "file": "p_wsdiag.js",
+   "kind": "js"
+  },
+  {
+   "file": "tester-hub.html",
+   "kind": "html"
+  },
+  {
+   "file": "wk_echo.js",
+   "kind": "js"
+  },
+  {
+   "file": "wk_storm.js",
+   "kind": "js"
+  }
+ ]
+}

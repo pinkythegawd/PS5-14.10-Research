@@ -1,0 +1,4 @@
+{
+ "next": "zetaHEN.bin",
+ "note": "zetaHEN payload queue. next = zetaHEN.bin: when the zetaHEN daemon runs it pulls this automatically from /payload/zetaHEN.bin."
+}

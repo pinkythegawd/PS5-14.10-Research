@@ -55,3 +55,22 @@ tools/runner/supervisor.pause
 tools/runner/supervisor.stop
 tools/runner/_prompt_*
 CLAUDE.md
+
+# ZigZag PS5 14.00/14.10 kit exclusions
+# kernel/hypervisor dump binaries stay local (GitHub 100MB limit + sensitive)
+dumps/*.bin
+dumps/*.elf
+dumps/reference/
+# PS5/SDK proprietary prebuilt binaries - source ships, blobs don't
+ps5-1410-kit/zetaHEN/source/lib/
+ps5-1410-kit/zetaHEN/source/bin/
+ps5-1410-kit/zetaHEN/source/build/
+# upstream etaHEN reference clone (read-only material)
+etaHEN/
+# live session logs (tester IPs) + disposable host iteration copies
+ps5-1410-kit/host/captures/
+ps5-1410-kit/host/_b*.py
+ps5-1410-kit/host/watch_console_tcp.ps1
+
+# beacon logs written by the patched autoloader host
+ps5-1410-kit/host/autoloader/captures/
