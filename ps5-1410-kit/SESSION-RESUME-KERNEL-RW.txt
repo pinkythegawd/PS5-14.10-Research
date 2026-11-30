@@ -1,0 +1,219 @@
+================================================================================
+ZIGZAG — SESSION RESUME: KERNEL R/W MISSION (LEAK SWEEP + DUMP PIPELINE)
+Companion to: RESEARCHER-HANDOFF.txt (project state) and
+              docs/LEAK-SWEEP-MATRIX.md (the probe grid)
+Date: 2026-11-29, second session (21:00-22:00 EST)
+For: Ziggy PS5 Community researchers & testers
+By:  MikePinku (pinkythegawd) / ZigZagBoi1/PS5-14.10-Research
+================================================================================
+
+--------------------------------------------------------------------------------
+0. ONE-PARAGRAPH STATE
+--------------------------------------------------------------------------------
+This session executed the kernel R/W mission brief's first iterations. The
+Track-A leak sweep is fully designed and coded but is now formally
+BLOCKED-BY-CALIBRATION: the WebKit chain turned out to be ALLOCATION-EXACT —
+its heap choreography is calibrated down to single allocations from page load
+to the pivot pass, so any new code (a fetch, an extra script, even 1.5KB more
+of payload.js source) shifts the calibration by exactly one allocation and the
+chain refuses to land (CAL_INDEX_DRIFT off-by-one; STAGE_STOP|STRERROR_GOT).
+Three independent confirmations. The Track-B dump pipeline (host chunk
+receiver + assembler + armed chain-side dumper) is built, armed, and waiting
+on one input: a confirmed kernel base + a kernel read primitive. The console
+is restored to the guaranteed-landing v3 configuration. Net result: two hard
+constraints discovered and documented (the drift law), the complete
+experiment infrastructure in place, and the critical path unchanged — the
+14.00/14.10 kernel dump (community ask posted) or ziggy's private bug.
+
+--------------------------------------------------------------------------------
+1. WHAT RAN THIS SESSION (beacon-verified, all on a retail 14.10 console)
+--------------------------------------------------------------------------------
+
+1.1 THE BASELINE (from the first session, still standing)
+  - WebKit chain lands end-to-end: verdict pids 113, 114, 115, 116, 119,
+    122, 126, 135 across boots. The 108-call KRECON batch rides the
+    pivot-pass ROP chain and reports post-verdict from stage memory.
+  - Kernel build string read from kernel memory (zero kernel R/W):
+        version = r230171/releases/14.10 Sep 28 2026 02:18:33
+    reproduced byte-identical across 4+ boots (docs/KRECON-14.10-RESULTS.md).
+  - Sysctl wall fully errno-mapped: 8 permitted CTL_KERN nodes; KERN_PROC
+    node 8 = the caller's own proc record (6,576 B, decoded, no pointers);
+    everything else EPERM. /dev/k* = EPERM. Definitive: no kernel addresses
+    anywhere in the readable surface.
+
+1.2 THIS SESSION'S EXPERIMENTS (iteration log)
+  ITER 1 (commits 667c0ef6): Track-A Tier-1 armed (kldstat(-1,&stat{name}=
+  "kernel"), kldnext(0), cpuset_getaffinity, rtprio_thread + a 72-node
+  CTL_HW/CTL_NET mib taxonomy) appended to the pivot batch = 184 calls.
+  Track-B built: /dump/chunk host route (per-chunk sha256), assemble_dump.py,
+  kernel_dump.js armed (ELF/phdr validation, 64KB chunked exfil, in-chunk
+  build-string self-check, standby gating on base + KDUMP_READ).
+    RESULT: 27 consecutive INCONCLUSIVE verdicts (THENABLE_STAGE_BOUNDS
+    family). The oversized batch exceeded the chain's calibrated layout.
+
+  ITER 2 (3b61061e): batch-plan selector (/zeta/plan.json -> KRECON_PLAN;
+    modes full/leak1/leak2/leak3; leak1 = Tier-1 only ~6 calls).
+    RESULT: still 27+ failures — and no plan beacon ever fired.
+
+  ITER 3 (ee105598): root cause #1 found — the /zeta/plan.json FETCH (one
+    extra XHR before the chain's spray) shifts the calibration by EXACTLY
+    ONE allocation. Signature: CAL_INDEX_DRIFT got=1509 want=1510, every
+    boot. Fix: the plan moved to a host-side const in kernel_recon.js.
+    RESULT: drift persisted, now got=1510 want=1511 — same off-by-one,
+    different source: kernel_dump.js = a NEW PRE-SPRAY SCRIPT = one more
+    eval = one more allocation.
+
+  ITER 4 (30f211f2): structural fix attempt — experiment scripts moved into
+    boot.js, loaded INSIDE arw_main after payload.js (post-spray = thought
+    calibration-free). The chain DID reach the pivot (KRECON-PLAN mode=leak1
+    + DUMP-STANDBY fired = the pipeline works end to end) but pass 2 never
+    returned: the mid-flow evals shift the NATIVE-phase allocations and kill
+    the pivot. Crash-loop observed: the Guide webview auto-reloads on tab
+    death, ~2.5s per cycle, ~10+ cycles, every one dead at the same point
+    (after KRECON-PLAN, before PC_PRE pass=2/SETTER_RETURN pass=2).
+
+  ITER 5 (1e2ab9ff + e3fa6114): bisection prepared (leak1a = the three
+    boring probes kldnext/cpuset/rtprio; leak1b = kldstat alone) — then the
+    probes moved INLINE into payload.js's poc_run (the only eval position
+    inside the calibrated set), using v3 helpers and v3-compatible metas.
+    Restored the v3 file set around it. RESULT: still dead — CAL_INDEX_DRIFT
+    got=1510 want=1511 + one STAGE_STOP|STRERROR_GOT (boot.js:206, the
+    resolver's own consistency check). THE PAYLOAD'S OWN BYTES ARE PART OF
+    THE CALIBRATION.
+
+  ITER 6 (0d18461b): restored the EXACT v3 payload.js. The console is back
+    in the guaranteed-landing configuration (next boot = the full 108-call
+    KRECON regression with the build-string read).
+
+--------------------------------------------------------------------------------
+2. THE DRIFT LAW (the session's core discovery, three independent
+   confirmations, all with the identical +/-1-allocation signature)
+--------------------------------------------------------------------------------
+  L1. The chain is ALLOCATION-EXACT from page load to pivot. Its spray
+      constants (1700 getter pairs, 2000 face sprays, 12 stages, 72 checks)
+      assume an exact heap state at spray time.
+  L2. ANY extra/removed allocation before the spray shifts the calibration
+      by one: a runtime fetch (iter 3), an extra pre-spray script eval
+      (iter 3-4), more payload.js source to parse (iter 5). All produced
+      CAL_INDEX_DRIFT with got = want - 1.
+  L3. Mid-flow (post-spray, pre-pivot) script evals are FATAL differently:
+      they leave the calibration alone but shift the NATIVE-phase
+      allocations (module read, stage setup, targets resolution) and the
+      pass-2 pivot dies silently (boot.js catch -> POC_ERR, often lost to
+      beacon capacity; no SETTER_RETURN pass=2; the webview auto-reloads
+      in a ~2.5s crash loop).
+  L4. The resolver has its own consistency check that catches a shifted
+      native phase: STAGE_STOP|STRERROR_GOT (boot.js:206-207,
+      read_lib_pointer(impl.wk_strerror_got) -> !in_lib -> throw).
+  L5. Consequence: there is NO in-page injection channel for new experiment
+      code. The chain accepts its exact known-good file set and nothing
+      else, until recalibrated.
+
+  WHAT THIS MEANS FOR THE RESEARCH: the chain is a platform with a frozen
+  instrument bay. Every future experiment must either (a) ride the
+  recalibration procedure below, (b) ride the two-pass post-verdict design,
+  or (c) come from outside the page (a kernel-side door).
+
+--------------------------------------------------------------------------------
+3. CURRENT STATE OF THE TREE (all committed; 12 commits ahead of origin)
+--------------------------------------------------------------------------------
+  - CONSOLE-BACK-TO-GOOD: the working tree = the exact v3 set
+    (kernel_recon.js v3 = 108-call KRECON; payload.js v3; main.js; boot.js
+    pristine). Next boot = guaranteed landing + full KRECON report.
+  - ARCHIVED but armed for when a door opens:
+      src/poc/kernel_dump.js          (dumper: base validation, chunked
+                                       exfil, build-string self-check;
+                                       standby = DUMP-STANDBY beacon)
+      the leak-plan code              (in git history: 667c0ef6/e3fa6114;
+                                       kldstat/kldnext/cpuset/rtprio + the
+                                       mib taxonomy + LEAK-PROBE beacons +
+                                       DUMP-BASE-CANDIDATE detection)
+      host /dump/chunk route + captures/dumpchunks/ (per-chunk sha256 +
+                                       JSONL manifest)
+      host/tools/assemble_dump.py     (chunks -> dumps/k1410_live.elf +
+                                       manifest -> verify_kernel_dump.py gate)
+      docs/LEAK-SWEEP-MATRIX.md       (the full probe grid: RUN/ARMED/
+                                       BLOCKED/PENDING with reasons)
+      docs/CONSOLE-RUN-CARD.txt       (one-screen run instructions)
+
+--------------------------------------------------------------------------------
+4. PATHS FORWARD (ordered by cost)
+--------------------------------------------------------------------------------
+  F1. CALIBRATION COMPENSATION (the drift is a tunable quantity)
+      The drift is EXACTLY one allocation. The spray counts are constants
+      in src/webkit/arw.js (1700 pairs etc.). Procedure: pad or trim ONE
+      pre-spray allocation (e.g. one extra/one fewer spray iteration in the
+      calibration-sensitive loop) and boot-test until got == want. Expected
+      cost: a few hours of patient single-boot tests (each boot = 2 min).
+      Once the probe-laden configuration lands, ALL future experiments ride
+      it (the batch becomes the new calibrated baseline, experiments append
+      inside payload.js as before). The leak sweep then executes as coded.
+  F2. TWO-PASS POST-VERDICT DESIGN
+      Requires solving the post-verdict native-call problem (the pivot
+      leaves the stage spent; native_call's capture guard fails on the
+      stale saved-return). If solved (re-mount a clean capture state after
+      the pivot, or a second trigger pass), probes run post-verdict with
+      zero calibration impact. Cost: deep chain surgery, uncertain.
+  F3. THE DUMP ASK (community) — unchanged, still the critical path
+      DISCORD-ASK-KDUMP.md is written and ready. Anyone with kernel access
+      on 14.00-14.22 (KIMUNAKI/kdump_ps5 class tools) can produce the
+      14.00/14.10 kernel image that makes the whole in-page question moot:
+      the dump -> verify_kernel_dump.py --fw 14.10 (build string gate:
+      r230171/releases/14.10 Sep 28 2026 02:18:33) -> kdiff vs the 14.22 and
+      13.60 references -> FW_TABLE verified -> four-write -> kernel R/W ->
+      the armed dumper becomes redundant (the dump already exists).
+  F4. ZIGGY'S PRIVATE BUG — the other door; the KRECON evidence package
+      (sent to ziggy) establishes the WebKit side is finished and verified.
+
+--------------------------------------------------------------------------------
+5. OPERATIONS QUICK REFERENCE
+--------------------------------------------------------------------------------
+  HOST (keep alive during the whole test):
+    cd ps5-1410-kit\host\autoloader
+    python autoloader_host.py --ip 10.86.252.9 --http-port 80 --verbose --no-update-check
+  CONSOLE:
+    DNS primary AND secondary = 10.86.252.9 (connection-test failure =
+    expected, it is the PSN block); FULL power off -> on; Settings ->
+    User's Guide -> accept cert -> chain runs -> ONE attempt per boot.
+    DO NOT retry-storm: every failed attempt sprays thousands of objects
+    into the WebProcess heap and nothing frees them; after ~3 failures the
+    boot is spent and results are noise. Full power cycle between tests.
+  RESULTS:
+    host\autoloader\captures\beacons_<date>.log
+    tags: VERDICT, POC, KRECON-PLAN, KRECON-REPORT, KRECON-DONE,
+          LEAK-PROBE, DUMP-STANDBY, DUMP-BASE-CANDIDATE, DUMP-PROGRESS,
+          DUMP-COMPLETE, DUMP-STRING-FAIL
+  DUMP ASSEMBLY (when a dump exfil happens):
+    python ps5-1410-kit/host/tools/assemble_dump.py --chunks-dir ^
+      ps5-1410-kit/host/autoloader/captures/dumpchunks --out dumps/k1410_live.elf
+    python ps5-1410-kit/host/tools/verify_kernel_dump.py dumps/k1410_live.elf --fw 14.10
+  KEY GROUND TRUTH:
+    14.10 build string : r230171/releases/14.10 Sep 28 2026 02:18:33
+    14.22 build string : r230580/releases/14.22 Oct 27 2026 02:17:44
+    four-write flag    : DATA_BASE + 0x0DA4064 (UNVERIFIED for 14.10)
+    ALLPROC candidate  : DATA_BASE + 0x28D9EA0 (UNVERIFIED for 14.10)
+    retail TARGETID    : 0x83 expected pre-write
+
+--------------------------------------------------------------------------------
+6. WHAT IS KNOWN VS STILL UNKNOWN
+--------------------------------------------------------------------------------
+  KNOWN:
+    - userland chain: done, verified, reproducible (verdict beacons)
+    - kernel build string + sysctl surface + own-proc record: read live,
+      reproduced; no kernel pointers anywhere (definitive negative)
+    - the drift law (section 2): the chain's allocation exactness, three
+      confirmations, the crash-loop signature, the resolver check
+    - the batch ceiling: ~108-150 calls near the calibrated size; 184 = dead
+    - the dump pipeline: built, armed, exercised on the 14.22 reference
+  UNKNOWN:
+    - kldstat/kldnext/cpuset/rtprio results on retail (coded, never executed)
+    - the CTL_HW/CTL_NET mib taxonomy (same state)
+    - a kernel read/write primitive on 14.10 (blocked: no public bug;
+      private bug pending ziggy; dump pending the community ask)
+    - the calibration-compensation values (F1) — needs the dedicated session
+
+================================================================================
+END OF RESUME. The platform is restored and frozen; the instruments are built
+and armed; the wall is mapped. Bring the dump or the bug — or bring one
+patient recalibration session and the instruments fly in-page.
+================================================================================
