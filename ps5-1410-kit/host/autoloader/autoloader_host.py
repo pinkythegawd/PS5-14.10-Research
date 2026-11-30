@@ -636,12 +636,23 @@ class DualDirHandler(SimpleHTTPRequestHandler):
         host = self.headers.get("Host", "").split(":", 1)[0].strip().lower()
         return host == self.allowed_host
 
+    def send_guide_hint(self):
+        body = (b"<!DOCTYPE html><html><body style=\"font-family:sans-serif;text-align:center;padding-top:3em\">"
+                b"<h2>Not the exploit page.</h2>"
+                b"<p>Press OK, then open <b>User's Guide / Helpful Info</b> (Settings &rarr; User's Guide).</p>"
+                b"<p style=\"color:#888\">If this keeps appearing, reload the User's Guide.</p></body></html>")
+        self.send_response(200, "OK")
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def send_head(self):
         raw_path = self.path.split("?", 1)[0].split("#", 1)[0]
         self.server.guide.on_connection()
         if not self.host_allowed():
-            self.send_error(403, "Host not allowed")
             self._log_http(f"{self.command} {raw_path} -> REJECTED (Host header mismatch)")
+            self.send_guide_hint()
             return None
 
         resolved = self._resolve_source()

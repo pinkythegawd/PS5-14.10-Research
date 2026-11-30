@@ -9,9 +9,9 @@
 const { finish, load, applyPatch, verify } = require('./_variantlib.js');
 let src = load();
 // HARVEST: set these from the v6c report
-const FD_R = 7; // <- PATCH ME (the pipewin low dword)
-const FD_W = 8; // <- PATCH ME (the pipewin high dword)
-const FD_RND = 5; // <- PATCH ME (the rnd ret)
+const FD_R = 40; // the pipewin low dword = 0x28 per the harvest; the semantics = uncertain
+const FD_W = 0; // the pipewin high dword = 0 per the harvest — PROBABLE BOGUS; verify at harvest before any write
+const FD_RND = 18; // the rnd fd per the harvest
 const kernOld = [
   '  const kern_nodes = [1, 2, 3, 4, 10, 20, 21, 22, 23, 24];',
   '  for (let i = 0; i < kern_nodes.length; i++) {',
@@ -21,7 +21,7 @@ const kernOld = [
 ].join('\n');
 const o2New = [
   '  // O2: fd chain (the real fds from the v6c report; PATCH ME at harvest)',
-  '  const FD_R = 7; const FD_W = 8; const FD_RND = 5; // <- PATCH ME',
+  '  const FD_R = 40; const FD_W = 0; const FD_RND = 18; // the harvested values',
   '  const sb = malloc(0x80);',
   "  krecon_req(SYSCALL.fstat, [FD_RND, sb], { kind: 'val', name: 'fstat_rnd' }); krecon_str();",
   "  krecon_req(SYSCALL.fstat, [FD_R, sb], { kind: 'val', name: 'fstat_r' }); krecon_str();",

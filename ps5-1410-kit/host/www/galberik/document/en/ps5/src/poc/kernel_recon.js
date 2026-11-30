@@ -1,9 +1,9 @@
 // v6c (brief 4): single
-const KRECON_SHA = '3a9f62c3ff95bc78a66292a1a4526379e0a0d076ccca8a70d1505d6241f671db';
+const KRECON_SHA = '8520fb20a0ba184a1c27122120d50b28c8807a5885d0bd8fce8fbc2f72c50231';
 const KRECON_REQUESTS = [];
 const KRECON_METAS = [];
 function krecon_ename(errno) {
-  const names = { 1: 'EPERM', 2: 'ENOENT', 9: 'EBADF', 12: 'ENOMEM', 13: 'EACCES', 14: 'EFAULT', 22: 'EINVAL', 34: 'ERANGE', 47: 'EAFNOSUPPORT', 78: 'ENOSYS' };
+  const names = { 1: 'EPERM', 2: 'ENOENT', 9: 'EBADF', 12: 'ENOMEM', 13: 'EACCES', 22: 'EINVAL', 34: 'ERANGE', 47: 'EAFNOSUPPORT', 78: 'ENOSYS' };
   return names[errno] || 'e' + errno;
 }
 function krecon_mib(values) {
@@ -118,8 +118,10 @@ function recon_report() {
   const strmsg = (ptr) => {
     if (ptr === null || ptr === undefined || ptr <= 0x10000) return null;
     try {
-      const s = read_memory(Number(ptr), 24, 'STR');
-      return s.slice(0, s.indexOf(NUL)) || null;
+      let s = read_memory(Number(ptr), 24, 'STR');
+      if (Array.isArray(s)) s = s.map(function (c) { return String.fromCharCode(c); }).join('');
+      const cut = s.indexOf(NUL);
+      return cut < 0 ? null : (s.slice(0, cut) || null);
     } catch (ignore) { return null; }
   };
   const results = [];
@@ -133,18 +135,17 @@ function recon_report() {
   for (let i = 0; i < KRECON_METAS.length; i++) if (KRECON_METAS[i].kind === 'str') str_ptrs.push(results[i]);
   const before_msg = strmsg(str_ptrs[0]);
   const after_msg = strmsg(str_ptrs[str_ptrs.length - 1]);
-  const stale = before_msg === null ? null : before_msg !== 'Success';
-  const af = named['af666'];
+  const stale = before_msg === null ? null : before_msg !== 'No error';
+  const afraw = named.af666;
+  const af = afraw === undefined || afraw === null ? null : Number(afraw);
   let regime;
   if (af === undefined || af === null) regime = 'noaf';
   else if (af <= -2) regime = 'rax';
   else if (af === -1) regime = before_msg !== after_msg && after_msg !== null ? 'cell' : 'dead';
   else regime = 'fd';
-  const fd = (v) => (v !== undefined && v !== null && v >= 0 ? 1 : 0);
-  const caps = { socket: fd(named['sock4']) | fd(named['sock6']), file: fd(named['rnd']) | fd(named['root']), pipe: fd(named['pipewin']), kqueue: fd(named['kqueue']), fstat: 0, echo: 0 };
-  if (regime === 'rax') caps.errno_regime = 'rax';
-  else if (regime === 'cell') caps.errno_regime = 'cell';
-  const classify = (n) => (n === 1 ? 'sandbox-blocked' : n === 78 ? 'absent' : n === 22 ? 'alive-and-reachable' : n === 14 ? 'pointer-form' : 'verbatim');
+  const fd = (v) => (v != null && v >= 0 ? 1 : 0);
+  const caps = { socket: fd(named.sock4) | fd(named.sock6), file: fd(named.rnd) | fd(named.root), pipe: fd(named.pipewin), kqueue: fd(named.kqueue), fstat: 0, echo: 0 };
+  const classify = (n) => (n === 1 ? 'sb' : n === 78 ? 'absent' : n === 22 ? 'live' : n === 14 ? 'ptr' : 'raw');
   const detail = [];
   for (let i = 0; i < KRECON_METAS.length; i++) {
     const meta = KRECON_METAS[i];
@@ -194,4 +195,5 @@ function recon_report() {
   beacon('KRECON-DONE', 'batch=' + KRECON_METAS.length + '|regime=' + regime + '|stale=' + stale);
   flush_beacons();
 }
-//                                                    
+//                      
+//               

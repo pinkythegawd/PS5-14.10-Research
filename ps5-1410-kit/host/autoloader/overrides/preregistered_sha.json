@@ -1,4 +1,6 @@
 {
- "/document/en/ps5/src/poc/kernel_recon.js": "3ed2964c68ab594188d2b1f2af8c920f6a00ccb093e8755aa9d9dd067f99e78b",
- "/document/en/ps5/src/poc/payload.js": "df863eff6897842a87c3927ab4e0c859c68356e5775f2d20be186ed456e5658a"
+  "/document/en/ps5/src/poc/kernel_recon.js": "3ed2964c68ab594188d2b1f2af8c920f6a00ccb093e8755aa9d9dd067f99e78b",
+  "/document/en/ps5/src/poc/payload.js": "df863eff6897842a87c3927ab4e0c859c68356e5775f2d20be186ed456e5658a",
+  "kernel_recon.js": "8520fb20a0ba184a1c27122120d50b28c8807a5885d0bd8fce8fbc2f72c50231",
+  "payload.js": "df863eff6897842a87c3927ab4e0c859c68356e5775f2d20be186ed456e5658a"
 }

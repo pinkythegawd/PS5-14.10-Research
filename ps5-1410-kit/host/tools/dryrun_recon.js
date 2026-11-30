@@ -208,7 +208,7 @@ try {
     check(body.d.every((x) => typeof x.s === 'number'), 'every element has its slot id (B3)');
     const kernItem = body.d.find((x) => x.n === 'kern1' || x.n === 'g0');
     if (kernItem) {
-      check(kernItem.e === 1 && kernItem.cls === 'sandbox-blocked', 'R4 classification applied in-run');
+      check(kernItem.e === 1 && kernItem.cls === 'sb', 'R4 classification applied in-run');
       check(kernItem.t === kernItem.s, 'G2 tag readable on a FAILED window (B4)');
     } else check(true, 'grid names absent (variant mode)');
     const strItems = body.d.filter((x) => x.m !== undefined);

