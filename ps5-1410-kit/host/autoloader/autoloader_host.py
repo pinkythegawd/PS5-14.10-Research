@@ -651,6 +651,34 @@ class DualDirHandler(SimpleHTTPRequestHandler):
             return None
 
         data, content_type, mtime, source, shown = resolved
+
+        # H1 (brief 4): serve-hash proof for the exploit-relevant files. Every
+        # GET of a poc/*.js logs its sha256 to the capture log, and a served
+        # file whose sha differs from the pre-registered value is refused, so
+        # a stale-file boot is impossible to miss.
+        if raw_path.endswith(".js") and ("/poc/" in raw_path or raw_path.endswith("payload.js")):
+            import hashlib as _hashlib
+            import json as _json
+            digest = _hashlib.sha256(data).hexdigest()
+            capture_dir = os.path.join(os.path.dirname(self.overrides_dir) or ".", "captures")
+            try:
+                with open(os.path.join(capture_dir, "beacons_" + datetime.datetime.now().strftime("%Y%m%d") + ".log"), "a", encoding="utf-8") as fh:
+                    fh.write(_json.dumps({"time": datetime.datetime.now().isoformat(timespec="seconds"), "tag": "SERVE-SHA", "body": "path=" + raw_path + "|sha=" + digest + "|src=" + source}) + chr(10))
+            except OSError:
+                pass
+            prereg_path = os.path.join(self.overrides_dir, "preregistered_sha.json")
+            if os.path.isfile(prereg_path):
+                try:
+                    with open(prereg_path, "r", encoding="utf-8") as fh:
+                        prereg = _json.load(fh)
+                    wanted = prereg.get(raw_path) or prereg.get(raw_path.lstrip("/"))
+                    if wanted and wanted != digest:
+                        self.send_error(409, "Serve hash differs from pre-registration")
+                        self._log_http(f"{self.command} {raw_path} -> REFUSED sha={digest} (prereg mismatch)")
+                        return None
+                except (ValueError, OSError):
+                    pass
+            self._log_http(f"{self.command} {raw_path} -> sha={digest}")
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))

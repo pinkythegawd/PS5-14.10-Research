@@ -1482,7 +1482,9 @@ function flush_beacons() {
 
   for (let i = 0; i < count; i++) {
     try {
-      navigator.sendBeacon(`/beacon/${BEACON_TAGS[i]}`, BEACON_DATA[i]);
+      if (!navigator.sendBeacon(`/beacon/${BEACON_TAGS[i]}`, BEACON_DATA[i])) {
+        fetch(`/beacon/${BEACON_TAGS[i]}`, { method: 'POST', body: BEACON_DATA[i], keepalive: true });
+      }
     } catch (error) {}
   }
 }
