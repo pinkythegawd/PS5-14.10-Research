@@ -132,12 +132,28 @@ BOOT 6 | rung v6a = GATE ZERO (8296eb48)  <- NEXT BOOT
   Boot hygiene: 4 attempts = boot spent.
   CLASS: PARTIAL (the v6a rung needs a redo)
 BOOT 6-REDO | rung v6a AGAIN (the tree = unchanged, still synced)  <- NEXT BOOT
-  Prediction: full landing; batch = 107; the discriminator = THE headline
-  (ENOENT=2 => rax=-errno confirmed, all |ret| = true errnos; -1 => the
-  cell-only regime); the errno_fn slot = 0x100xxxxxx; the fw translate
-  ret = visible; the hex windows = self-labeled. ONE ATTEMPT ONLY.
-  BOOT 7 = v6b P0 (75cadbe0, staged): socket x2, open x2, pipe, kqueue =
-  the capability matrix. FULL POWER CYCLE FIRST.
+  RESULT: LAND x4 (357/360/363/366, 23:14-23:15) — the rung executed.
+  HEADLINES: (1) errno_fn WIRED: the direct call returned 0x81242d258 =
+  the thread errno cell address (a real libkernel-region pointer, banked
+  in-run). (2) THE FW TRANSLATE = VISIBLE AND FAILING: the val line
+  between sandbox and fw = -1 -> the translate itself is the failing
+  half; hypothesis (c) strengthened (FW-TRANSLATE-REGRESSION.md).
+  (3) The rtprio window = 03 00 00 03 (prio 768) = the 4th distinct
+  value in 4 boots (811/774/770/768) = the live thread-priority readback
+  is CONFIRMED. (4) THE DISCRIMINATOR = EPERM = INCONCLUSIVE BETWEEN
+  REGIMES: nonexistent-node->EPERM fits BOTH rax=-errno-with-
+  pre-permission-sandbox AND rax=-1-masked. THE COMPLETION = the
+  discriminator v2 = socket(AF=666) staged into v6b (82a5d1ac): AF
+  validation = pre-permission; EINVAL/EAFNOSUPPORT in rax proves
+  -errno; -1 keeps the masked regime. Boot hygiene: 4 attempts = spent.
+  CLASS: LAND (rung executed; G1 wiring proven; the regime question
+  passes to Boot 7)
+BOOT 7 | rung v6b P0 + discriminator v2 (82a5d1ac, staged)  <- NEXT BOOT
+  Prediction: full landing; batch = 107; guard 0x0; the P0 returns =
+  socket(2,2,0) / socket(28,2,0) / open(/dev/random) / open(/) / pipe /
+  kqueue: an fd (0) or a blocked errno each — THE CAPABILITY MATRIX;
+  socket(666) = the -errno verdict (EINVAL=22 or EAFNOSUPPORT=47 in rax
+  = -errno CONFIRMED; -1 = masked). FULL POWER CYCLE FIRST. ONE ATTEMPT.
 BOOT 6 (candidate) | rung v6 = the A3 VALUES PASS (two-pass design)
   Swap the four size-only hw probes for krecon_read: hw1 (machine, 6),
   hw2 (model, 48), hw3 (ncpu, 4), hw7 (pagesize, 4) -> the VALUES land in
