@@ -26,7 +26,7 @@ and is rebuilt around three promises:
    util-daemon restart to the main daemon), crash-report channel straight to
    the kit host page, and per-firmware verified offsets refused rather than
    guessed.
-3. **More functionality for gamers** — see the roadmap.
+3. **More functionality** — see the roadmap.
 
 ## zetaHEN roadmap (deltas over etaHEN)
 

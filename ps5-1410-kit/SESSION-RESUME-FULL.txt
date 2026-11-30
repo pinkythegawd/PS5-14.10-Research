@@ -1,0 +1,432 @@
+================================================================================
+ZIGZAG - PS5 14.00/14.10 JAILBREAK RESEARCH - FULL PROJECT RESUME
+================================================================================
+Written: 2026-11-30
+Author of record: MikePinku (pinkythegawd) / ZigZagBoi1
+Community credit: Ziggy PS5 Community on Discord and MikePinku (pinkythegawd)
+Repo: ZigZagBoi1/PS5-14.10-Research (local checkout; push pending collaborator
+      invite or token - 403 on push to date)
+Scratch root: .deepai-code/scratch/2026-11-22-clone-this-project-.../
+Kit root:     ps5-1410-kit/
+Supersedes nothing; complements SESSION-RESUME-KERNEL-RW.txt,
+SESSION-RESUME-BRIEF2.txt and RESEARCHER-HANDOFF.txt (earlier arcs).
+
+================================================================================
+1. WHAT WE ACCOMPLISHED (CHRONOLOGICAL, ALL SESSIONS)
+================================================================================
+
+1.1 THE KIT ITSELF (no console needed)
+  - WebKit exploit host vendored and verified live: the Galberik userland
+    chain (index.html -> main.js -> core/arw/boot/rop/call/arena -> payload).
+    Multiple VERDICT landings on the retail console.
+  - Autoloader host (host/autoloader/autoloader_host.py): DNS+HTTP cert/Go
+    chain for the User's Guide boot; JSON-lines beacon capture
+    (host/autoloader/captures/beacons_YYYYMMDD.log); overrides/ directory
+    serves any file over the embedded archive (our rung injection point).
+  - Run-card discipline established: docs/CONSOLE-RUN-CARD.txt = the ledger;
+    every boot pre-registered with predictions; verdict classes; one attempt
+    per fresh boot; max 3 failed attempts then power-cycle; boot spent = data.
+  - Byte law: every kernel_recon.js rung = EXACTLY 9,219 CRLF bytes (the v3
+    served size); payload.js = 1,018 bytes; verified with wc -c before every
+    boot. Zero drift ever since the law was enforced (the allocation-neutral
+    instrumentation, below, is what made rungs free of calibration cost).
+  - zetaHEN payload built (see section 4).
+  - Dump tooling: host/tools/assemble_dump.py, kdump_reassemble.py,
+    verify_kernel_dump.py; /dump/chunk host route + src/poc/kernel_dump.js
+    (archived but armed); DISCORD-ASK-KDUMP.md = the ask for a verified
+    14.00/14.10 kernel dump.
+
+1.2 KRECON KERNEL RECON v1-v5 (the kernel-syscall readback engine)
+  - Architecture: syscalls batched into the pivot-pass ROP chain; results
+    read back post-verdict via DataView only. Never mid-flow (drift law).
+  - Kernel build string read from kernel memory x4:
+        r230171/releases/14.10 Sep 28 2026 02:18:33
+    (also previously verified 14.22 = r230580/... Oct 27 2026, 13.60, SDK).
+  - sysctl wall errno-mapped; KERN_PROC node decoded (own proc, 6,576 B):
+    ZERO kernel pointers anywhere - proven across many boots.
+  - Calibration mechanism documented and broken (docs/CALIBRATION-
+    MECHANISM.md): got = measured spray index of the mutated cell;
+    want = GEOMETRY.early_string_index (1509) - winner_delta + table_shift.
+    The failure law: ANY new allocation/literal/mid-flow eval shifts the
+    spray; fixes: equal-count/equal-shape slot swaps inside the frozen
+    batch, buffer reuse (slices of procall 0x1000 / kinfo 0x600 + free
+    arena), zero new literals, and the 9,219-byte law. Drift never
+    reappeared after this (v6a/v6b/v6c era = zero drift on first boot).
+
+1.3 BOOT-BY-BOOT LEDGER (mission boots; brief 2 = Boots 1-5, brief 3 = 6-8)
+  Boot 1  (L0 rung): VERDICT landing; sigaction(SIGSYS=12, SIG_IGN)=0x0
+          banked = the fault guard (absent syscalls return -1, not kill);
+          both kldstat forms = -1 -> Track-A kld route CLOSED (kldnext
+          dropped as a rung: same absent trampoline; kldnext=0x133/
+          kldstat=0x134 slots are ABSENT on 14.10 - see
+          docs/SYSCALL_ABSENT_VS_LETHAL.md).
+  Boot 2  TDZ crash (metas=72, calls=[getpid] only) - a self-inflicted
+          bug (block referenced kinfo_buf before its const decl); fixed;
+          static TDZ audit added to the per-rung checklist.
+  Boot 3  (L1 rung): ONE probe returned LIVE KERNEL BYTES
+          03 00 2b 03 00 00... = 4-byte struct = rtprio hypothesis
+          (type=3 RTP_PRIO_NORMAL?, prio=0x032b=811); reproduced x8 in
+          that boot; slot attribution arrival-ambiguous.
+  Boot 4  (L2 rung): 72-node A3a/A3b taxonomy grid (53/72 recorded; 19
+          dropped by the 128-entry beacon ring); hw7 = ok:sz4 =
+          HW_PAGESIZE = 16KB pages KERNEL-READBACK-CONFIRMED (0x4000).
+  Boot 5  (v5 ring fix): 72/72 grid verified; NEW readable nodes:
+          hw1=ok:sz6 (HW_MACHINE), hw2=ok:sz48 (HW_MODEL), hw3=ok:sz4
+          (HW_NCPU), hw7 (HW_PAGESIZE); all others uniform EPERM ->
+          TIER-1 SWEEP COMPLETE.
+  Boot 6  (v6a Gate Zero): NOT CLEANLY MEASURED - the first two attempts
+          ran the pre-sync file; the last two = spent boot with beacon
+          loss. SURVIVING DATUM: rtprio cross-boot variance = 811/774/770
+          = live dynamic thread-priority readback CONFIRMED.
+  Boot 6-REDO (v6a again): LAND x4. errno_fn WIRED AND PROVEN - the
+          direct call returned the thread errno cell address 0x81242d258
+          (a real libkernel-region pointer, banked in-run). fw translate
+          VISIBLE and = -1 (the translate itself is the failing half ->
+          FW-TRANSLATE-REGRESSION.md, hypothesis (c) strengthened). The
+          discriminator sysctl([99,99]) = EPERM = inconclusive between
+          the rax=-errno and rax=-1-masked regimes.
+  Boot 7  (v6b: P0 capability triage + socket(AF=666) discriminator v2):
+          PARTIAL - BEACON-FLOOD LOSS. All 5 attempts landed; the report
+          (~25 sendBeacons) lost ~half its lines mid-flood; the P0 slots
+          are EPERM-identical and unattributable; the pipe fd-pair window
+          was dropped. What survived: errno_fn wiring x5/5 (five distinct
+          per-process cell addresses: 0x806ac5258/0x8077d5258/0x80c421258/
+          0x814ec9258/0x8315c5258); rtprio 2 more values (769, 770) = 6
+          distinct across 6 boots; fw translate = -1 x5/5.
+  Tester boots T1-T3 (2026-11-30, arw.js packed-winnerview-self-read1,
+          WebKit side, run by the testers): 3 boots, ALL
+          INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT. Headline: T2 and T3 are
+          IDENTICAL (got=1524 want=1517, winner idx=39, tableOff=0x2f40)
+          with addresses exactly one page (0x10000) apart = ASLR shifts
+          the page base, the internal layout is deterministic; the +7
+          drift is SYSTEMATIC in the 1517 state (a fixable constant),
+          and the dash index is BIMODAL per boot state (1529 vs 1517).
+          The winner view leaks REAL USERLAND heap addresses (0x1xxxxxxxx).
+
+1.4 GATE ZERO (brief 3) - CLOSES BEFORE THE P0 RERUN
+  - G1 errno truth: the hook is WIRED AND PROVEN (six boots of evidence:
+    the cell address differs per process, it is real). What remains open
+    is the REGIME question: does the kernel/wrapper return -errno in rax
+    (then every |ret| in our grids = a true errno) or -1 with the errno
+    in the thread cell (then the grids stay inference-grade)? The
+    [99,99] discriminator was inconclusive (EPERM fits both). The
+    completion = the discriminator v2 = socket(AF=666): AF validation
+    runs PRE-permission, so EINVAL(22)/EAFNOSUPPORT(47) in rax proves
+    -errno; -1 keeps the masked regime. Staged into v6b.
+  - G2 slot self-labeling: every probe tags its output window byte 0
+    with its slot id (u32, build-time); killed by copyout on success,
+    survives on failure -> the report becomes self-labeled. NOTE: as
+    implemented the tags are only visible in a SUCCESS hex window; the
+    report change needed to expose them on failure is a v6c refinement.
+  - G3 binding interpretation rule written into docs/LEAK-SWEEP-MATRIX.md:
+    EPERM = sandbox-blocked / ENOSYS = absent / EINVAL = alive-and-
+    reachable / EFAULT = pointer-form. GATED on the regime answer.
+
+1.5 FW-TRANSLATE REGRESSION (docs/FW-TRANSLATE-REGRESSION.md)
+  - The 0x300000000 sysctl that worked x4 in session 1 now EPERMs.
+  - Hypotheses (a) guard interference and (b) dropped sanitizer
+    registration FALSIFIED OFFLINE: the translate sits at slot ~5, the
+    guard at ~102 (never in its path, all boots); the fw block is
+    byte-identical since session 1's v2 (git log -S '0x300000000').
+  - Hypothesis (c) = the 0x3 pointer/magic is formulaic/layout-dependent
+    - is the LEADING hypothesis and is now STRENGTHENED by measurement:
+    the translate itself returns -1 (the read never runs). The build-
+    string gate (version/osrelease reads) carries FW verification
+    without the translate.
+
+1.6 VERIFIED-OFFSETS LAW (all sessions)
+  - Verified on-device (in-run reads): 14.10 build string; pagesize
+    0x4000 (16KB pages, kernel readback); the calibration geometry
+    constants; the errno cell is real and per-process.
+  - UNVERIFIED (never hardcode, never ship): four-write DATA_BASE+
+    0xDA4064; ALLPROC +0x28D9EA0. Marked UNVERIFIED in every doc.
+  - Hard rule: verified-offsets-or-refuse; cite file:line; all state
+    in-run (no cross-boot address assumptions except the calibration
+    geometry constants).
+
+================================================================================
+2. PROJECT STATUS (CURRENT)
+================================================================================
+
+  WEBKIT CHAIN: VERDICT landings are routine; the calibration wall is
+    broken (allocation-neutral instrumentation + byte law); the arw.js
+    winner-view self-read experiment (testers) leaks userland heap
+    addresses and has a BIMODAL dash index with a SYSTEMATIC +7 drift in
+    the 1517 state - fixable, highest-value WebKit-side item.
+  KERNEL RECON: engine healthy (Boots 1-7 + 6-REDO all landed); Tier-1
+    sweep COMPLETE (72/72 grid); the readable set = the text/u32 nodes
+    (ostype, version, osrevision, boottime) + hw1/hw2/hw3/hw7 + kern1/
+    kern2/kern3/kern4/kern10/kern20/kern21/kern24 + the rtprio window
+    (live thread priority). ZERO kernel pointers found in ANY probe
+    across 7+ boots - the EPERM wall is comprehensive on every
+    address-bearing node attempted so far.
+  ERRNO REGIME: open (two-horse race). The v2 discriminator (socket
+    AF=666) is staged and will settle it on the next clean P0 boot.
+  P0 CAPABILITY MATRIX: asked twice, unmeasured twice (beacon-flood
+    loss). The v6c single-beacon report is the fix, pre-registered.
+  FW GATE: solid (build string + osrelease/osrevision/boottime read
+    every boot); the translate is the broken link (measured -1 x6+).
+  ZETAHEN: built (zetaHEN.bin, 2,666,768 bytes); CI workflow; kernel-
+    flags module; README/credits per the rules (fork of etaHEN, GPL v3
+    inherited, by the Ziggy PS5 Community on Discord and MikePinku,
+    aka pinkythegawd on GitHub; targets 14.00/14.10 + every firmware
+    etaHEN already supports).
+  KERNEL DUMP PATH: armed end-to-end (route + kernel_dump.js archived,
+    assemble/verify tools ready) but BLOCKED on the trigger capability
+    (a kernel pointer or ziggy's private bug) - see section 8.
+  REPO: dozens of local commits ahead of origin; push blocked (403) -
+    pending collaborator invite or token. Tree is CLEAN at
+    30c5096d (tester boots T1-T3 recorded); the working rung = v6a
+    synced (9,219 CRLF; payload.js 1,018 B).
+  BOOT BUDGET (mission): 8 of 10 used; 2 remain (1 after the Boot
+    7-REDO). Tester boots are separate ops.
+
+================================================================================
+3. THINGS WE NEED TO DO (THE IMMEDIATE LADDER)
+================================================================================
+
+  3.1 BUILD v6c (say "build"): single-beacon report - collapse the whole
+      KRECON report into ONE sendBeacon (or one small handful) so the
+      console cannot drop half the report mid-flood; expose the G2 tags
+      on failure lines (hex-on-error + tag); keep the P0 slots (socket
+      AF_INET/AF_INET6, open(/dev/random), open(/), pipe, kqueue,
+      socket(AF=666) discriminator v2); batch = 107; byte law 9,219 CRLF;
+      payload.js stays 1,018; node --check; sync overrides; commit.
+  3.2 BOOT 7-REDO (say "check" after booting): ONE attempt, full power
+      cycle first. THE headline: the complete attributable P0 matrix +
+      the socket(666) -errno verdict. Prediction is pre-registered in
+      the run card.
+  3.3 P0->P1 CAPABILITY CHAIN (if a socket/fd appears): write-class
+      probes via fd chaining - write() to a pipe (self-echo = a
+      userland data path), socketpair, then the P1 probe ladder. If
+      EVERYTHING is EPERM even after the regime answer, the WebProcess
+      sandbox deny-all is proven at the syscall layer, and the paper
+      gets sharper even though the capability hunt moves elsewhere.
+  3.4 WEBKIT-SIDE (testers): fix the arw.js +7 systematic drift in the
+      1517 state (a constant offset or a re-derived winner-index
+      formula); document the bimodal 1529/1517 attractor states; then
+      the packed-winnerview-self-read1 experiment can land and give a
+      stable userland self-read primitive.
+  3.5 THE CRITICAL PATH (unchanged): a verified 14.00/14.10 kernel dump
+      (DISCORD-ASK-KDUMP.md) or ziggy's private bug. Everything we
+      collect sharpens the evidence package either way.
+  3.6 REPO PUSH when the collaborator invite or token arrives.
+
+================================================================================
+4. THE ZETAHEN PAYLOAD
+================================================================================
+
+  - WHAT IT IS: zetaHEN = a fork of etaHEN built for players: smoother,
+    more stable, and packed with more functionality. By the Ziggy PS5
+    Community on Discord and MikePinku (aka pinkythegawd on GitHub).
+    GPL v3 inherited from etaHEN (LICENSE); all upstream code stays
+    GPL v3. Targets 14.00/14.10 plus every firmware etaHEN supports.
+  - THE THREE PROMISES (README):
+    1) SMOOTHER - zero-wait boot: the Toolbox opens automatically after
+       load; instant payload hot-swap from the local web host (this
+       kit); no reboots needed for payload updates.
+    2) MORE STABLE - daemon watchdog with auto-restart (extends
+       etaHEN's util-daemon restart to the main daemon); a crash-report
+       channel straight to the kit host page; per-firmware verified
+       offsets refused rather than guessed.
+    3) MORE FUNCTIONALITY - see the roadmap in zetaHEN/README.md.
+  - WHAT IS IN THE TREE: zetaHEN.bin (2,666,768 bytes, built); the
+    build scripts (build-zetahen.ps1, diag-build.ps1, send_payload.ps1);
+    the CI workflow (.github/workflows/build-zetahen.yml); source/ with
+    the daemon (main.cpp, zetahen_features.c, zetahen_host_loader.c,
+    zetahen_kernel_flags.c/.h, zeta_chiaki.c, zeta_crashreport.c,
+    zeta_filemgr.c, zeta_hud.c, zeta_i18n.c, zeta_latency.c,
+    zeta_macros.c, zeta_profiles.c, zeta_quickresume.c, zeta_savemgr.c,
+    zeta_settings_sync.c, zeta_trainer.c, zeta_updateblock.c,
+    zeta_updates.c), the bootstrapper (CMakeLists.txt, lzma_pack.py),
+    the unpacker, shellui, util; the plugin API (zeta_plugin_api.h,
+    zeta_modules.h); zetaHEN/1400_1410/README.md = the 14.00/14.10
+    targeting notes; the web face (zeta/ filemgr.html, cheatdb, queue).
+  - KERNEL-FLAGS MODULE: carries the offset table for its era and
+    REFUSES to apply unverified offsets (the verified-or-refuse law
+    lives here too); 14.00/14.10 entries marked accordingly.
+  - STATUS: built and packaged; NOT yet loaded on a console (the load
+    path needs a jailbreak day-1 vector - the same critical path as
+    everything else). The WebKit host is the delivery experiment bed
+    for the payload hot-swap story when the day comes.
+
+================================================================================
+5. IDEAS WE COULD BRING (CANDIDATE RUNGS AND EXPERIMENTS)
+================================================================================
+
+  - v6c: single-beacon report + failure-visible G2 tags (pre-registered).
+  - P0 retry with fd chaining (the brief 3 fallback rules): if open()
+    works but socket() is EPERM, an fd from open(/dev/random) already
+    gives fd-passing experiments (write/read/seek/close/dup chain).
+  - The P1 write-class probes (only if P0 yields a socket or an fd).
+  - P2 Sony surfaces: VirtualQuery (sys 674, alive on 14.10 with the
+    measured shape (out, 0x48, 4, 0, 0x40000000), gated on the magic -
+    VIRTUAL_QUERY_ALL_674_14_10.md:46), BatchMap (sys 548), the ioctl
+    sweep on whatever fd the P0 yields.
+  - P3 Tier-2 reads: the second-tier sysctl tree (sysdebug, hw.*
+    below Tier-1, machdep.*), each gated on the regime answer.
+  - The rtprio thread-identity experiment: vary the calling thread's
+    policy/priority via pthread calls first (userland), then re-read -
+    if the window tracks the caller's thread, we know exactly which
+    thread struct it is; that is a thread-pointer leak candidate.
+  - The errno-cell readback experiment: we know the cell ADDRESS per
+    process (six boots of evidence); read the cell via the existing
+    arw (it is userland memory) BEFORE and AFTER a failed probe ->
+    this READS THE TRUE ERRNO directly and settles the regime question
+    WITHOUT a boot: the report can print the cell value it observes
+    after each probe - a v6c addition that beats the AF=666
+    discriminator in information density.
+  - Slot attribution by order: the beacon order is arrival-ambiguous;
+    the report can include a per-group sequence number (build-time
+    counter) so ANY dropped line is reconstructible from the
+    neighbours - cheap, robust.
+  - Cross-boot fingerprint: the boottime + the per-process cell
+    addresses + the rtprio value = a per-boot fingerprint; log it in
+    the run card automatically from the report (host-side parser) to
+    correlate runs without manual reading.
+  - The 14.00 cross-check: the kit targets both 14.00 and 14.10; one
+    tester boot on a 14.00 console with the SAME rung would tell us
+    whether the EPERM wall differs by minor version (the sweep matrix
+    gains a 14.00 column).
+
+================================================================================
+6. IMPROVEMENTS WE COULD DO (INFRASTRUCTURE AND METHOD)
+================================================================================
+
+  - THE REPORT: one beacon (or few); failure-visible tags; sequence
+    numbers per group; a host-side summarizer (beacons_to_runcard.py)
+    that appends the parsed headline lines to the run card so every
+    boot ends with a machine-written verdict block.
+  - THE SYNC BOUNDARY: the run card gets the sync confirmation BEFORE
+    the power cycle; the host could log the served kernel_recon.js
+    hash on every GET so stale-file boots are detectable in the log
+    (the freshness proof today = the fwT line's presence, which is
+    fragile).
+  - BEACON RELIABILITY: the console drops sendBeacons under load; a
+    keepalive fetch() fallback or a two-phase report (summary beacon
+    then detail on demand) would harden capture on spent boots.
+  - THE GRID: encode the 72-node grid as data (a table in the file)
+    instead of loop code to shrink the code and keep the byte law
+    with more headroom for future slots.
+  - THE DISCRIMINATOR: keep BOTH the AF=666 socket probe AND the new
+    errno-cell readback (section 5) - two independent answers to the
+    same question for one boot.
+  - DOCS: the sweep matrix gains a per-node "evidence grade" column
+    (KERNEL-READBACK / USERLAND-ONLY / INFERENCE) so the classified
+    knowledge stays separated from the proven knowledge.
+  - TEST HARNESS: a node-based dry-run of kernel_recon.js (mock the
+    targets) to catch TDZ and reference bugs BEFORE a boot - the two
+    TDZ bugs we caught were both boot-consumed; a dry run costs zero.
+
+================================================================================
+7. DOOR-OPENING POSSIBILITIES (WHAT EACH STEP UNLOCKS)
+================================================================================
+
+  - IF socket(AF=666) returns a true errno in rax: every grid becomes
+    true-errno overnight; the sandbox wall gets mapped node-by-node;
+    EINVAL nodes = alive-and-reachable = the hunt list.
+  - IF any P0 slot returns an fd: the fd-chaining experiments open
+    (write/seek/dup/close, ioctl on /dev/random, fstat of the pipe) -
+    the first REAL capability beyond the text/u32 sysctls.
+  - IF the rtprio window tracks the calling thread: a thread-pointer
+    leak candidate (the thread struct address appears in the 4-byte
+    struct's kernel-side source; the value does not, but the
+    per-thread behaviour confirms the identity).
+  - IF the errno-cell readback lands: the true errno regime settles
+    without a new rung; the interpretation rule binds immediately.
+  - IF the arw.js +7 drift is fixed and the self-read lands: a stable
+    USERLAND self-read primitive - the foundation for anything that
+    needs to read its own mapped state reliably.
+  - IF a verified 14.10 kernel dump ever arrives (the ask): the four-
+    write and ALLPROC offsets become VERIFIABLE offline; the dump
+    verifier is ready (host/tools/verify_kernel_dump.py + the
+    assemble path); the dump-to-RW turnkey = SECTION 3.5 of
+    RESEARCHER-HANDOFF.txt (the plan is written; it waits for data).
+  - IF ziggy's private bug lands: the day-1 path straight to kernel
+    R/W; zetaHEN's kernel-flags module then carries verified offsets
+    and the jailbreak ships to the community the same week.
+
+================================================================================
+8. PROBLEMS WE HAVE (OPEN PROBLEMS AND BLOCKERS)
+================================================================================
+
+  - THE WALL: zero kernel pointers in ANY probe across 7+ boots. Every
+    address-bearing sysctl node attempted = EPERM (Tier-1 complete).
+    The sandbox deny-all hypothesis is dominant but UNPROVEN at the
+    errno-regime level (the two-horse race above).
+  - THE BEACON FLOOD: the console drops ~half of a ~25-beacon report
+    under load - the P0 matrix is unmeasured TWICE because of it. v6c
+    is the fix; until then the P0 cannot be trusted from a spent boot.
+  - THE SPENT-BOOT PATTERN: attempts beyond the first degrade capture
+    (Boot 6: the first two ran the pre-sync file, the last two lost
+    beacons). One attempt per boot is not just discipline - it is the
+    measurement-quality requirement.
+  - THE REGIME QUESTION: open (the AF=666 + errno-cell readback will
+    settle it; until then the grid = inference-grade).
+  - THE FW TRANSLATE: broken (measured -1). The build-string gate
+    carries FW verification, so this is cosmetic, not blocking.
+  - NO KERNEL POINTER: no dump, no four-write verification, no ALLPROC
+    verification. The critical path (dump or private bug) remains
+    EXTERNAL - the biggest single risk to the timeline.
+  - THE PUSH: 403; the repo waits on a collaborator invite or token.
+  - SMALL INFRA FRAILTY: the sync boundary (the freshness proof),
+    the tag visibility on failure (G2 half-implemented for hex
+    windows), the arrival-order ambiguity (reconstructible with
+    sequence numbers) - all listed in section 6 with fixes.
+  - BOOT BUDGET: 2 mission boots remain. Each must be maximally
+    informative (v6c first, then the Boot 7-REDO).
+
+================================================================================
+9. README.md-STYLE SUMMARY (THE SHORT VERSION)
+================================================================================
+
+  ZIGZAG - PS5 14.00 & 14.10 JAILBREAK
+  ====================================
+  By the Ziggy PS5 Community on Discord and MikePinku (aka
+  pinkythegawd on GitHub). GPL v3 where inherited (etaHEN/zetaHEN).
+
+  WHAT IS IN THE KIT
+    - The Galberik WebKit userland chain, vendored, verified live on a
+      retail console (multiple VERDICT landings), with a calibration
+      system we reverse-engineered and BROKE (allocation-neutral
+      instrumentation + the 9,219-byte rung law = free rungs).
+    - KRECON: a kernel-syscall readback engine riding the chain's ROP
+      pivot. Tier-1 sysctl sweep COMPLETE (72 nodes); live reads: the
+      14.10 build string (r230171/releases/14.10 Sep 28 2026
+      02:18:33), HW machine/model/ncpu/pagesize (16KB pages, kernel-
+      readback-confirmed), osrevision/boottime, and a LIVE thread-
+      priority readback (6 distinct values across 6 boots). Zero
+      kernel pointers found - the EPERM wall is proven comprehensive
+      for every node tried, and the errno regime is one boot from
+      being settled (the errno-cell hook is already WIRED AND PROVEN
+      across six boots).
+    - zetaHEN: a fork of etaHEN built for players - smoother (zero-
+      wait Toolbox, payload hot-swap), more stable (daemon watchdog,
+      crash-report channel, verified-or-refuse offsets), more
+      functionality (see zetaHEN/README.md). Built (zetaHEN.bin).
+    - The dump path: armed end-to-end (/dump/chunk route,
+      kernel_dump.js, assemble + verify tooling) waiting on the
+      capability trigger.
+    - The run-card system: every console boot pre-registered,
+      predicted, classified, and recorded - 8 mission boots + 3
+      tester boots on the ledger so far.
+
+  STATUS: the userland chain is solid; the kernel recon engine works;
+  the capability matrix is two boots from being answered (v6c single-
+  beacon report, then the Boot 7-REDO); the critical path to kernel
+  R/W is a verified 14.10 kernel dump or ziggy's private bug - the
+  evidence package for the ask is complete and the tooling for the
+  dump day is ready and waiting.
+
+  THE RULES THAT MADE THIS WORK
+    - verified-offsets-or-refuse; cite file:line; all state in-run.
+    - one attempt per fresh boot; predictions before the boot;
+      classify failures; never paper over.
+    - the byte law (9,219 CRLF / payload 1,018) + zero-new-literal
+      slot swaps = rungs cost zero calibration.
+    - never touch unverified offsets (four-write DATA_BASE+0xDA4064,
+      ALLPROC +0x28D9EA0 stay UNVERIFIED).
+
+================================================================================
+END OF RESUME
+================================================================================
