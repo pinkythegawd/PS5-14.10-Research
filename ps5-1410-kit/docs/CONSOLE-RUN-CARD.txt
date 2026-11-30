@@ -1,0 +1,47 @@
+================================================================================
+CONSOLE RUN CARD — ZigZag 14.10 (leak sweep + KRECON batch)
+================================================================================
+
+1. HOST (keep this window alive for the WHOLE test — a dead resolver makes
+   every console connection time out):
+
+   cd ps5-1410-kit\host\autoloader
+   python autoloader_host.py --ip 10.86.252.9 --http-port 80 --verbose --no-update-check
+
+   Expect: banner -> DNS on UDP 53 / HTTP on TCP 80 / HTTPS on TCP 443
+           -> "Waiting for PS5 connection..."
+
+2. CONSOLE:
+   - Settings -> Network -> BELL688 -> Options -> Advanced Settings:
+       Primary DNS   = 10.86.252.9
+       Secondary DNS = 10.86.252.9
+   - The connection test WILL say "can't connect to the internet" — that is
+     the PSN block working. Ignore it. Do not change settings.
+   - FULL power off (not rest mode) -> power on
+   - Settings -> User's Guide / Helpful Info
+   - Accept the certificate warning if shown (look for a proceed option)
+   - The chain auto-runs: watch the page for the verdict pid (e.g. VERDICT 126)
+   - Retry on INCONCLUSIVE_CAL_INDEX_DRIFT / INCONCLUSIVE_THENABLE_TABLE_RANGE
+     — those are known heap-layout flakiness; just reopen the Guide.
+
+3. WHERE THE RESULTS LAND:
+   ps5-1410-kit\host\autoloader\captures\beacons_<date>.log
+
+   Beacon tags this run:
+     VERDICT <pid>            the userland chain landed
+     POC ret=...              notify executed in the pivot chain
+     KRECON-REPORT/SPARSE/DONE   kernel recon (regression set, ~108 calls)
+     LEAK-PROBE {...}         one per Track-A probe (JSON: id/call/ret/errno/
+                              buf_cksum/pointer_qwords)
+     DUMP-BASE-CANDIDATE      kldstat returned a kernel-range VA (!!)
+     DUMP-STANDBY             kernel_dump.js armed but not fireable (expected)
+
+4. AFTER THE RUN, PASTE THE TAGS OR JUST SAY "check" — the beacon log gets
+   parsed for the errno taxonomy and any pointer-shaped qword.
+
+5. IF DUMP-BASE-CANDIDATE APPEARS:
+   The confirmed base is written by hand to
+   ps5-1410-kit\host\autoloader\overrides\zeta\base.json  (SAME BOOT ONLY):
+       {"base": "0xffffffff8XXXXXXX", "source": "kldstat", "boot": "<today>"}
+   Reopen the Guide in the SAME BOOT to re-run the chain with the base live.
+================================================================================

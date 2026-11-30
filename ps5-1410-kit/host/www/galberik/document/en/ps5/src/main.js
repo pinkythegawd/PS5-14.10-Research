@@ -90,6 +90,7 @@ async function main() {
   await load_script('src/native/arena.js');
   await load_script('src/userland.js');
   await load_script('src/poc/kernel_recon.js');
+  await load_script('src/poc/kernel_dump.js');
 
   const result = await arw_main();
 

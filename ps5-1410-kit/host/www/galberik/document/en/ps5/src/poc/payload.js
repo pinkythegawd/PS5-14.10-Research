@@ -28,5 +28,10 @@ function poc_run() {
     for (const call of recon) plan.push(call);
   }
 
+  // zetaHEN fork: kernel dump (mission Track B) fires here when armed —
+  // this is the healthy native-call window. kdump_pre_run stays in standby
+  // until both the confirmed base and a read primitive exist.
+  if (typeof kdump_pre_run === 'function') kdump_pre_run();
+
   return plan;
 }
