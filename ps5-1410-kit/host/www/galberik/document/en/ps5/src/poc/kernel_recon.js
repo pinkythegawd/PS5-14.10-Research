@@ -1,4 +1,6 @@
-//#region Kernel Recon (read-only)
+//#region Kernel Recon — batched syscall-surface experiment (read-only)
+// Contract: payload.js poc_run (re-declared there) calls krecon_build_requests();
+// boot.js runs calls=[getpid]+[notify]+recon, rax at RESULT_OFF+i*8, metas 1:1.
 
 const KRECON_TOPLEVEL = 32; // sysctl top-level nodes mapped
 const KRECON_KERNSUB = 32; // CTL_KERN second-level nodes mapped
@@ -23,14 +25,14 @@ function krecon_req(rax, args, meta) {
   KRECON_METAS.push(meta);
 }
 
-// Existence/size probe
+// Existence/size probe: old=NULL with a real oldlenp slot the kernel fills.
 function krecon_probe(mib_values, name) {
   const mib = krecon_mib(mib_values);
   const size = malloc(8);
   krecon_req(SYSCALL.sysctl, [mib, mib_values.length, 0, size, 0, 0], { kind: 'probe', name: name, size: size });
 }
 
-// Node read w/ preallocated buffer
+// Node read with a preallocated buffer wired to oldlenp at build time.
 function krecon_read(mib_values, buf_size, meta) {
   const mib = krecon_mib(mib_values);
   const buf = malloc(buf_size);
@@ -54,13 +56,15 @@ function krecon_string_arg(text) {
   return { buf: buf, len: bytes.length };
 }
 
-//#region plan builder
-// Called by payload.js poc_run; metas 1:1 with calls.
+//#region plan builder — runs at pivot-pass time inside healthy machinery
+// Called by payload.js's poc_run. Returns the recon requests to append after
+// the notify. Metas: [pid, skip(notify), ...recon] matching calls =
 // [getpid, notify, ...recon].
 function krecon_build_requests() {
   KRECON_REQUESTS.length = 0;
   KRECON_METAS.length = 0;
 
+  // index 0 = boot.js getpid, index 1 = the notify request (payload.js)
   KRECON_METAS.push({ kind: 'val', name: 'pid' });
   KRECON_METAS.push({ kind: 'skip', name: 'notify' });
 
@@ -68,7 +72,8 @@ function krecon_build_requests() {
   krecon_req(SYSCALL.getuid, [], { kind: 'val', name: 'uid' });
   krecon_req(SYSCALL.is_in_sandbox, [], { kind: 'val', name: 'sandbox' });
 
-// fw via kern.sdk_version: translate then read
+  // firmware via kern.sdk_version: translate then read, in one chain —
+  // the translate writes the 2-word MIB the read consumes right after.
   const fw_name = krecon_string_arg('kern.sdk_version');
   const fw_mib = malloc(8);
   const fw_xlen = malloc(8);
@@ -79,41 +84,34 @@ function krecon_build_requests() {
   write64(fw_len, 8);
   krecon_req(SYSCALL.sysctl, [fw_mib, 2, fw_buf, fw_len, 0, 0], { kind: 'fw', name: 'fw', buf: fw_buf, len: 8 });
 
-// build-string reads
+  // kernel memory strings — the build string is FW-verification evidence
   krecon_read([1, 1], 0x80, { kind: 'text', name: 'ostype' });
   krecon_read([1, 2], 0x80, { kind: 'text', name: 'osrelease' });
   krecon_read([1, 4], 0x200, { kind: 'text', name: 'version' });
   krecon_read([1, 3], 8, { kind: 'u32', name: 'osrevision' });
   krecon_read([1, 21], 16, { kind: 'hex', name: 'boottime' });
 
-  // top-level sysctl map (L2: the 32 slots host the taxonomy instead)
+  // top-level sysctl map
+  for (let node = 0; node < KRECON_TOPLEVEL; node++) krecon_probe([node], 'top' + node);
 
-// CTL_KERN map (L2: permitted set + the L1 swap slots)
-  for (let k = 1; k <= KRECON_KERNSUB; k++) if (k === 1 || k === 2 || k === 3 || k === 4 || k === 10 || k === 20 || k === 21 || k === 24 || k === 22 || k === 23 || k === 32) krecon_probe([1, k], 'kern' + k);
-  // L1 rung: cpuset A/B + rtprio
-  const mask_a = kinfo_buf + 0x880;
-  const mask_b = kinfo_buf + 0x900;
-  const rtp_buf = kinfo_buf + 0x980;
-  krecon_req(SYSCALL.cpuset_getaffinity, [1, 2, -1, 0x80, mask_a], { kind: 'hex', name: '', buf: mask_a, len: 0x40 });
-  krecon_req(SYSCALL.cpuset_getaffinity, [3, 3, -1, 0x80, mask_b], { kind: 'hex', name: '', buf: mask_b, len: 0x40 });
-  krecon_req(SYSCALL.rtprio_thread, [0, 0, rtp_buf], { kind: 'hex', name: '', buf: rtp_buf, len: 0x10 });
+  // CTL_KERN second-level map
+  for (let k = 1; k <= KRECON_KERNSUB; k++) krecon_probe([1, k], 'kern' + k);
 
-// KERN_PROC subnode map vs pid 0 (L2: keep 5)
-  for (let x = 0; x < 5; x++) krecon_probe([1, 14, x, 0], 'proc' + x);
-  // L2 rung: A3 taxonomy
-  for (let h = 0; h <= 30; h++) krecon_probe([6, h], 'hw' + h);
-  for (let n = 0; n <= 40; n++) krecon_probe([4, n], 'net' + n);
+  // KERN_PROC subnode map against pid 0 (swapper exists every boot)
+  for (let x = 0; x < KRECON_PROCSUB; x++) krecon_probe([1, 14, x, 0], 'proc' + x);
 
-// KERN_PROC_ALL
+  // KERN_PROC_ALL: real kernel proc-structure read if retail allows it
   const procall_buf = krecon_read([1, 14, 0], 0x1000, { kind: 'hex', name: 'procall' });
 
-// swapper kinfo_proc
+  // swapper kinfo_proc: raw struct layout reference
   const kinfo_buf = krecon_read([1, 14, 1, 0], 0x600, { kind: 'hex', name: 'kinfo0' });
 
-  // L0 rung: guard + kldstat x2
+  // L0 rung: sigaction(12,SIG_IGN) guard + kldstat(1)/(0,name=kernel), sys
+  // 0x134 (absent on 14.10: SYSCALL_ABSENT_VS_LETHAL.md). kld_file_stat
+  // ver@0x000=0x814 refs@0x404 addr@0x408, hex @+0x400; buffers reused.
   const stat_a = procall_buf; // 0x814 @+0; procall line now shows its head
   const stat_b = kinfo_buf + 0x60; // ends +0x874; kinfo report stays clean
-  const act_buf = kinfo_buf + 0x990; // sigaction in free arena (past L1 masks)
+  const act_buf = kinfo_buf + 0x880; // sigaction in free arena
   write32(stat_a, 0x814);
   write32(stat_b, 0x814);
   write32(stat_b + 4, 0x6e72656b); // kern
@@ -127,7 +125,7 @@ function krecon_build_requests() {
 }
 //#endregion
 
-//#region report
+//#region report — post-verdict, stage-DataView only, zero native machinery
 function krecon_stage_hex(buf, length) {
   const offset = buf - native_context.stage.backing;
   let out = '';
@@ -229,4 +227,4 @@ function recon_report() {
   flush_beacons();
 }
 //#endregion
-//                                                                                                                                                                                                                                                                                                                                
+//                                                        
