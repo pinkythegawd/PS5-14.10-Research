@@ -25,7 +25,7 @@ const KRECON_METAS = [];
 // one extra XHR before the spray shifts the calibration by one allocation.
 // leak1 = Tier-1 probes only; leak2/leak3 = min-content + one mib sweep;
 // full = the whole regression set.
-const KRECON_PLAN_DEFAULT = 'leak1';
+const KRECON_PLAN_DEFAULT = 'leak1a';
 
 function krecon_ename(errno) {
   const names = { 1: 'EPERM', 2: 'ENOENT', 9: 'EBADF', 12: 'ENOMEM', 13: 'EACCES', 14: 'EFAULT', 22: 'EINVAL', 34: 'ERANGE', 78: 'ENOSYS' };
@@ -95,6 +95,14 @@ function krecon_build_requests() {
   beacon('KRECON-PLAN', 'mode=' + mode);
   if (mode === 'leak1') {
     leak_plan_tier1();
+    return KRECON_REQUESTS;
+  }
+  if (mode === 'leak1a') {
+    leak_plan_boring(); // kldnext + cpuset + rtprio only — no kldstat
+    return KRECON_REQUESTS;
+  }
+  if (mode === 'leak1b') {
+    leak_plan_kldstat(); // the exotic probe alone — hang suspect #1
     return KRECON_REQUESTS;
   }
   if (mode === 'leak2') {
@@ -228,11 +236,18 @@ function leak_plan_mib(top, count, prefix) {
   for (let k = 0; k < count; k++) krecon_probe([top, k], prefix + k, { leak: true, id: 'A3', call: 'sysctl [' + top + ',' + k + ']', args_summary: 'old=NULL,oldlenp=slot' });
 }
 
-// Tier 1: direct VA exposure probes
+// Tier 1: direct VA exposure probes (kldstat + the boring three)
 function leak_plan_tier1() {
-  // A1a: kldstat(-1, stat) with stat.name = "kernel". FreeBSD kldstat(2)
-  // resolves by name when id = -1; stat.address = kernel load VA if the
-  // call is permitted on retail. FreeBSD amd64 kldstat = 148 (0x94).
+  leak_plan_kldstat();
+  leak_plan_boring();
+}
+
+// A1a: kldstat(-1, stat) with stat.name = "kernel". FreeBSD kldstat(2)
+// resolves by name when id = -1; stat.address = kernel load VA if the call
+// is permitted on retail. FreeBSD amd64 kldstat = 148 (0x94).
+// HANG SUSPECT #1 (21:14 run: pivot never returned after pass-2 trigger) —
+// bisection plans leak1a (without) / leak1b (alone) isolate it.
+function leak_plan_kldstat() {
   const stat = LEAK_ALLOC(KLDSTAT_BUF);
   const stat_off = stat - native_context.stage.backing;
   stage_view.setUint32(stat_off, 1, true); // stat.version = 1
@@ -244,7 +259,10 @@ function leak_plan_tier1() {
     leak: true, id: 'A1a', call: 'kldstat(-1, &stat{version=1,name="kernel"})',
     args_summary: 'id=-1,stat@stage',
   });
+}
 
+// the three boring Tier-1 probes (kldnext + cpuset + rtprio)
+function leak_plan_boring() {
   // A1b: kldnext(0) -> first module id (or EPERM). FreeBSD amd64 = 146.
   krecon_req(0x92, [0], {
     kind: 'val', name: 'kldnext0',
