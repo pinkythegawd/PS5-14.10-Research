@@ -1,47 +1,79 @@
 ================================================================================
-CONSOLE RUN CARD — ZigZag 14.10 (leak sweep + KRECON batch)
+CONSOLE RUN CARD — mission brief 2 (break BLOCKED-BY-CALIBRATION, land one rung)
 ================================================================================
+FROZEN STATE LAW
+  Guaranteed-landing v3 set = commit 0d18461b (one `git checkout` away, always).
+  Per-boot sequence: git status clean -> byte check -> run card update -> host up
+  -> full power cycle -> ONE attempt -> harvest -> record -> revert if failed.
 
-1. HOST (keep this window alive for the WHOLE test — a dead resolver makes
-   every console connection time out):
+REVERT COMMAND (back to guaranteed landing):
+  cd PS5-14.10-Research
+  git checkout 0d18461b -- ps5-1410-kit/host/www/galberik/document/en/ps5/src/poc/kernel_recon.js
+  cp ps5-1410-kit/host/www/galberik/document/en/ps5/src/poc/kernel_recon.js \
+     ps5-1410-kit/host/autoloader/overrides/src/poc/kernel_recon.js
 
-   cd ps5-1410-kit\host\autoloader
-   python autoloader_host.py --ip 10.86.252.9 --http-port 80 --verbose --no-update-check
+RUNG SWITCHES (cumulative; each = its own commit, byte-length law = 9,219 B CRLF):
+  L0 = the L0 commit  (guard + kldstat x2)          <- NEXT BOOT
+  L1 = the L1 commit  (L0 + cpuset x2 + rtprio)
+  L2 = the L2 commit  (L1 + A3a/A3b mib taxonomy)
+  To switch to a rung: git checkout <commit> -- <path above>; cp to overrides.
+  Byte check before every boot:
+    wc -c ps5-1410-kit/host/autoloader/overrides/src/poc/kernel_recon.js   # 9219
+    wc -c ps5-1410-kit/host/autoloader/overrides/src/poc/payload.js        # 1018
 
-   Expect: banner -> DNS on UDP 53 / HTTP on TCP 80 / HTTPS on TCP 443
-           -> "Waiting for PS5 connection..."
+HOST:
+  cd ps5-1410-kit\host\autoloader
+  python autoloader_host.py --ip 10.86.252.9 --http-port 80 --verbose --no-update-check
+CONSOLE: DNS 10.86.252.9 (both) -> full power off/on -> User's Guide -> accept
+  cert -> chain auto-runs. ONE attempt per boot. Max 3 failed attempts before a
+  power cycle; after 3 the boot is spent and the data is noise.
 
-2. CONSOLE:
-   - Settings -> Network -> BELL688 -> Options -> Advanced Settings:
-       Primary DNS   = 10.86.252.9
-       Secondary DNS = 10.86.252.9
-   - The connection test WILL say "can't connect to the internet" — that is
-     the PSN block working. Ignore it. Do not change settings.
-   - FULL power off (not rest mode) -> power on
-   - Settings -> User's Guide / Helpful Info
-   - Accept the certificate warning if shown (look for a proceed option)
-   - The chain auto-runs: watch the page for the verdict pid (e.g. VERDICT 126)
-   - Retry on INCONCLUSIVE_CAL_INDEX_DRIFT / INCONCLUSIVE_THENABLE_TABLE_RANGE
-     — those are known heap-layout flakiness; just reopen the Guide.
+================================================================================
+L0 REPORT-LINE MAP (the three swapped slots are the LAST KRECON-REPORT lines,
+identified by order; metas use name='' so no new literals are materialized):
+  line -3  guard        sigaction(12, SIG_IGN)   'val'  0x0=ok / errno=..
+  line -2  kldstat-id   kldstat(1, stat_a)       'hex'  window stat_a+0x400:
+           refs@+0x404, address@+0x408 (a kernel VA would read 0xffff........)
+  line -1  kldstat-name kldstat(0, name kernel)  'hex'  window stat_b+0x400
+  stat_a = procall_buf+0x000 (procall's own report line now shows stat_a's
+  head: first 4 bytes = 14 08 00 00 = version 0x814 = buffer wiring check).
+  stat_b = kinfo_buf+0x60 (kinfo0's 96-byte report stays clean; stat_b tail
+  covers the three unused path buffers + free arena).
 
-3. WHERE THE RESULTS LAND:
-   ps5-1410-kit\host\autoloader\captures\beacons_<date>.log
+BOOT LOG (pre-registered predictions; fill in results verbatim)
+--------------------------------------------------------------------------------
+BOOT 1 | rung L0 (padded, allocation-neutral swap)
+  PREDICTION: full landing. VERDICT + POC + KRECON-PLAN absent (v3 payload) +
+  KRECON-REPORT complete incl. build string r230171/releases/14.10 ..., then
+  guard=0x0, kldstat-id = -1/errno-?, kldstat-name = -1/errno-? (absent slot:
+  docs/SYSCALL_ABSENT_VS_LETHAL.md), NO CAL_INDEX_DRIFT (byte-length law test
+  = CALIBRATION-MECHANISM.md Q1).
+  RESULT: <fill in>
+  CLASS:  <LAND / CAL_INDEX_DRIFT / STAGE_STOP|* / POC_ERR / pivot-death>
 
-   Beacon tags this run:
-     VERDICT <pid>            the userland chain landed
-     POC ret=...              notify executed in the pivot chain
-     KRECON-REPORT/SPARSE/DONE   kernel recon (regression set, ~108 calls)
-     LEAK-PROBE {...}         one per Track-A probe (JSON: id/call/ret/errno/
-                              buf_cksum/pointer_qwords)
-     DUMP-BASE-CANDIDATE      kldstat returned a kernel-range VA (!!)
-     DUMP-STANDBY             kernel_dump.js armed but not fireable (expected)
+BOOT 2 (only if Boot 1 = CAL_INDEX_DRIFT got=want-1) | rung L0 + GEOMETRY -1
+  PREDICTION: full landing (M3: decrease early_string_index AND
+  early_dash_index by 1 in firmware/calibration/14.10.js, pad byte length).
+  RESULT: <fill in>
 
-4. AFTER THE RUN, PASTE THE TAGS OR JUST SAY "check" — the beacon log gets
-   parsed for the errno taxonomy and any pointer-shaped qword.
+BOOT 3 (only if Boot 1 lands but guard line shows sigaction absent/failed)
+  VARIANT: replicate the three path allocations (krecon_string_arg x3 kept
+  alive) if the drift implicates the mid-flow object stream; else proceed L1.
 
-5. IF DUMP-BASE-CANDIDATE APPEARS:
-   The confirmed base is written by hand to
-   ps5-1410-kit\host\autoloader\overrides\zeta\base.json  (SAME BOOT ONLY):
-       {"base": "0xffffffff8XXXXXXX", "source": "kldstat", "boot": "<today>"}
-   Reopen the Guide in the SAME BOOT to re-run the chain with the base live.
+BOOT 4 | rung L1 (cpuset shape A (1,2,-1), shape B (3,3,-1), rtprio(0,0,&rtp))
+  PREDICTION: at least one cpuset shape returns 0 with the CPU mask hex;
+  rtprio = 0 with type/prio in the window. EINVAL on a shape = the numbering
+  resolved (record which); EPERM = present-but-blocked.
+  RESULT: <fill in>
+
+BOOT 5 | rung L2 (A3a {6,k} k=0..30, A3b {4,k} k=0..40)
+  PREDICTION: 72-node errno grid; any node returning 0/sz = flagged.
+  RESULT: <fill in>
+
+FAILURE SIGNATURE LEDGER (classify, never paper over):
+  CAL_INDEX_DRIFT got=want-1  -> pre-spray stream shifted (Q1/Q2 protocol)
+  STAGE_STOP|STRERROR_GOT     -> native-phase displacement (boot.js:206)
+  POC_ERR <msg>               -> payload-side build error (boot.js:408 catch)
+  no SETTER_RETURN pass=2     -> pivot death (webview crash-loop ~2.5 s cadence)
+  THENABLE_* INCONCLUSIVE     -> known self-recovering flake; do not fix
 ================================================================================

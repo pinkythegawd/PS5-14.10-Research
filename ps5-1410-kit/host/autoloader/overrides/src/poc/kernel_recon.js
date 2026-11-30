@@ -1,18 +1,6 @@
 //#region Kernel Recon — batched syscall-surface experiment (read-only)
-// Injection contract: boot.js dynamically re-loads src/poc/payload.js inside
-// arw_main, and payload.js's poc_run re-declares poc_run — any wrapper here
-// would be clobbered. So payload.js's own poc_run calls krecon_build_requests()
-// (defined below; main.js loads this file before boot.js loads payload.js)
-// and appends the recon syscalls to the pivot-pass ROP chain. boot.js then
-// executes calls = [getpid] + [notify, ...recon] and stores each call's rax
-// at RESULT_OFF + i*8. KRECON_METAS[i] describes calls[i] 1:1:
-// [pid, skip(notify), ...recon].
-// recon_report() runs post-verdict and reads stage memory only — zero native
-// machinery, so the report cannot fault the chain.
-// Read-only discipline: sysctl probes/reads, getuid/sandbox, O_RDONLY opens
-// that are never read from. A bad pointer or missing node returns errno,
-// never a crash.
-// Beacon tags: KRECON-REPORT / KRECON-DONE, flushed per group.
+// Contract: payload.js poc_run (re-declared there) calls krecon_build_requests();
+// boot.js runs calls=[getpid]+[notify]+recon, rax at RESULT_OFF+i*8, metas 1:1.
 
 const KRECON_TOPLEVEL = 32; // sysctl top-level nodes mapped
 const KRECON_KERNSUB = 32; // CTL_KERN second-level nodes mapped
@@ -56,6 +44,7 @@ function krecon_read(mib_values, buf_size, meta) {
     buf: buf,
     len: buf_size,
   });
+  return buf; // L0: callers reuse the allocation as probe scratch
 }
 
 function krecon_string_arg(text) {
@@ -112,16 +101,25 @@ function krecon_build_requests() {
   for (let x = 0; x < KRECON_PROCSUB; x++) krecon_probe([1, 14, x, 0], 'proc' + x);
 
   // KERN_PROC_ALL: real kernel proc-structure read if retail allows it
-  krecon_read([1, 14, 0], 0x1000, { kind: 'hex', name: 'procall' });
+  const procall_buf = krecon_read([1, 14, 0], 0x1000, { kind: 'hex', name: 'procall' });
 
   // swapper kinfo_proc: raw struct layout reference
-  krecon_read([1, 14, 1, 0], 0x600, { kind: 'hex', name: 'kinfo0' });
+  const kinfo_buf = krecon_read([1, 14, 1, 0], 0x600, { kind: 'hex', name: 'kinfo0' });
 
-  // kernel-interesting device nodes: open only, never read, fd stays open
-  for (const dev of ['/dev/klog', '/dev/kmem', '/dev/mem']) {
-    const path = krecon_string_arg(dev);
-    krecon_req(SYSCALL.open, [path.buf, O_RDONLY, 0], { kind: 'val', name: 'open:' + dev });
-  }
+  // L0 rung: sigaction(12,SIG_IGN) guard + kldstat(1)/(0,name=kernel), sys
+  // 0x134 (absent on 14.10: SYSCALL_ABSENT_VS_LETHAL.md). kld_file_stat
+  // ver@0x000=0x814 refs@0x404 addr@0x408, hex @+0x400; buffers reused.
+  const stat_a = procall_buf; // 0x814 @+0; procall line now shows its head
+  const stat_b = kinfo_buf + 0x60; // ends +0x874; kinfo report stays clean
+  const act_buf = kinfo_buf + 0x880; // sigaction in free arena
+  write32(stat_a, 0x814);
+  write32(stat_b, 0x814);
+  write32(stat_b + 4, 0x6e72656b); // kern
+  write32(stat_b + 8, 0x00006c65); // el
+  write64(act_buf, 1); // SIG_IGN
+  krecon_req(SYSCALL.sigaction, [12, act_buf, 0], { kind: 'val', name: '' });
+  krecon_req(0x134, [1, stat_a, 0], { kind: 'hex', name: '', buf: stat_a + 0x400, len: 0x20 });
+  krecon_req(0x134, [0, stat_b, 0], { kind: 'hex', name: '', buf: stat_b + 0x400, len: 0x20 });
 
   return KRECON_REQUESTS;
 }
@@ -229,3 +227,4 @@ function recon_report() {
   flush_beacons();
 }
 //#endregion
+//                                                        
