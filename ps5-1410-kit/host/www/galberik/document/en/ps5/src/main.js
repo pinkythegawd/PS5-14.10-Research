@@ -89,6 +89,7 @@ async function main() {
   await load_script('src/native/call.js');
   await load_script('src/native/arena.js');
   await load_script('src/userland.js');
+  await load_script('src/poc/kernel_recon.js');
 
   const result = await arw_main();
 
@@ -99,15 +100,14 @@ async function main() {
 
   logger.info(`pid = ${result.verdict}`);
 
-  // Kernel recon: read-only syscall-surface experiment. Runs strictly after
-  // the verdict is settled, so its failures can never invalidate the verdict;
-  // every finding is beaconed (KRECON-*), never thrown.
+  // Kernel recon report: the recon syscalls already executed inside the pivot
+  // chain (poc_run was wrapped); here we only read back stage memory and
+  // beacon the findings. Zero native machinery, so this cannot fault.
   try {
-    await load_script('src/poc/kernel_recon.js');
-    await kernel_recon();
-    logger.info('kernel recon complete — see host captures/beacons_*.log');
+    recon_report();
+    logger.info('kernel recon reported — see host captures/beacons_*.log');
   } catch (error) {
-    beacon('KRECON-FAIL', 'load/run: ' + String((error && error.message) || error).slice(0, 120));
+    beacon('KRECON-FAIL', 'report: ' + String((error && error.message) || error).slice(0, 120));
     flush_beacons();
   }
 }

@@ -1,6 +1,8 @@
 //#region Constants
 const ROP_H = 0x4000;
-const ROP_LIMIT = ROP_H + 0x1800;
+// raised for the kernel-recon batch (KRECON): ~108 calls ≈ 15.5 KB of chain.
+// The stage region 0x5800..0xc000 is unused; RESULT_OFF (0xc000) stays above.
+const ROP_LIMIT = ROP_H + 0x7800;
 const PIVOT_BUF = 0x380;
 const PIVOT_BUF_ARG = 0x388;
 const CHAIN_SENTINEL_LO = 0xdeadbeef;
