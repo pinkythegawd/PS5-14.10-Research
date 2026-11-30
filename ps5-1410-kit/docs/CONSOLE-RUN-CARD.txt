@@ -180,6 +180,26 @@ TESTER BOOTS (2026-11-30 08:35-08:42, beacons_20261130.log) | arw.js
   noise — the self-read mis-targets by a fixed amount in the 1517
   state; a fixed offset adjustment or a winner-index re-derivation in
   arw.js is the candidate fix. CLASS: INCONCLUSIVE x3, reproducible.
+TESTER SESSION 2 (2026-11-30 10:33-11:07, arw.js, 12 runs) | recorded
+  ALL INCONCLUSIVE; the signature = even TIGHTER than T1-T3:
+  - The winner = idx 39 in 11/12 runs (once idx 12), sidx/didx = 1517 in
+    10/12 (once 1544 = the second state, once 1516 = a flanking state).
+  - THE DRIFT = +8 EXACTLY AND REPEATEDLY in the 1517 state: got=1525
+    want=1517 in EVERY post-10:36 run (this morning's T2/T3 = +7, so the
+    got moves 1524<->1525 while want = pinned at 1517).
+  - want = 1517 = earlyStringIdx (1509) + 8 in the dominant state = the
+    systematic offset the arw.js prediction can absorb as a constant;
+    the 1544 state = +35 (earlyStringIdx + 35). The +8/+35 = the two
+    attractor offsets; the state selection = the remaining unknown.
+  - The tableOff = 0x2ef0 (dominant) / 0x2ea0 / 0x30d0+ = the sub-shapes.
+  - NO KRECON beacons, NO SERVE-SHA in the log = the v6c rung was NOT
+    booted (the testers ran the webkit experiment only) AND the host
+    process = started before the H1 serve-hash patch -> RESTART THE HOST
+    before the Boot 7-REDO so the serve-hash proof + the pre-registration
+    refusal are armed.
+  CLASS: INCONCLUSIVE x12, systematic (+8 dominant); the highest-value
+  webkit fix = re-derive the prediction as earlyStringIdx + 8 with a
+  state check, or a winner-index re-read before the mutation.
 BOOT 7-REDO | rung v6c (33245d99, SYNCED)  <- NEXT BOOT, 2 MISSION BOOTS LEFT
   THE BUILD (brief 4): v6c = 9,219 CRLF; payload.js 1,018 (untouched);
   batch = 48 slots (+getpid+notify = 50 results; the frozen ceiling 107
