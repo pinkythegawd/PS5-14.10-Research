@@ -56,7 +56,6 @@ function krecon_string_arg(text) {
 
 //#region plan builder
 // Called by payload.js poc_run; metas 1:1 with calls.
-// Called by payload.js poc_run; metas 1:1 with calls.
 // [getpid, notify, ...recon].
 function krecon_build_requests() {
   KRECON_REQUESTS.length = 0;
@@ -93,13 +92,6 @@ function krecon_build_requests() {
 
 // CTL_KERN map (k=22/23/32 -> L1 rung)
   for (let k = 1; k <= KRECON_KERNSUB; k++) if (k !== 22 && k !== 23 && k !== 32) krecon_probe([1, k], 'kern' + k);
-  // L1 rung: cpuset A/B + rtprio; numerics resolved by errnos
-  const mask_a = kinfo_buf + 0x880;
-  const mask_b = kinfo_buf + 0x900;
-  const rtp_buf = kinfo_buf + 0x980;
-  krecon_req(SYSCALL.cpuset_getaffinity, [1, 2, -1, 0x80, mask_a], { kind: 'hex', name: '', buf: mask_a, len: 0x40 });
-  krecon_req(SYSCALL.cpuset_getaffinity, [3, 3, -1, 0x80, mask_b], { kind: 'hex', name: '', buf: mask_b, len: 0x40 });
-  krecon_req(SYSCALL.rtprio_thread, [0, 0, rtp_buf], { kind: 'hex', name: '', buf: rtp_buf, len: 0x10 });
 
 // KERN_PROC subnode map vs pid 0
   for (let x = 0; x < KRECON_PROCSUB; x++) krecon_probe([1, 14, x, 0], 'proc' + x);
@@ -110,9 +102,7 @@ function krecon_build_requests() {
 // swapper kinfo_proc
   const kinfo_buf = krecon_read([1, 14, 1, 0], 0x600, { kind: 'hex', name: 'kinfo0' });
 
-  // L0 rung: SIG_IGN guard + kldstat x2 sys 0x134 (absent: LETHAL.md)
-  // L0 rung: SIG_IGN guard + kldstat x2 sys 0x134 (absent: LETHAL.md)
-  // L0 rung: SIG_IGN guard + kldstat x2 sys 0x134 (absent: LETHAL.md)
+  // L0 rung: guard + kldstat x2 (absent: LETHAL.md)
   const stat_a = procall_buf; // 0x814 @+0; procall line now shows its head
   const stat_b = kinfo_buf + 0x60; // ends +0x874; kinfo report stays clean
   const act_buf = kinfo_buf + 0x990; // sigaction in free arena (past L1 masks)
@@ -124,6 +114,14 @@ function krecon_build_requests() {
   krecon_req(SYSCALL.sigaction, [12, act_buf, 0], { kind: 'val', name: '' });
   krecon_req(0x134, [1, stat_a, 0], { kind: 'hex', name: '', buf: stat_a + 0x400, len: 0x20 });
   krecon_req(0x134, [0, stat_b, 0], { kind: 'hex', name: '', buf: stat_b + 0x400, len: 0x20 });
+  // L1 rung: cpuset A/B + rtprio (errnos resolve numerics)
+  // three slots; masks in free arena; metas name='' identified by order
+  const mask_a = kinfo_buf + 0x880;
+  const mask_b = kinfo_buf + 0x900;
+  const rtp_buf = kinfo_buf + 0x980;
+  krecon_req(SYSCALL.cpuset_getaffinity, [1, 2, -1, 0x80, mask_a], { kind: 'hex', name: '', buf: mask_a, len: 0x40 });
+  krecon_req(SYSCALL.cpuset_getaffinity, [3, 3, -1, 0x80, mask_b], { kind: 'hex', name: '', buf: mask_b, len: 0x40 });
+  krecon_req(SYSCALL.rtprio_thread, [0, 0, rtp_buf], { kind: 'hex', name: '', buf: rtp_buf, len: 0x10 });
 
   return KRECON_REQUESTS;
 }
@@ -232,4 +230,4 @@ function recon_report() {
 }
 //#endregion
 //                                                        
-//                                                                                                                                                                     
+//                                                                                                                                                                                                                                                                                                                        
