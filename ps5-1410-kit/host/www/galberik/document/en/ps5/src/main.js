@@ -89,13 +89,7 @@ async function main() {
   await load_script('src/native/call.js');
   await load_script('src/native/arena.js');
   await load_script('src/userland.js');
-  // kernel_recon.js / kernel_dump.js load inside arw_main (boot.js, post-spray)
-  // — pre-spray script evals shift the calibration; do NOT add them here.
-
-  // NOTE: no runtime fetch for the batch plan — one extra XHR before the
-  // spray shifts the calibration by exactly one allocation (live finding:
-  // CAL_INDEX_DRIFT got=1509 want=1510, every boot). The plan is a const in
-  // kernel_recon.js, edited host-side between boots instead.
+  await load_script('src/poc/kernel_recon.js');
 
   const result = await arw_main();
 
