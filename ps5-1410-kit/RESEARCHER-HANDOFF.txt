@@ -1,0 +1,283 @@
+================================================================================
+ZIGZAG — PS5 FIRMWARE 14.00/14.10 JAILBREAK — RESEARCHER HANDOFF
+"zig when Sony zags"
+For: Ziggy PS5 Community researchers & testers
+By:  MikePinku (pinkythegawd on GitHub) / ZigZagBoi1/PS5-14.10-Research
+Date: 2026-11-29
+================================================================================
+
+--------------------------------------------------------------------------------
+0. ONE-PARAGRAPH STATE OF THE PROJECT
+--------------------------------------------------------------------------------
+The userland half of the 14.00/14.10 jailbreak is DONE and verified on a real
+retail console: a full WebKit exploit chain runs end-to-end (heap leak ->
+arbitrary WebProcess R/W -> module bases -> CFI-valid native calls -> ROP past
+the syscall gate -> verdict beacon), and on top of it a read-only kernel-recon
+experiment has read the KERNEL BUILD STRING and the caller's own kernel proc
+record straight out of kernel memory with ZERO kernel R/W. The syscall surface
+of retail 14.10 is fully mapped and exhausted: it gives kernel CONTENT but no
+kernel ADDRESSES. The remaining work (kernel R/W -> ELF payload loader ->
+zetaHEN daemon launch) is blocked on exactly one of two external inputs:
+(a) a verified 14.00/14.10 kernel dump, or (b) a private kernel bug. The
+receiving pipeline for (a) is built, tested, and armed.
+
+--------------------------------------------------------------------------------
+1. WHAT HAS BEEN ACCOMPLISHED (all verified on a real retail 14.10 console)
+--------------------------------------------------------------------------------
+
+1.1 HOST INFRASTRUCTURE (PC side)
+  - webkit-autoloader host v0.7.1 (MikePinku fork) integrated as the primary
+    host: DNS :53 (spoofs manuals.playstation.net, NXDOMAIN for everything
+    else = total PSN/telemetry block, no recursion), HTTPS :443 (chain),
+    HTTP :80 (payload pulls + beacons).
+    Two surgical patches on the fork (documented in host/autoloader/):
+      * embedded archive stripped -> serves from disk docroot (overrides/)
+      * beacon POST receiver added (sendBeacon otherwise discarded); every
+        POST body is logged to captures/beacons_<date>.log as JSON lines
+        (time/ip/tag/ua/body) — same schema across all kit hosts.
+  - Console-side setup: PS5 DNS primary AND secondary = <host IP>; the
+    connection-test failure ("can't connect to the internet") is EXPECTED —
+    it is the PSN block working. Do not change settings because of it.
+  - The User's Guide entry: Settings -> User's Guide -> accept the
+    self-signed certificate warning once -> the chain page loads.
+    The appcache manifest (cache.appcache + <html manifest=...>) fixes the
+    stale-official-guide cache trap; console scripts are cache-busted with
+    ?v=Date.now() per load.
+  - KNOWN GOTCHAS (all hit and solved live):
+      * the fat autoloader build serves ONLY its embedded archive and
+        silently ignores overrides — hence the strip patch
+      * the host process must STAY ALIVE during a console test; a dead
+        resolver makes every console connection time out
+      * payload.js is dynamically RE-LOADED by boot.js inside arw_main and
+        RE-DECLARES poc_run — anything that wraps poc_run earlier is
+        silently clobbered. Injection must live inside payload.js itself.
+
+1.2 WEBKIT EXPLOIT CHAIN (on-device, reproducible)
+  - Chain: FontFaceSet::load UAF (WebKit bug 312202, vendored from the
+    Galberik userland project, MIT — Andrew-dll, 0xyg3n, jordyidk,
+    timytookatimber, 5a796d) -> arbitrary WebProcess R/W -> NKWebKit +
+    libkernel module bases -> CFI-valid real-vtable callback -> returning
+    ROP -> arbitrary syscalls (poc_syscall / poc_call).
+  - Verified live: multiple full runs with verdict beacons
+    (VERDICT pid: 113, 114, 115, 116, 119, 122, 126, 135 ...). The chain
+    sometimes needs a retry (INCONCLUSIVE_CAL_INDEX_DRIFT /
+    INCONCLUSIVE_THENABLE_TABLE_RANGE = heap-layout flakiness, known,
+    self-recovers on retry).
+  - Console flow: power-off -> power on -> User's Guide -> cert accept ->
+    chain auto-runs -> verdict appears. No buttons.
+
+1.3 KERNEL RECON EXPERIMENT (KRECON) — the new instrumentation
+  - Design: ~108 READ-ONLY syscalls batched into the pivot-pass ROP chain
+    (the only reliable native-call window), results stored per-call in the
+    stage heap, read back post-verdict with a plain DataView (zero native
+    machinery after the verdict = cannot fault the chain). Beaconed as
+    KRECON-REPORT / KRECON-SPARSE / KRECON-DONE.
+  - Results (reproduced byte-stable across 4+ boots):
+      * KERNEL BUILD STRING read from kernel memory:
+            version = r230171/releases/14.10 Sep 28 2026 02:18:33
+        (14.22 reference: r230580/releases/14.22 Oct 27 2026 02:17:44)
+      * ostype=FreeBSD, osrelease=0.0-prototype, osrevision=199506,
+        boottime struct read back intact
+      * webprocess identity: uid=0x1, sandbox=0x1 (retail, as designed)
+      * PERMITTED sysctl nodes on retail 14.10 (everything else EPERM):
+            kern.ostype(1,1) sz8     kern.osrelease(1,2) sz14
+            kern.osrevision(1,3) sz4 kern.version(1,4) sz44
+            {1,10} sz1 = 0           {1,20} sz4 = 0
+            {1,21} sz16 boottime     {1,24} sz4 = 0xDBBA0 (900000)
+        Depth-1 sysctl probes = uniformly EPERM (wall = top-level lookup).
+        kern.sdk_version = EPERM on retail.
+      * KERN_PROC family: ALL subnodes EPERM except node 8 (sz6576).
+        Node 8 returns the CALLER'S OWN kernel proc record — fully decoded
+        (53 nonzero qwords): caller pid at +0x48 (tracked our verdicts
+        126/135), process name "SceNKWebProcess" x2, labels
+        "root"/"Native SLF"/"default", magic 0x448 at +0x0, live epoch
+        timestamps, RSS-class memory counters.
+      * DEFINITIVE NEGATIVE: zero kernel pointers anywhere in all readable
+        kernel data. /dev/klog, /dev/kmem, /dev/mem = EPERM on open.
+        KERN_PROC_ALL = EPERM. The browser-only path CANNOT shortcut the
+        kernel base. (This negative is itself the key evidence package.)
+  - Full write-up: ps5-1410-kit/docs/KRECON-14.10-RESULTS.md
+
+1.4 ZETAHEN (the payload)
+  - zetaHEN = fork of etaHEN for the Ziggy PS5 Community and MikePinku
+    (pinkythegawd). Built and packaged: zetaHEN.bin (2,666,768 bytes),
+    served by every kit host at /payload/zetaHEN.bin.
+  - The daemon will pull /zeta/queue.json (currently {"next":
+    "zetaHEN.bin"}) from the same host the moment it runs — no re-hosting.
+  - Kernel-flags module (zetahen_kernel_flags.c) hardened: pre-write
+    neighborhood-texture gate (refuses on all-zeros), snapshot of the 4
+    original flag values before any write, read-back-verified restore.
+    Retail pre-write TARGETID expectation = 0x83 (testkit defaults
+    0x17/0x82 are confirmation-when-present, NOT pass conditions).
+
+1.5 KERNEL-DUMP PIPELINE (the verification gate)
+  - Reference dumps held locally (gitignored): 14.22 kernel+hypervisor
+    (KIMUNAKI, fully decrypted, build-string verified) and the public 13.60
+    live dump (99 MiB) + SDK v0.50 crt/kernel.c per-FW table verified
+    byte-for-byte against 13.60.
+  - SDK shared 14.x block (14.00/14.10/14.20/14.22) verified as a SET against
+    13.60 but FAILED verification on the 14.22 dump: SECURITY_FLAGS location
+    (DATA_BASE+0xDA4064) = all zeros there, ALLPROC (+0x28D9EA0) = past
+    filesz/bss. The block is UNPROVEN for 14.10. Verified-or-refuse policy
+    applies: FW_TABLE.verified stays 0 until a live 14.10 struct read shows
+    the texture (retail TARGETID 0x83 expected pre-write).
+  - NEW TOOL: host/tools/verify_kernel_dump.py — enforces the dump law
+    mechanically (build-string check vs KRECON ground truth + segment parse
+    + byte-level probes at the four-write flag and ALLPROC). Exercised on
+    the real 14.22 ELF and the 3-bin set; reproduces every known finding.
+    A dump that fails the string check is refused, full stop.
+  - Runtime layout model (from the 14.22/13.60 analysis): DATA_BASE = text
+    end = rel.ro start; rel.ro writable at runtime (no PT_GNU_RELRO);
+    KASLR = base at the mapped region's LOW 2MB edge (ascending scan +
+    4KB refine, no walk needed); FW-stable entry signature
+    (66 c7 04 25 72 04 00 00 34 12) located at text+0x24A6C0 in 14.22 text
+    = fallback locator on any FW.
+
+--------------------------------------------------------------------------------
+2. CURRENT BLOCKERS (honest)
+--------------------------------------------------------------------------------
+  B1. KERNEL R/W on 14.10: not demonstrated. Requires either
+        (a) a verified 14.00/14.10 kernel dump -> offset derivation ->
+            four-write (debug-settings unlock) -> kernel R/W, or
+        (b) a private kernel bug (ziggy).
+      No public kernel exploit exists for 14.00-14.10 as of 2026-11-29.
+      The browser path is PROVEN insufficient (see 1.3 negative result).
+  B2. ELF PAYLOAD LAUNCH: sits behind kernel R/W (every scene ELF loader
+      needs kernel privileges). zetaHEN.bin is hosted and queued but cannot
+      launch until B1 falls.
+  B3. 14.10 OFFSET SET: unverified (SDK block fails on 14.22; 14.10 untested).
+  B4. Repo push: 7 local commits ahead of origin; stored GitHub credentials
+      are for pinkythegawd which gets 403 on ZigZagBoi1/PS5-14.10-Research
+      (needs collaborator invite or a token/self-push).
+
+--------------------------------------------------------------------------------
+3. NEXT PROCEDURES (in order)
+--------------------------------------------------------------------------------
+  P1. GET THE 14.00/14.10 KERNEL DUMP (the critical path)
+      - Post ps5-1410-kit/DISCORD-ASK-KDUMP.md to the Ziggy Discord (it is
+        ready as-is; it contains the evidence + our verification promises).
+      - Ask anyone who can dump 14.22 (KIMUNAKI/kdump_ps5 class tools need
+        an already-jailbroken console) to point the same tooling at a
+        14.00/14.10 console. 14.00 or 14.10, either works.
+      - THE MOMENT a dump arrives, run:
+            python host/tools/verify_kernel_dump.py <dump> --fw 14.10
+        (or --fw 14.00). Build string must match:
+            14.10: r230171/releases/14.10 Sep 28 2026 02:18:33
+        If it does not match -> refuse, per law.
+      - Then: cross-diff vs dumps/k1422_* and dumps/reference (13.60):
+            python dumps/tools/kdiff.py
+        derive SECURITY_FLAGS / ALLPROC / TARGETID / QA / UTOKEN offsets
+        for 14.10 specifically. Update FW_TABLE in
+        ps5-1410-kit/zetaHEN/source/daemon/source/zetahen_kernel_flags.c
+        and set verified=1 ONLY after the live texture check passes.
+
+  P2. FOUR-WRITE (once offsets are verified)
+      - The staged code path: zetahen_kernel_flags.c
+        zetahen_enable_debug_settings():
+        1) snapshot the 4 originals (read-back verified, -13/-14 on error)
+        2) neighborhood texture gate BEFORE any write (refuses wrong base)
+        3) write the 4 flags (security flags, TARGETID 0x83 retail, QA
+           0x10300, UTOKEN 0x1)
+        4) read-back verify; on mismatch -> restore originals, report.
+      - Note: the four-write itself NEEDS kernel R/W (it is a USE of it).
+        On 14.10 the primitive and the four-write land together from the
+        same bug. B1 (a) or (b) delivers both.
+
+  P3. KERNEL R/W PRIMITIVE (once any kernel write path exists)
+      - With the debug-settings unlock, the daemon gains the standard
+        privileges chain; from there the scene-standard primitives
+        (ALLPROC walk via verified offset, process cred swaps) become
+        available to the daemon.
+      - The three fault-guarded kernel reads ziggy asked for are ALREADY
+        coded and ARMED in the chain (KRECON-ASKS beacon): 64B at kernel
+        image base; 0x100 at DATA_BASE+0xDA3E0; 8B at
+        DATA_BASE+0x28D9EA0 (ALLPROC). They execute the moment a read
+        primitive exists — no new code needed.
+
+  P4. ELF PAYLOAD LAUNCH -> ZETAHEN
+      - With kernel R/W: the daemon-side loader pulls /zeta/queue.json
+        ("next": "zetaHEN.bin") from the host and executes the package.
+      - zetaHEN then exposes its features (host loader on :9090-style
+        surface, trainer, filemgr, etc. per the etaHEN fork).
+      - Debug-settings unlock makes the console accept the ELF.
+
+  P5. IF ZIGGY SHARES THE PRIVATE BUG INSTEAD
+      - Entry vector lands in the chain as a new stage after the userland
+        verdict; the same KRECON batching infrastructure applies (results
+        pipeline is built and battle-tested). The three armed reads run
+        first, then the four-write with the SAME verified-or-refuse gate.
+
+  P6. REPO/PUSH
+      - Add pinkythegawd as collaborator on ZigZagBoi1/PS5-14.10-Research
+        OR push from a terminal with write access:
+            cd PS5-14.10-Research && git push origin master
+        (7 local commits: galberik vendoring, zetaHEN packaging, autoloader
+        host integration, KRECON v1-v5 + results doc, dump verifier + ask)
+
+--------------------------------------------------------------------------------
+4. OPERATIONS CHEAT SHEET
+--------------------------------------------------------------------------------
+  HOST (from ps5-1410-kit/host/autoloader):
+      python autoloader_host.py --ip <PC-IP> --http-port 80 --verbose --no-update-check
+      (PC IP on the test LAN = 10.86.252.9; PS5 = 10.86.252.192)
+      Keep the window alive during the whole console test.
+
+  CONSOLE:
+      Settings -> Network -> manual DNS, primary AND secondary = <PC-IP>
+      (ignore "can't connect to the internet" test failure = PSN block)
+      Power off fully -> power on -> Settings -> User's Guide ->
+      accept cert -> chain runs -> VERDICT pid appears.
+
+  WHERE RESULTS LAND:
+      host/autoloader/captures/beacons_<date>.log   (every beacon POST body)
+      watch for tags: VERDICT, POC, KRECON-REPORT, KRECON-SPARSE,
+                      KRECON-DONE, KRECON-ASKS
+
+  DUMP VERIFICATION (the moment a dump appears):
+      python ps5-1410-kit/host/tools/verify_kernel_dump.py <file> --fw 14.10
+      (or the 3-bin form with --data-base; see tool header)
+
+  KEY GROUND-TRUTH VALUES:
+      14.10 kernel build string : r230171/releases/14.10 Sep 28 2026 02:18:33
+      14.22 kernel build string : r230580/releases/14.22 Oct 27 2026 02:17:44
+      14.10 four-write flag loc : DATA_BASE + 0x0DA4064  (UNVERIFIED for 14.10)
+      ALLPROC candidate         : DATA_BASE + 0x28D9EA0  (UNVERIFIED for 14.10)
+      retail pre-write TARGETID : 0x83 expected
+      14.22 entry signature     : 66 c7 04 25 72 04 00 00 34 12
+                                  @ text+0x24A6C0 (FW-stable fallback locator)
+
+--------------------------------------------------------------------------------
+5. FILE MAP (what lives where)
+--------------------------------------------------------------------------------
+  ps5-1410-kit/host/autoloader/       the running host + patched fork + docroot
+  ps5-1410-kit/host/www/galberik/     the WebKit chain (canonical copy)
+    document/en/ps5/src/poc/kernel_recon.js   KRECON experiment (v5)
+    document/en/ps5/src/poc/payload.js        poc_run + recon injection point
+  ps5-1410-kit/host/tools/verify_kernel_dump.py   dump-law verifier
+  ps5-1410-kit/host/fakedns_public.py standalone public fake DNS (no recursion)
+  ps5-1410-kit/host/EXTERNAL-HOSTING-GUIDE.md     port-forward / VPS paths
+  ps5-1410-kit/zetaHEN/               the zetaHEN fork source + zetaHEN.bin
+    source/daemon/source/zetahen_kernel_flags.c   hardened four-write module
+  ps5-1410-kit/docs/KRECON-14.10-RESULTS.md       the syscall-surface evidence
+  ps5-1410-kit/docs/DUMP-FROM-WEBKIT-ROADMAP.md   (older; pre-Galberik context)
+  ps5-1410-kit/DISCORD-ASK-KDUMP.md   ready-to-post dump ask
+  dumps/ (local, gitignored bins)     14.22 KIMUNAKI dump + 13.60 reference
+    NOTES-1422-AND-SDK-VERIFICATION.md  the SDK-vs-dump verification session
+
+--------------------------------------------------------------------------------
+6. PROJECT RULES (do not break these)
+--------------------------------------------------------------------------------
+  R1. Verified offsets or refuse — no unverified kernel write ever runs.
+  R2. Dumps verified by build string before any use.
+  R3. All addresses are in-run; never carry addresses across boots.
+  R4. WebKit-only: no Lua loader, no save-game exploit anywhere.
+  R5. zetaHEN credits: "Ziggy PS5 Community on Discord and by the only one
+      MikePinku known as pinkythegawd on GitHub".
+  R6. Never invent numbers; mark unknowns as unknown; cite file/line.
+  R7. Beacons are the measurement: every experiment result is beaconed and
+      logged, never assumed.
+
+================================================================================
+END OF HANDOFF — the receiving pipeline is armed. Bring the dump (or the bug)
+and the rest of the chain is already standing.
+================================================================================
