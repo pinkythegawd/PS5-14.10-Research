@@ -117,6 +117,13 @@ function krecon_build_requests() {
   // swapper kinfo_proc: raw struct layout reference
   krecon_read([1, 14, 1, 0], 0x600, { kind: 'hex', name: 'kinfo0' });
 
+  // v4: the one permitted KERN_PROC node found live (proc8, sz6576 for pid 0)
+  krecon_read([1, 14, 8, 0], 0x1a00, { kind: 'hex', name: 'proc8' });
+  // v4: values of the other permitted kern nodes found live (sz1, sz4, sz4)
+  krecon_read([1, 10], 8, { kind: 'hex', name: 'kern10' });
+  krecon_read([1, 20], 8, { kind: 'hex', name: 'kern20' });
+  krecon_read([1, 24], 8, { kind: 'hex', name: 'kern24' });
+
   // kernel-interesting device nodes: open only, never read, fd stays open
   for (const dev of ['/dev/klog', '/dev/kmem', '/dev/mem']) {
     const path = krecon_string_arg(dev);
