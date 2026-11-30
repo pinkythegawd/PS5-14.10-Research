@@ -55,8 +55,36 @@ top-level lookup, while the depth-2 kern tree is selectively open.
 ## KERN_PROC map ({1,14,x,0}, pid 0 = swapper)
 
 **Every subnode = EPERM except x=8: `ok:sz6576`.** KERN_PROC_ALL (x=0) = EPERM.
-Node 8 = the only permitted kernel proc-structure read on retail — v4 reads
-its 6576 bytes (swapper) as the raw struct reference.
+Node 8 = the only permitted kernel proc-structure read on retail.
+
+### proc8 full sparse decode (v5, two reproductions, byte-stable)
+
+Node 8 ignores the pid argument and returns the CALLER's own process record:
+the field at +0x48 tracked the verdict pid across runs (126/135). 53 nonzero
+qwords total. Decoded fields:
+
+| offset | value | interpretation |
+|---|---|---|
+| +0x0 | 0x448 | version/magic |
+| +0x48 | 0x7e / 0x87 | **caller pid (matches verdicts 126/135)** |
+| +0x50/+0x58 | 0x34 | fixed fields |
+| +0x60 | 0x0 / 0xffffffff | flag/range pair |
+| +0x88 | 0x18488000 | size/limit class value |
+| +0x98 | 0xa0000000 | size/limit class value |
+| +0x138–0x158 | run-varying | runtime counters; +0x150 = epoch time (0x6b0cce25 = 2026-11-29 20:13) |
+| +0x170 | 0x10004081 | flags |
+| +0x188–0x1d8 | ASCII | **"SceNKWebProcess" ×2, "root", "Native SLF"** |
+| +0x1e0 | ASCII | "default" |
+| +0x238–0x2f0 | run-varying | memory/stat counters (RSS-class) |
+| +0x438/+0x440 | 1 / 4 | small fixed fields |
+
+**No kernel pointers anywhere in the full 6576 bytes.** Every value is a
+small integer, counter, size, or string. Conclusion: the sysctl surface
+provides kernel *content* (build string, own-proc record) but zero kernel
+*addresses* — the browser-only path cannot shortcut the kernel-base problem.
+The four-write (via a verified 14.00/14.10 dump) or the private bug remain
+the only doors to kernel R/W. Permitted small nodes: {1,10}=0, {1,20}=0,
+{1,24}=0xDBBA0 (900000).
 
 ## Device nodes
 
