@@ -109,6 +109,20 @@ FAILURE SIGNATURE LEDGER (classify, never paper over):
   THENABLE_* INCONCLUSIVE     -> known self-recovering flake; do not fix
 ================================================================================
 
+BOOT 6 | rung v6a = GATE ZERO (8296eb48)  <- NEXT BOOT
+  Prediction: full landing; batch = 107; everything from Boots 1-5
+  reproduces (guard 0x0, kldstats -1, rtprio data, the grid). NEW:
+  (1) the DISCRIMINATOR line (sysctl [99,99]): ENOENT(2) => rax=-errno is
+  CONFIRMED and every |ret| = a true errno (the matrix rule binds as
+  written); -1 => the errno cell only and the grid stays inference-grade.
+  (2) the errno_fn slot = 0x100xxxxxx (the thread errno cell address =
+  wiring proof, banked). (3) the fw translate ret = visible for the first
+  time (the first name-less val line): -1 = the translate itself fails
+  (hypothesis c strengthened); a value = the translate is ok and the READ
+  = permission-blocked (a new datum). (4) the hex windows = SELF-LABELED
+  (the first 4 bytes = the slot id on failed probes).
+  BOOT 7 = v6b P0 (75cadbe0, staged): socket x2, open x2, pipe, kqueue =
+  the capability matrix. FULL POWER CYCLE FIRST.
 BOOT 6 (candidate) | rung v6 = the A3 VALUES PASS (two-pass design)
   Swap the four size-only hw probes for krecon_read: hw1 (machine, 6),
   hw2 (model, 48), hw3 (ncpu, 4), hw7 (pagesize, 4) -> the VALUES land in
