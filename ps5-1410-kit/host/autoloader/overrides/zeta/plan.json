@@ -1,0 +1,4 @@
+{
+ "mode": "leak1",
+ "note": "batch selector: full = krecon regression + all leak probes; leak1 = Tier-1 only; leak2 = min-content + CTL_HW; leak3 = min-content + CTL_NET"
+}
