@@ -141,6 +141,19 @@ earlier in `run_calibration`, before any native-phase machinery).
 
 ---
 
+## BOOT 1 RESULT (22:30:28, verdict 293) — Strategy A CONFIRMED
+
+- **Q1 answered**: byte-length-matched, shape-preserving slot swap = zero drift.
+  `PACKED_SELF_READ idx=1509` = got==want; full landing with the L0 payload on
+  the FIRST boot. The instrument works; all future rungs ride it.
+- The guard installed: `sigaction(SIGSYS=12, SIG_IGN)` = 0x0.
+- Both kldstat forms = -1 (displayed EPERM; true errno cell unwired — the
+  report's "errno" = |ret|). Track-A kld route closed from the browser lane.
+- Anomaly: the fw translate/read = EPERM this boot (session 1: worked x4);
+  version/osrelease reads unaffected. Watch.
+- Confirmed-bank: the absent-slot "errno" discriminator = a one-slot
+  refinement calling `targets.errno_fn` after a -1 probe (L1+ candidate).
+
 ## The kld rung correction (evidence already in the repo — do not re-litigate)
 
 The brief's L0 assumes `kldstat` is callable. The vendored SYSCALL table has **no kld

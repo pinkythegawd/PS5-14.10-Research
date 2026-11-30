@@ -48,12 +48,28 @@ BOOT 1 | rung L0 (padded, allocation-neutral swap)
   guard=0x0, kldstat-id = -1/errno-?, kldstat-name = -1/errno-? (absent slot:
   docs/SYSCALL_ABSENT_VS_LETHAL.md), NO CAL_INDEX_DRIFT (byte-length law test
   = CALIBRATION-MECHANISM.md Q1).
-  RESULT: <fill in>
-  CLASS:  <LAND / CAL_INDEX_DRIFT / STAGE_STOP|* / POC_ERR / pivot-death>
+  RESULT: LAND. VERDICT 293 @22:30:28, requests=104|pid=293 (length held),
+  PACKED_SELF_READ idx=1509 (got==want, NO drift), build string intact in
+  the same boot, SETTER_RETURN pass=0/1/2 all present.
+  L0 lines: guard sigaction(SIGSYS=12,SIG_IGN) = 0x0 (guard INSTALLED and
+  banked); kldstat(1,&stat) = -1 shown EPERM; kldstat(0,name) = -1 shown
+  EPERM. NOTE: the report's "errno" = |ret| of -1, not a real errno read
+  (errno cell unwired; targets.errno_fn available for a future slot) ->
+  kld verdict = -1: absent-slot or present-but-blocked; NO
+  kld_file_stat.address path on retail 14.10 either way. Track-A kld
+  route CLOSED from the browser lane, as SYSCALL_ABSENT_VS_LETHAL.md
+  predicted. ANOMALY: fw=EPERM this boot (worked x4 in session 1) - the
+  version/osrelease reads stayed good, gate unaffected; watch on Boot 2.
+  CLASS:  LAND
 
-BOOT 2 (only if Boot 1 = CAL_INDEX_DRIFT got=want-1) | rung L0 + GEOMETRY -1
-  PREDICTION: full landing (M3: decrease early_string_index AND
-  early_dash_index by 1 in firmware/calibration/14.10.js, pad byte length).
+BOOT 2 | rung L1 (cpuset A/B + rtprio)  <- NEXT BOOT
+  SWITCH: git checkout 6f2827f8 -- ps5-1410-kit/host/www/galberik/document/en/ps5/src/poc/kernel_recon.js
+          cp <that file> ps5-1410-kit/host/autoloader/overrides/src/poc/kernel_recon.js
+          (verify wc -c = 9219)
+  PREDICTION: full landing (Boot 1 proved the instrument); guard = 0x0
+  again; cpuset shape A(1,2,-1) and B(3,3,-1): at least one returns 0 with
+  a CPU-mask hex window, the other EINVAL/EPERM -> the numeric constants
+  resolve; rtprio = 0 with type/prio in the 0x10 window.
   RESULT: <fill in>
 
 BOOT 3 (only if Boot 1 lands but guard line shows sigaction absent/failed)
