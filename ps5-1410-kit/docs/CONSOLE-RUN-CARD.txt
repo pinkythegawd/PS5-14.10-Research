@@ -200,6 +200,39 @@ TESTER SESSION 2 (2026-11-30 10:33-11:07, arw.js, 12 runs) | recorded
   CLASS: INCONCLUSIVE x12, systematic (+8 dominant); the highest-value
   webkit fix = re-derive the prediction as earlyStringIdx + 8 with a
   state check, or a winner-index re-read before the mutation.
+BOOT 7-REDO RESULT | rung v6c | LANDED (pid 175, 16:24, the serve-shas = the
+  pre-registered file: 3ed2964c/df863eff; the KRECON sha = 3a9f62c3; the
+  single beacon arrived COMPLETE; the harvest = machine-written)
+  *** THE LANDMARK: THE P0 CAPABILITY MATRIX = ALL PRESENT ***
+    sock4 = fd 16, sock6 = fd 17, rnd(/dev/random) = fd 18, root(/) = fd 19,
+    pipewin = fd 20 (the window = 0x28=40, 0 — the pair semantics = a
+    harvest question), kqueue = fd 22. THE WEBPROCESS CREATES SOCKETS,
+    FILES, PIPES AND KQUEUES WITHOUT EPERM. THE EPERM WALL = THE SYSCTL
+    TREE ONLY. The sandbox is NOT a syscall deny-all — kernel object
+    creation passes. BRANCH = O1 (the tool's selection = correct).
+  THE REGIME (the af666 = -1 EXACTLY, masked, not -47):
+    The cell readback = "No error" (0) before AND after every failed
+    probe = THE CELL IS NEVER WRITTEN by the failed syscalls. The PS5
+    wrapper = returns -1 in rax and does NOT touch the thread cell =
+    the 'dead' regime: the true errnos are unavailable via rax AND the
+    cell. The historical |ret| = 1 (EPERM) = actually just "-1 = some
+    error" — the sysctl grid = the success/failure map only (the sweep
+    = complete; the caps = the prize). FreeBSD's strerror(0) = "No
+    error" (not "Success") — the staleness flag = a false alarm.
+  DEVICE-REVEALED RUNG BUGS (for the Boot 8 rung, fixed below):
+    (1) read_memory on-device = returns a BYTE ARRAY, not a string (the
+        dry run mocked a string) -> strmsg must normalize; the   cut
+        currently drops the last byte (indexOf = -1 on an array).
+    (2) the regime: named['af666'] = a BigInt; `af === -1` = false
+        (type mismatch) -> the regime miscomputed as 'fd'. Fix = Number().
+    (3) the zero message = 'No error'.
+  Failed probes (6): the fw translate (EPERM|-1), kern22, kern23, disc
+  (-1 masked), af666 (-1 masked), cpusetA. The 10-node kern alive-map =
+  unchanged (kern22/23 = EPERM, the rest ok). The rtprio window =
+  03 00 ee 02 (prio 0x02ee = 770) = the 7th distinct value.
+  CLASS: LAND (rung executed, the measurement complete, the branch
+  selected). Boot hygiene: ONE attempt. Budget: 1 mission boot left =
+  BOOT 8 = O1.
 BOOT 7-REDO | rung v6c (33245d99, SYNCED)  <- NEXT BOOT, 2 MISSION BOOTS LEFT
   THE BUILD (brief 4): v6c = 9,219 CRLF; payload.js 1,018 (untouched);
   batch = 48 slots (+getpid+notify = 50 results; the frozen ceiling 107
@@ -261,3 +294,23 @@ BOOT 6 (candidate) | rung v6 = the A3 VALUES PASS (two-pass design)
   the hex/text windows. Prediction: version-string text lines for
   machine/model + u32 values for ncpu/pagesize (expect 0x4000).
   RESULT: <fill in>
+
+MACHINE VERDICT BLOCK (beacons_to_runcard.py, beacons_20261130.log)
+  file=3a9f62c3ff95bc78 batch=50
+  VERDICT CLASS: INCONCLUSIVE_REGIME_STALE (the before-cell was non-zero)
+  REGIME=fd STALE=True AF666=-1
+  CELL before=[78, 111, 32, 101, 114, 114, 111, 114, 0, 80, 114, 111, 116, 111, 99, 111, 108, 32, 119, 114, 111, 110, 103] after=[78, 111, 32, 101, 114, 114, 111, 114, 0, 80, 114, 111, 116, 111, 99, 111, 108, 32, 119, 114, 111, 110, 103]
+  CAPS socket=1 file=1 pipe=1 kqueue=1 fstat=0 echo=0
+  FAILED PROBES:
+    slot5 errno=1(EPERM) cls=sandbox-blocked
+    kern22 errno=1(EPERM) cls=sandbox-blocked
+    kern23 errno=1(EPERM) cls=sandbox-blocked
+    disc errno=1(EPERM) cls=sandbox-blocked
+    af666 errno=1(EPERM) cls=sandbox-blocked
+    cpusetA errno=1(EPERM) cls=sandbox-blocked
+  BRANCH SELECTED: O1 - Boot 8 = the P1 write-class ladder (socket present)
+  LABEL: Boot 7-REDO (v6c)
+  path=/document/ro/ps5/src/poc/kernel_recon.js|sha=3ed2964c68ab594188d2b1f2af8c920f6a00ccb093e8755aa9d9dd067f99e78b|src=overrides
+  path=/document/en/ps5/src/poc/kernel_recon.js|sha=3ed2964c68ab594188d2b1f2af8c920f6a00ccb093e8755aa9d9dd067f99e78b|src=overrides
+  path=/document/en/ps5/src/poc/payload.js|sha=df863eff6897842a87c3927ab4e0c859c68356e5775f2d20be186ed456e5658a|src=overrides
+  path=/document/en/ps5/src/poc/kernel_recon.js|sha=3ed2964c68ab594188d2b1f2af8c920f6a00ccb093e8755aa9d9dd067f99e78b|src=overrides
