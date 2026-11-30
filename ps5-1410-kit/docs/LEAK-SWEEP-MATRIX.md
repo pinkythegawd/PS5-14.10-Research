@@ -21,8 +21,8 @@ read primitive — until then candidates are CONFIRMED-CANDIDATE).*
 | A1b | `kldnext(0)` — first module id | FreeBSD amd64 146 (0x92) | **ARMED** | — |
 | A1c | `kldfirstmod(id)` — needs the id from A1b at exec time = dynamic arg | 147 | **BLOCKED** (static ROP chain cannot thread a runtime value; two-pass alternative needs in-boot state, see run card note) |
 | A2 | `sceKernelVirtualQuery` with kernel-range hint | PS5-specific number = **unknown** (not in chain's SYSCALL table, src/core.js:93-172) | **BLOCKED** (no-invent rule; add once the number is confirmed from the SDK headers offline) |
-| A3a | sysctl mib taxonomy `{6,k}` k=0..30 (CTL_HW) | sysctl = 0xca (chain table) | **ARMED** | errno per node: EPERM = present-but-blocked, ENOENT = absent |
-| A3b | sysctl mib taxonomy `{4,k}` k=0..40 (CTL_NET) | same | **ARMED** | same taxonomy |
+| A3a | sysctl mib taxonomy `{6,k}` k=0..30 (CTL_HW) | sysctl = 0xca (chain table) | **EXECUTED (Boot 4, 22:44)** | partial grid: hw7 = ok:sz4 = HW_PAGESIZE (16KB pages confirmed via kernel readback); rest EPERM; hw0-3/24-30 dropped by the beacon ring |
+| A3b | sysctl mib taxonomy `{4,k}` k=0..40 (CTL_NET) | same | **EXECUTED (Boot 4, 22:44)** | net13-40 = uniform EPERM; net0-12 dropped by the beacon ring; no readable node |
 | A3c | sysctl `{1,k}` k=25..96 remainder | same | **PENDING** (budget: next batch) |
 
 ## Tier 2 — kernel-populated structs (pointer-shaped qword scan)
