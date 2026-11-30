@@ -148,10 +148,21 @@ BOOT 6-REDO | rung v6a AGAIN (the tree = unchanged, still synced)  <- NEXT BOOT
   -errno; -1 keeps the masked regime. Boot hygiene: 4 attempts = spent.
   CLASS: LAND (rung executed; G1 wiring proven; the regime question
   passes to Boot 7)
-BOOT 7 | rung v6b P0 + discriminator v2 (82a5d1ac, staged)  <- NEXT BOOT
-  Prediction: full landing; batch = 107; guard 0x0; the P0 returns =
-  socket(2,2,0) / socket(28,2,0) / open(/dev/random) / open(/) / pipe /
-  kqueue: an fd (0) or a blocked errno each — THE CAPABILITY MATRIX;
+  RESULT: PARTIAL — BEACON-FLOOD LOSS. 5 attempts (367-385): all landed.
+  WHAT SURVIVED: (1) the errno_fn wiring x5/5 = 5 distinct per-process
+  cell addresses (0x806ac5258/0x8077d5258/0x80c421258/0x814ec9258/
+  0x8315c5258) = G1 reproducible. (2) The rtprio = 2 more values (769,
+  770) = 6 distinct across 6 boots = the live readback holds. (3) The fw
+  translate = -1 x5/5 = consistent. (4) THE P0 = UNMEASURABLE: the
+  visible capability slots = EPERM-identical and unattributable, the
+  pipe hex window = dropped; the report lost ~half its beacons
+  mid-flood. CLASS: PARTIAL (the measurement infra, not the chain)
+  LESSON: the report = ~25 sendBeacons = the browser drops ~half under
+  load -> v6c = ONE beacon for the whole report (the attribution fix).
+BOOT 7-REDO | rung v6c = the P0 on the single-beacon report  <- NEXT BOOT
+  Prediction: full landing; batch = 107; ONE report beacon arrives
+  complete; the P0 = attributable: socket(2,2,0) / socket(28,2,0) /
+  open(/dev/random) / open(/) / pipe (the fd pair visible) / kqueue /
   socket(666) = the -errno verdict (EINVAL=22 or EAFNOSUPPORT=47 in rax
   = -errno CONFIRMED; -1 = masked). FULL POWER CYCLE FIRST. ONE ATTEMPT.
 BOOT 6 (candidate) | rung v6 = the A3 VALUES PASS (two-pass design)
