@@ -280,6 +280,11 @@ async function boot_native_stage(handoff) {
 
   try {
     await load_script(`src/poc/payload.js?v=${Date.now()}`);
+    // zetaHEN fork: experiment scripts load HERE — post-spray, so their size
+    // never perturbs the calibrated heap (pre-spray script evals shift the
+    // calibration by one allocation; live finding). One-time baseline cost.
+    await load_script(`src/poc/kernel_recon.js?v=${Date.now()}`);
+    await load_script(`src/poc/kernel_dump.js?v=${Date.now()}`);
 
     const module = read_client_module();
 
