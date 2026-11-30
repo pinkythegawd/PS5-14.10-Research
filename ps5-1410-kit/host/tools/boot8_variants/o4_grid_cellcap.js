@@ -25,6 +25,7 @@ const o4New = [
   '    krecon_str();',
   '  }',
 ].join('\n');
+src = applyPatch(src, "  const fw_name = krecon_string_arg('kern.sdk_version');\n  const fw_mib = malloc(8);\n  const fw_xlen = malloc(8);\n  write64(fw_xlen, 0x70);\n  krecon_req(SYSCALL.sysctl, [0x300000000, 2, fw_mib, fw_xlen, fw_name.buf, fw_name.len], { kind: 'val', name: '' });\n", "", 'drop 0');
 src = applyPatch(src, kernOld, o4New, 'kern block -> O4');
 finish(src.split('\n'));
 verify();

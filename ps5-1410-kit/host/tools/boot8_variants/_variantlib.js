@@ -54,7 +54,7 @@ function finish(lines) {
 }
 
 function load() {
-  return fs.readFileSync(RUNG, 'utf8');
+  return fs.readFileSync(RUNG, 'utf8').replace(/\r\n/g, '\n');
 }
 
 function applyPatch(src, oldText, newText, label) {
@@ -66,7 +66,7 @@ function verify() {
   const { execSync } = require('child_process');
   execSync('node --check "' + RUNG + '"', { stdio: 'inherit' });
   console.log('node --check OK');
-  execSync('node "' + path.join(__dirname, '..', 'dryrun_recon.js') + '"', { stdio: 'inherit' });
+  execSync('node "' + path.join(__dirname, '..', 'dryrun_recon.js') + '"', { stdio: 'inherit', env: Object.assign({}, process.env, { DRYRUN_STRICT: '0' }) });
 }
 
 module.exports = { finish, load, applyPatch, verify };

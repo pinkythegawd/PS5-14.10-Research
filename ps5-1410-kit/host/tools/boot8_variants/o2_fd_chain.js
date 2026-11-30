@@ -20,7 +20,8 @@ const kernOld = [
   '  }',
 ].join('\n');
 const o2New = [
-  '  // O2: fd chain (the real fds from the v6c report)',
+  '  // O2: fd chain (the real fds from the v6c report; PATCH ME at harvest)',
+  '  const FD_R = 7; const FD_W = 8; const FD_RND = 5; // <- PATCH ME',
   '  const sb = malloc(0x80);',
   "  krecon_req(SYSCALL.fstat, [FD_RND, sb], { kind: 'val', name: 'fstat_rnd' }); krecon_str();",
   "  krecon_req(SYSCALL.fstat, [FD_R, sb], { kind: 'val', name: 'fstat_r' }); krecon_str();",
@@ -35,6 +36,14 @@ const o2New = [
   "  krecon_req(SYSCALL.ioctl, [FD_RND, 1, iobuf], { kind: 'val', name: 'ioctl_1' }); krecon_str();",
   "  krecon_req(SYSCALL.ioctl, [FD_RND, 3, iobuf], { kind: 'val', name: 'ioctl_3' }); krecon_str();",
 ].join('\n');
+src = applyPatch(src, "  krecon_req(SYSCALL.socket, [2, 2, 0], { kind: 'val', name: 'sock4' }); krecon_str();\n", "", 'drop 0');
+src = applyPatch(src, "  krecon_req(SYSCALL.socket, [28, 2, 0], { kind: 'val', name: 'sock6' }); krecon_str();\n", "", 'drop 1');
+src = applyPatch(src, "  krecon_req(0x16a, [], { kind: 'val', name: 'kqueue' }); krecon_str();\n", "", 'drop 2');
+src = applyPatch(src, "  krecon_req(SYSCALL.socket, [666, 2, 0], { kind: 'val', name: 'af666' }); krecon_str();\n", "", 'drop 3');
+src = applyPatch(src, "  const fw_name = krecon_string_arg('kern.sdk_version');\n  const fw_mib = malloc(8);\n  const fw_xlen = malloc(8);\n  write64(fw_xlen, 0x70);\n  krecon_req(SYSCALL.sysctl, [0x300000000, 2, fw_mib, fw_xlen, fw_name.buf, fw_name.len], { kind: 'val', name: '' });\n", "", 'drop 4');
+src = applyPatch(src, "  krecon_probe([99, 99], 'disc'); // absent node: ENOENT(2) under -errno\n  krecon_str();\n", "", 'drop 5');
+src = applyPatch(src, "  const mask_a = malloc(0x80);\n  const rtp_buf = malloc(0x10);\n  krecon_req(SYSCALL.cpuset_getaffinity, [1, 2, -1, 0x80, mask_a], { kind: 'hex', name: 'cpusetA', buf: mask_a, len: 0x40 });\n", "  const rtp_buf = malloc(0x10);\n", 'drop 6');
+src = applyPatch(src, "  krecon_read([1, 2], 0x80, { kind: 'text', name: 'osrelease' });\n" , "", "drop osrelease");
 src = applyPatch(src, kernOld, o2New, 'kern block -> O2');
 finish(src.split('\n'));
 verify();

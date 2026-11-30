@@ -180,12 +180,61 @@ TESTER BOOTS (2026-11-30 08:35-08:42, beacons_20261130.log) | arw.js
   noise — the self-read mis-targets by a fixed amount in the 1517
   state; a fixed offset adjustment or a winner-index re-derivation in
   arw.js is the candidate fix. CLASS: INCONCLUSIVE x3, reproducible.
-BOOT 7-REDO | rung v6c = the P0 on the single-beacon report  <- NEXT BOOT
-  Prediction: full landing; batch = 107; ONE report beacon arrives
-  complete; the P0 = attributable: socket(2,2,0) / socket(28,2,0) /
-  open(/dev/random) / open(/) / pipe (the fd pair visible) / kqueue /
-  socket(666) = the -errno verdict (EINVAL=22 or EAFNOSUPPORT=47 in rax
-  = -errno CONFIRMED; -1 = masked). FULL POWER CYCLE FIRST. ONE ATTEMPT.
+BOOT 7-REDO | rung v6c (33245d99, SYNCED)  <- NEXT BOOT, 2 MISSION BOOTS LEFT
+  THE BUILD (brief 4): v6c = 9,219 CRLF; payload.js 1,018 (untouched);
+  batch = 48 slots (+getpid+notify = 50 results; the frozen ceiling 107
+  respected; the 72-node grid RETIRED per "do not re-probe"). The
+  KRECON_SHA = 3a9f62c3ff95bc78 (self-consistent zeroed scheme).
+  DRY RUN CLEAN (host/tools/dryrun_recon.js, Gate Zero): no TDZ, the
+  offsets in bounds, ONE report beacon = valid JSON <= 6KB, the regime
+  machinery + the caps + the R4 classification verified in the mock.
+  H1: the serve-hash = logged per GET; the pre-registration =
+  overrides/preregistered_sha.json (kernel_recon.js =
+  3ed2964c..., payload.js = df863eff...); a mismatched serve = 409.
+  H2: beacons_to_runcard.py = verified on a synthetic body (the verdict
+  block, one line per failed probe, the branch selection).
+  H3: the sendBeacon-false -> the fetch(keepalive) single retry.
+  DROPS PRE-REGISTERED (all banked, zero marginal info): the fw read
+  slot (the translate = broken, -1 x6), osrevision/boottime (constants
+  x8), kldid/kldname (the route closed, -1 since Boot 1), cpusetB
+  (EPERM x3), the fw probe stays (the (c) datum).
+  KNOB = NONE: zero new pre-spray literals in payload.js (untouched);
+  the rung literals = the script constant pool (the Boot 7 empirical:
+  two new literals landed with zero drift).
+  B6 RESOLUTION (pre-registered deviation-better): the pivot runs once
+  and args are immediates (rop.js:24-33) so in-batch fd chaining is
+  impossible; the probe rets ARE the fds; Boot 8's O2 variant patches
+  the REAL fd numbers from the v6c report. No payload.js edits.
+  REGIME MACHINERY (R1/R3/R4/R5): strerror = targets.libc_strerror
+  (boot.js:230; memcpy is not among the targets) = the cell readback;
+  a strerror slot after EVERY probe = the true errno per probe; the
+  before/after strs = the staleness rule (a non-zero before = the run
+  is INCONCLUSIVE_REGIME_STALE per R3); the AF=666 = the near-last
+  corroboration; the regime verdict + the classification = IN-RUN.
+  THE FOUR O-BRANCH PREDICTIONS (one per outcome, pre-registered):
+  O1 socket present (sock4/sock6 ret >= 0) -> Boot 8 = the P1
+     write-class ladder (the o1_write_class.js variant): setsockopt
+     (IP_OPTIONS=1 echo), getsockopt echo check, the sendmsg cmsg
+     canary pair (cmsg_len=0x20 vs controllen 0x20/0x28), benign-first;
+     P1_FD = the v6c sock4 ret.
+  O2 fd only (an open ret >= 0, the sockets EPERM) -> Boot 8 = the fd
+     chain (the o2_fd_chain.js variant): fstat on the real fds, the
+     pipe write/read self-echo (ZIGZ = 0x5a475a49), lseek, the ioctl
+     sweep 1/3 on /dev/random; FDs = the v6c rets + the pipewin pair.
+  O3 all EPERM with the regime settled -> the sandbox deny-all is
+     PROVEN at the syscall layer; Boot 8 = the o3_sharpest_shot.js
+     variant (the dlsym 0x2001 threading = the A15 prerequisite);
+     docs/WHY-BROWSER-IS-CLOSED.md written with the settled grid.
+  O4 regime = masked (af666 = -1 AND the cell changes) -> every
+     historical |ret| = NOT a true errno; the grid = re-probed with
+     the per-slot cell capture (the o4_grid_cellcap.js variant, 36
+     probes x 2) before anything else.
+  BOOT SEQUENCE: clean tree -> wc -c both -> the dry run passes ->
+  the sync -> the serve-hash matches the pre-registration -> full
+  power cycle -> ONE attempt -> harvest (beacons_to_runcard.py) ->
+  revert. Max 3 attempts; past 3 = residue. FULL POWER CYCLE FIRST.
+  PREDICTION (the headline): ONE beacon arrives complete; the regime
+  verdict in the first 200 bytes; the caps flags decide Boot 8.
 BOOT 6 (candidate) | rung v6 = the A3 VALUES PASS (two-pass design)
   Swap the four size-only hw probes for krecon_read: hw1 (machine, 6),
   hw2 (model, 48), hw3 (ncpu, 4), hw7 (pagesize, 4) -> the VALUES land in

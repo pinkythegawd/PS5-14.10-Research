@@ -20,6 +20,10 @@ const o3New = [
   "  krecon_req(SYSCALL.dlsym, [0x2001, krecon_string_arg('sceKernelModuleManager').buf], { kind: 'val', name: 'dlsym_modmgr' }); krecon_str();",
   "  krecon_req(SYSCALL.dlsym, [0x2001, krecon_string_arg('sceKernelGetProcessInfo').buf], { kind: 'val', name: 'dlsym_procinfo' }); krecon_str();",
 ].join('\n');
+src = applyPatch(src, "  krecon_req(SYSCALL.socket, [2, 2, 0], { kind: 'val', name: 'sock4' }); krecon_str();\n", "", 'drop 0');
+src = applyPatch(src, "  krecon_req(SYSCALL.socket, [28, 2, 0], { kind: 'val', name: 'sock6' }); krecon_str();\n", "", 'drop 1');
+src = applyPatch(src, "  krecon_req(0x16a, [], { kind: 'val', name: 'kqueue' }); krecon_str();\n", "", 'drop 2');
+src = applyPatch(src, "  krecon_req(SYSCALL.socket, [666, 2, 0], { kind: 'val', name: 'af666' }); krecon_str();\n", "", 'drop 3');
 src = applyPatch(src, kernOld, o3New, 'kern block -> O3');
 finish(src.split('\n'));
 verify();
