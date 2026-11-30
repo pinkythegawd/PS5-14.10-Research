@@ -108,3 +108,10 @@ FAILURE SIGNATURE LEDGER (classify, never paper over):
   no SETTER_RETURN pass=2     -> pivot death (webview crash-loop ~2.5 s cadence)
   THENABLE_* INCONCLUSIVE     -> known self-recovering flake; do not fix
 ================================================================================
+
+BOOT 6 (candidate) | rung v6 = the A3 VALUES PASS (two-pass design)
+  Swap the four size-only hw probes for krecon_read: hw1 (machine, 6),
+  hw2 (model, 48), hw3 (ncpu, 4), hw7 (pagesize, 4) -> the VALUES land in
+  the hex/text windows. Prediction: version-string text lines for
+  machine/model + u32 values for ncpu/pagesize (expect 0x4000).
+  RESULT: <fill in>
