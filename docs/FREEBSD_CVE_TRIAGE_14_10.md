@@ -78,7 +78,7 @@ Status vocabulary: **PRESENT** = the syscall/subsystem answers on 14.10; **ABSEN
 | CVE-2026-49416 | vt(4) CONS_HISTORY ioctl overflow | ioctl 54 + `/dev/console` | **ABSENT** | `docs/REMAINING_CVE_TRIAGE.md`; `docs/FINDINGS.md:616` |
 | CVE-2026-49419 | jail refcount underflow frees an in-use prison | jail_get/jail_set | **ABSENT** - 338/496/497 sit on the `nosys` slot in the 13.60 dump | `docs/CVE-2026-49419-PS5-14.10.md:4`, `:55` |
 | CVE-2026-49424 | Linuxulator `linux_waitid()` | `linux.ko`/`linux64.ko` | **ABSENT** - loadable module, no load path, wrong era | `docs/CVE-2026-49424-PS5-14.10.md:4`, `:45` |
-| CVE-2026-7270 | `execve` argument parsing precedence overflow | execve(59) reachable | **UNKNOWN** - no probe has ever issued 59 | `docs/CVE-2026-7270-ASSESSMENT.md` |
+| CVE-2026-7270 | `execve` argument parsing precedence overflow | execve(59) reachable | **PRESENT [M]** — syscall 59 issued in 184a/93d5/93d8 (all predate this doc), returns -1 with caller alive; real-binary exec + overflow still untested | `docs/EXECVE_59_REACHABILITY_14_10.md` |
 | CVE-2026-49414 | ELF ASLR disabled for setuid PIE | setuid exec | **UNKNOWN** - precondition unestablished, same missing probe | `docs/REMAINING_CVE_TRIAGE.md:119` |
 | CVE-2020-25579 [R] | msdosfs `readdir` padding leaks kernel memory | a FAT mount | **ABSENT** - no mount syscall | - |
 | CVE-2026-45251 | poll/close UAF, seldrain absent | poll(209) + close from second thread | **DEAD** — zone isolation blocks reclaim (0/35) | `docs/CVE_2026_45251_POLL_CLOSE_UAF.md` |
@@ -103,11 +103,13 @@ These are 11.0.0-era mechanisms with no CVE id in `docs/`. They are listed becau
 
 | Class | Mechanism | Precondition | 14.10 |
 |---|---|---|---|
-| `_umtx_op` ROBUST_LISTS (op 26) | `umtx_robust_lists` is kmalloc'd, linked to `td`, and freed on unregister and on thread exit; a walk concurrent with the free is a small-object UAF | op 26 + two threads | **UNKNOWN** - never issued (`docs/UMTX_454_EVIDENCE.md:52`) |
-| `sosend` / SO_SNDBUF accounting | `setsockopt(SO_SNDBUF)` takes SOCKBUF_LOCK, `sosend_generic()` drops it inside `m_uiotombuf()`, so `sb_cc` can pass `sb_hiwat` | two threads, one resizing, one sending | **UNKNOWN** - identified as window 5 in `docs/EXPLOIT_SURFACE_ANALYSIS_13.60.md`, never raced |
-| `poll`/`select` vs close | fd-set scan against a concurrent close | 2 threads + poll(209) | **UNKNOWN** - 45251 never assessed; `poll` works, `select(0,0,0,0,0)` blocks forever |
-| `ptrace` | native 26 was never swept (only `compat.ptrace` is known to be `nosys`) | a traceable child | **UNKNOWN** - worth one presence call |
-| `EVFILT_PROC` NOTE_TRACK | knote re-parenting on process exit | kqueue + a child | **UNKNOWN** - one unexplained console power-off after probe 105a, never attributed (`docs/KQUEUE_PROC_14_10.md`) |
+| `_umtx_op` ROBUST_LISTS (op 26) | `umtx_robust_lists` is kmalloc'd, linked to `td`, and freed on unregister and on thread exit; a walk concurrent with the free is a small-object UAF | op 26 + two threads | **PRESENT, registration refused [M]** — issued in 110a/541a/1065a (all predate this doc), every shape -1 with caller alive; the "never issued" claim was wrong. One non-zero-list-head shape remains untested (`docs/UMTX_OP26_ROBUST_LISTS_PRESENCE_14_10.md`) |
+| `sosend` / SO_SNDBUF accounting | `setsockopt(SO_SNDBUF)` takes SOCKBUF_LOCK, `sosend_generic()` drops it inside `m_uiotombuf()`, so `sb_cc` can pass `sb_hiwat` | two threads, one resizing, one sending | **RACED [M], logical overflow only** — 93a2 ran 30/30 iterations with `sndbuf=1` accounting anomalies and the caller alive (`results/phase23_newvuln/93a2_sndbuf_race_prefill_20261028_211825.txt`); 93a3/93a4 verify captures never completed, but "never raced" is void. Offline assessment grades 1402b a LOW mbuf-chain overflow, not a pointer UAF (`docs/KERNEL_RACE_OFFLINE_ASSESSMENT_2026-11-10.md`) |
+| `poll`/`select` vs close | fd-set scan against a concurrent close | 2 threads + poll(209) | **ASSESSED [M] — UAF confirmed, reclaim DEAD** — 45251 is not untested: the gated 500c race fired 150/150 (`poll=0/rev=0x0`) and the missing-`seldrain` UAF is confirmed, but zone isolation gives 0/35 reclaim hits (500o), so §2.5 grades it DEAD; 1234a saw 60/60 clean closes at a different shape. `poll` works; `select(0,0,0,0,0)` blocks forever (`docs/CVE_2026_45251_POLL_CLOSE_UAF.md`; `docs/CHILD_SYSCALLS_AND_POLL_CLOSE_14_10.md`) |
+| `ptrace` | native 26 present handler; PT_TRACE_ME(0,0,0,0) returns -1, caller alive | a traceable child | **PRESENT [M]** - handler reachable; classic privesc precondition still blocked (no fork/execve) (`docs/PTRACE_PRESENCE_14_10.md`; capture `392f`) |
+| `EVFILT_PROC` NOTE_TRACK | knote re-parenting on process exit | kqueue + a child | **NOT ATTRIBUTED [M]** — follow-up 931a returned `rv=0` in every shape tested (SECTION 1/2/3/5 plus a 105a-then-931a cross-connection run), and 78d never reached its pre-kevent banner, so the stop may not have been the kevent. The 2026-10-28 console power-off stays unexplained, but `docs/KQUEUE_PROC_14_10.md` explicitly declines to attribute it to EVFILT_PROC/NOTE_TRACK on one run (`results/phase17_new_vectors/105a_evfilt_proc_kptr_leak_20261028_191128.txt`) |
+
+**Correction (2026-11-24):** the `sosend`, `poll`/`select` and `EVFILT_PROC` rows above replace "never raced", "never assessed" and "unexplained power-off" claims that predate the captures and follow-up probes they now cite. The `ptrace` and `_umtx_op` rows are corrected separately in PRs #311 and #312.
 
 ---
 
@@ -150,7 +152,10 @@ Ranking is (payoff x reachability) / cost, with crash risk as a tiebreak. Each s
 **Crash class.** MEDIUM-HIGH. Run it last in a session, after the loader is known to be relaunchable, and record the pre-call pid so a console death is distinguishable from a process death.
 
 ### S4 - `_umtx_op` op 26 ROBUST_LISTS: the last live umtx path  (kmalloc UAF)
-**Why it is new.** umtx was closed twice - op 25 is a confirmed stub, PI ops 32-37 are refused - but **op 26 was never issued** (`docs/UMTX_454_EVIDENCE.md:52`). It is the only umtx operation that allocates and frees kernel memory under user-controlled lifetime: `umtx_robust_lists` is copied in, linked to `td`, freed on unregister, and freed again at thread exit. That is a two-thread UAF on a small kmalloc object, the same shape as the bug Relapse used, reachable with no fork, no pipes and no AIO.
+
+**Correction (see `docs/UMTX_OP26_ROBUST_LISTS_PRESENCE_14_10.md`):** op 26 **was** issued — in 110a (2026-10-19), 541a (2026-10-24) and 1065a (2026-11-03), all before this document. Every shape returned -1 with the caller alive, so the handler is present but no registration succeeded. The "never issued" premise below is void; only the non-zero-list-head shape of the ladder remains untested. The text below is retained as the original rationale.
+
+**Why it was thought new.** umtx was closed twice - op 25 is a confirmed stub, PI ops 32-37 are refused - but op 26 was believed never issued (`docs/UMTX_454_EVIDENCE.md:52`). It is the only umtx operation that allocates and frees kernel memory under user-controlled lifetime: `umtx_robust_lists` is copied in, linked to `td`, freed on unregister, and freed again at thread exit. That is a two-thread UAF on a small kmalloc object, the same shape as the bug Relapse used, reachable with no fork, no pipes and no AIO.
 **Precondition.** 454 (works), a mapped 16-byte buffer, and thr_create(430) for the second thread.
 **Probe (reachability ladder, one process, no race).** (a) `454(26, buf, 0, 0, 0)` with `buf = {rd, rdl}` and `rdl = 1`; expect 0. (b) register a second time on the same thread; expect EEXIST/EBUSY. (c) `454(26, 0, 0, 0, 0)` to unregister; expect 0. (d) repeat (c); expect EINVAL. (e) `rdl = 25` (> 24); expect EINVAL.
 **Vulnerable vs patched.** All five shapes answering -1/ENOSYS = the op is a stub, cut. The upstream errno ladder (0 / EEXIST / 0 / EINVAL / EINVAL) = the object exists, and the race in (b)+(c) against a thread blocked on a robust mutex becomes the experiment.
@@ -159,17 +164,24 @@ Ranking is (payoff x reachability) / cost, with crash risk as a tiebreak. Each s
 ### S5 - 619 `test_debug_rwmem`: stub or gated implementation?  (kernel R/W)
 **Why it is new.** 13.60's 619 body is `mov eax,0x4e; ret` - a stub. 14.10 returns -1 for fifteen argument layouts (`results/phase17_new_vectors/179a_debug_rwmem_args_20261020_194308.txt`), which is consistent with a stub *and* with a gated implementation. Nobody has separated the two. The discriminator is that a stub ignores its arguments completely, while a gated handler validates `arg1` (a pid) before refusing.
 **Precondition.** Nothing.
-**Probe.** Read the result of `probes/phase17_new_vectors/706a_sys619_slot.lua` first - it was written for exactly this. If unrun, run it, then add: `619(getpid(), buf, 8, 0, 0, 0)` vs `619(0x7fffffff, ...)` vs `619(0, ...)`, with a timing sample per shape. Identical return and identical timing across all three = stub. Different errno, or a repeatable timing gap, = implemented and gated.
+**Correction (see `docs/SYS619_706A_ALREADY_RUN_14_10.md`):** `706a_sys619_slot.lua` **was run** on 2026-10-25, before this doc. Its second capture shows all 619/652 argument-position shapes return -1 with the buffer unchanged — so "if unrun, run it" is void and the result can be read now. The stub-vs-gated verdict is still open: 706a did not run the timing / arg1-value comparison (getpid vs 0x7fffffff vs 0) that is the actual discriminator below. The original probe plan is retained as the outstanding follow-up.
+**Probe (original plan).** Read the result of `probes/phase17_new_vectors/706a_sys619_slot.lua` first - it was written for exactly this. If unrun, run it, then add: `619(getpid(), buf, 8, 0, 0, 0)` vs `619(0x7fffffff, ...)` vs `619(0, ...)`, with a timing sample per shape. Identical return and identical timing across all three = stub. Different errno, or a repeatable timing gap, = implemented and gated.
 **Vulnerable vs patched.** Implemented-and-gated means the remaining work is the same as S2: find the flag. A stub means the only memory syscall in the table is 601's command set.
 
 ### S6 - 596 `dynlib_do_copy_relocations` with a real module  (possible 8-byte write)
-**Why it is new.** It returns 0 for six zeros, which is the shape of a loop that ran and found zero relocations to apply - not of an ENOSYS stub (`docs/SYSENT_PRESENCE_14_10.md:78`). A copy relocation writes a symbol's value into a module's data. If the target address is caller-supplied and not range-checked against the module, that is an arbitrary 8-byte write. The handler has only ever been called with zeros.
+
+**Correction (see `docs/SYS596_NONZERO_ARGS_14_10.md`):** the handler has **not** "only ever been called with zeros." Capture 548a (2026-10-26, before this doc) called 596(0/1/2/8193/147) and 596(buf,0x200); 501a (2026-10-24) ran pointer-follow shapes. All returned 0 with no observable write. The S6 conclusion is unchanged; the "only zeros" premise is void. The original rationale below is retained.
+
+**Why it was thought new.** It returns 0 for six zeros, which is the shape of a loop that ran and found zero relocations to apply - not of an ENOSYS stub (`docs/SYSENT_PRESENCE_14_10.md:78`). A copy relocation writes a symbol's value into a module's data. If the target address is caller-supplied and not range-checked against the module, that is an arbitrary 8-byte write. The handler had been thought to have only ever been called with zeros.
 **Precondition.** A module handle from 593 or 649, and a user buffer.
 **Probe.** `596(handle, buf, n, 0, 0, 0)` and one variant per argument position, pre-filling `buf` with a sentinel and diffing afterwards; also vary the handle to an invalid one to see whether the return changes from 0.
 **Vulnerable vs patched.** Sentinel changed = the handler wrote through a caller pointer; check whether the write address is taken from the buffer. All shapes 0 with no write = no-op, cut.
 
 ### S7 - execve(59) reachability, to scope 7270 and 49414  (scope only)
-**Probe.** `59("/nonexistent", 0, 0)`: ENOENT means the exec path is live; a kill means the slot is absent. Then `59("/app0/eboot.bin", argv, envp)` with a legal argv: ENOEXEC/EACCES means the ELF loader ran; a kill means it did not.
+
+**Correction (see `docs/EXECVE_59_REACHABILITY_14_10.md`):** syscall 59 **was** issued — in 184a (2026-10-22), 93d5 and 93d8 (2026-11-05), all before this document. Each returned -1 with the caller alive, so the slot is PRESENT [M] (not absent). The `59("/nonexistent", 0, 0)` reachability half is answered; the `59("/app0/eboot.bin", argv, envp)` real-binary half was never run, so the ELF-loader-runs question and CVE-2026-7270's overflow remain untested. "No probe has ever issued 59" is void. The original probe plan below is retained as the outstanding follow-up.
+
+**Original probe plan.** `59("/nonexistent", 0, 0)`: ENOENT means the exec path is live; a kill means the slot is absent. Then `59("/app0/eboot.bin", argv, envp)` with a legal argv: ENOEXEC/EACCES means the ELF loader ran; a kill means it did not.
 **Do not** run an oversized-argument trigger; the repository has no authenticated 14.10 kernel code for the 7270 expression (`docs/CVE-2026-7270-ASSESSMENT.md`). The reachability call is the deliverable.
 
 ---

@@ -273,7 +273,6 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-19 18:46 | 79a | - | - | ? | results/phase17_seg_hypothesis/79a_getmcontext_layout_20261019_184618.txt |
 | 2026-10-19 18:46 | 79a | - | - | ? | results/phase17_seg_hypothesis/79a_getmcontext_layout_20261019_184646.txt |
 | 2026-10-19 18:47 | 113a | - | - | ? | results/phase17_new_vectors/113a_untested_handler_trio_20261019_184749.txt |
-| 2026-10-19 18:48 | 110a | - | - | ? | results/phase19_umtx_454/110a_umtx_shm_reachability_20261019_184821.txt |
 | 2026-10-19 18:48 | 113a | - | - | ? | results/phase17_new_vectors/113a_untested_handler_trio_sectionB_20261019_184806.txt |
 | 2026-10-19 18:48 | 113a | - | - | ? | results/phase17_new_vectors/113a_untested_handler_trio_sectionC_20261019_184808.txt |
 | 2026-10-19 18:48 | 113a | - | - | ? | results/phase17_new_vectors/113a_untested_handler_trio_sectionD_20261019_184810.txt |
@@ -638,7 +637,6 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-20 15:27 | 84a | - | - | ? | results/phase17_new_vectors/84a_sys653_gpu_pte_nopriv_20261020_152707.txt |
 | 2026-10-20 15:27 | 88a | - | - | ? | results/phase17_new_vectors/88a_handle_namespace_confusion_20261020_152742.txt |
 | 2026-10-20 15:27 | 89a | - | - | ? | results/phase17_new_vectors/89a_sys625_msr_controller_20261020_152757.txt |
-| 2026-10-20 15:27 | 99a | - | - | ? | results/99a_B_20261020_152730.txt |
 | 2026-10-20 15:27 | 99a | - | - | ? | results/phase17_new_vectors/99a_hw_write_vm_selfmod_20261020_152717.txt |
 | 2026-10-20 15:28 | 85a | - | - | ? | results/phase17_new_vectors/85a_dispatch_retaddr_global_20261020_152809.txt |
 | 2026-10-20 15:28 | 93a | - | - | ? | results/phase17_new_vectors/93a_gpu_vm_range_ops_20261020_152816.txt |
@@ -1202,7 +1200,6 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-22 12:20 | 320a | - | - | ? | results/phase17_new_vectors/320a_physhm_prot_20261022_122005.txt |
 | 2026-10-22 12:20 | 320a | - | - | ? | results/phase17_new_vectors/320a_physhm_prot_20261022_122014.txt |
 | 2026-10-22 12:21 | 321a | - | - | ? | results/phase17_new_vectors/321a_physhm_ptr_20261022_122101.txt |
-| 2026-10-22 12:23 | 184a | - | - | ? | results/phase22_cve_hunt/184a_new_cve_reachability_20261022_122318.txt |
 | 2026-10-22 12:23 | 322a | - | - | ? | results/phase17_new_vectors/322a_sys601_commands_20261022_122315.txt |
 | 2026-10-22 12:23 | 323a | - | - | ? | results/phase17_new_vectors/323a_sys601_sweep_20261022_122329.txt |
 | 2026-10-22 12:24 | 324a | - | - | ? | results/phase17_new_vectors/324a_sys601_sweep2_20261022_122438.txt |
@@ -1784,7 +1781,6 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-23 18:41 | 392d | - | - | ? | results/phase20_bsd_deep/392d_bsd_safe_20261023_184111.txt |
 | 2026-10-23 18:41 | 67b | - | - | ? | results/phase15_jailbreak/67b_poll_fd_uaf_20261023_184143.txt |
 | 2026-10-23 18:43 | 392e | - | - | ? | results/phase20_bsd_deep/392e_bsd_noscan_20261023_184356.txt |
-| 2026-10-23 18:45 | 392f | - | - | ? | results/phase20_bsd_deep/392f_bsd_last_batch_20261023_184540.txt |
 | 2026-10-23 19:16 | 485a | - | - | ? | results/phase17_new_vectors/485a_camera_death_bisect_20261023_191648.txt |
 | 2026-10-23 19:17 | 484a | - | - | ? | results/phase17_new_vectors/484a_localhost_scan_20261023_191732.txt |
 | 2026-10-23 19:34 | 484b | - | - | ? | results/phase17_new_vectors/484b_localhost_nonblock_20261023_193418.txt |
@@ -2302,7 +2298,6 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-25 07:26 | 527a | - | - | ? | results/phase23_cve_2026/527a_ghost_handle_refcount_20261025_072635.txt |
 | 2026-10-25 07:31 | 528a | - | - | ? | results/phase27_phys_memory/528a_map_direct_memory_20261025_073147.txt |
 | 2026-10-25 09:13 | 706a | - | - | ? | results/phase17_new_vectors/706a_sys619_slot_20261025_091322.txt |
-| 2026-10-25 09:13 | 706a | - | - | ? | results/phase17_new_vectors/706a_sys619_slot_20261025_091336.txt |
 | 2026-10-25 09:17 | 528c | - | - | ? | results/phase27_phys_memory/528c_map_srop_20261025_091721.txt |
 | 2026-10-25 09:17 | 528c | - | - | ? | results/phase27_phys_memory/528c_map_srop_20261025_091758.txt |
 | 2026-10-25 09:18 | 528c | - | - | ? | results/phase27_phys_memory/528c_map_srop_20261025_091851.txt |
@@ -2769,7 +2764,6 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-26 14:10 | 547e | - | - | ? | results/phase30_mapdirect_loader/547e_pool_rest_20261026_141054.txt |
 | 2026-10-26 14:10 | 547f | - | - | ? | results/phase30_mapdirect_loader/547f_dmem12_20261026_141012.txt |
 | 2026-10-26 14:15 | 547g | - | - | ? | results/phase30_mapdirect_loader/547g_high_phys_scan_20261026_141513.txt |
-| 2026-10-26 14:39 | 548a | - | - | ? | results/phase31_sony_leak/548a_sony_leak_hunt_20261026_143900.txt |
 | 2026-10-26 17:05 | 817a | - | - | ? | results/phase17_new_vectors/817a_aio_window_16_20261026_170533.txt |
 | 2026-10-26 17:11 | 817b | - | - | ? | results/phase17_new_vectors/817b_aio_shared_barrier_20261026_171132.txt |
 | 2026-10-26 17:18 | 818a | - | - | ? | results/phase17_new_vectors/818a_aio_orphan_thread_20261026_171823.txt |
@@ -3502,3 +3496,11 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-18 22:33 | p973-got-transfer-limit | 14.00 import-GOT RVA from 14.10 (`wkBase+0x3350850`) hard-faults; base-relative GOT offsets do not transfer, only VP-relative vtable deltas do | [M] single landing KT04SF: control `VP-0x100` read succeeds (`DG-RD-i0-len128`), target `0x80a3a5850` emits TRY with no RD | M | results/p973_fw1400_got_transfer_20261118.txt |
 | 2026-11-18 22:33 | p973-forgeread-bracket-method | forgeRead readability must be bracketed by TRY (pre) + RD (post); `setR`+`chk` gate is a self-inflicted fault | TRY present + RD absent = SIGBUS at requested target; both = readable; no signal numbers captured | I | results/p973_fw1400_got_transfer_20261118.txt |
 | 2026-11-21 10:34 | cve-2026-45256-offline | CVE-2026-45256 thr_kill2 p_cansignal bypass: thr_kill2(481) present and functional, but thr_kill2(1,1,0) returns -1 — permission check enforced, CVE does not apply on 14.10 | DEAD — cross-process null signal refused (rv=-1), p_cansignal check active | M | results/phase15_native_sysent/59b_thr_family_survey_20261019_194932.txt |
+| 2026-11-21 10:47 | ptrace-presence | Native ptrace(26) presence on 14.10: PT_TRACE_ME(0,0,0,0) returns -1 with caller alive (canary=OK) — handler is present and reachable, correcting triage doc UNKNOWN/never-swept claim | PRESENT [M] — syscall 26 handler reachable; classic ptrace privesc precondition still blocked (no fork/execve) | M | results/phase20_bsd_deep/392f_bsd_last_batch_20261023_184540.txt |
+| 2026-11-21 10:53 | umtx-op26-robust-lists-presence | _umtx_op ROBUST_LISTS(26) on 454 was issued in 110a/541a/1065a (all predate 2026-11-04 triage doc), contradicting 'never issued': every shape returned -1 with caller alive, so handler present but no registration succeeded | PRESENT [M] — op 26 handler reachable, registration refused on all tested shapes; non-zero-list-head shape remains untested; S4 never-issued premise corrected | M | results/phase19_umtx_454/110a_umtx_shm_reachability_20261019_184821.txt |
+| 2026-11-21 10:59 | execve-59-reachability | execve(59) was issued in 184a/93d5/93d8 (all predate 2026-11-04 triage doc), contradicting 'no probe has ever issued 59': slot returned -1 with caller alive, so handler present/reachable; real-binary exec and 7270 overflow still untested | PRESENT [M] — execve(59) reachable, rejects bad/NULL paths without kill; ENOENT-vs-ENOSYS and ELF-loader-runs remain open | M | results/phase22_cve_hunt/184a_new_cve_reachability_20261022_122318.txt |
+| 2026-11-21 11:12 | sys596-nonzero-args | sys 596 dynlib_do_copy_relocations was called with non-zero shapes in 548a (0/1/2/8193/147, buf+0x200) and 501a (pointer-follow), all before 2026-11-04 triage doc, contradicting 'only ever called with zeros' | PRESENT [M] — 596 reachable, all non-zero shapes return 0 with no write; real-module-handle discriminator (S6) still untested | M | results/phase31_sony_leak/548a_sony_leak_hunt_20261026_143900.txt |
+| 2026-11-21 11:14 | sys619-706a-already-run | sys 619 probe 706a_sys619_slot.lua was already run on 2026-10-25 (two captures, predate triage doc), contradicting S5 'if unrun, run it': all 619/652 shapes return -1 with buffer unchanged | PRESENT [M] — 706a result exists and can be read; stub-vs-gated still open (timing/arg1 comparison not in 706a) | M | results/phase17_new_vectors/706a_sys619_slot_20261025_091336.txt |
+| 2026-11-21 11:17 | sys620-99a-section-b | sys 620 VM self-modification probe 99a Section B was run on 2026-10-20 (before 2026-11-11 MICROARCH memo 'never run' claim): sys 620 ret=0 but sys 624 VM counter unchanged 0xE73 across 6 calls, no observable VM op | PRESENT [M] — sys 620 reachable (ret=0) but no measured VM effect in Section B; Section C mprotect retest still unrun; W^X bypass unproven | M | results/99a_B_20261020_152730.txt |
+| 2026-11-25 08:27 | data-gather-fail-closed | Tester data-gather walk validity and absolute-base inference are fail-closed | Probe now validates all eight Client-vtable slots before SUCCESS; parser separates run validity from layout fingerprint and no longer emits an absolute base candidate from relative deltas. Issue #295 same-delta/different-RVA regression covered offline. Doc: docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md | S | - |
+| 2026-11-25 04:20 | p691-rip2-slot-portability | p691 parsed PK but never used it, and defaulted all forged slots to S0-goff while beaconing S0-1 as ret | Default now fills R6; pk selects one poison slot or all 16; goff is explicit-only; six Node-backed regression tests cover helpers and loop integration; no console run | S | - |
