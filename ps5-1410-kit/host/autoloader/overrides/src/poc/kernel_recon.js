@@ -117,8 +117,9 @@ function krecon_build_requests() {
   // swapper kinfo_proc: raw struct layout reference
   krecon_read([1, 14, 1, 0], 0x600, { kind: 'hex', name: 'kinfo0' });
 
-  // v4: the one permitted KERN_PROC node found live (proc8, sz6576 for pid 0)
-  krecon_read([1, 14, 8, 0], 0x1a00, { kind: 'hex', name: 'proc8' });
+  // v5: the one permitted KERN_PROC node found live (proc8, sz6576 for pid 0)
+  // full-buffer sparse dump: every nonzero qword beaconed as off=val
+  krecon_read([1, 14, 8, 0], 0x1a00, { kind: 'sparse', name: 'proc8' });
   // v4: values of the other permitted kern nodes found live (sz1, sz4, sz4)
   krecon_read([1, 10], 8, { kind: 'hex', name: 'kern10' });
   krecon_read([1, 20], 8, { kind: 'hex', name: 'kern20' });
@@ -225,6 +226,33 @@ function recon_report() {
         const bcd = (x) => (x >> 4) * 10 + (x & 0x0f);
         group.push('fw=' + bcd((raw >> 24) & 0xff) + '.' + String(bcd((raw >> 16) & 0xff)).padStart(2, '0'));
       }
+    } else if (meta.kind === 'sparse') {
+      if (signed < 0) {
+        group.push(meta.name + '=' + err);
+      } else {
+        // stream every nonzero qword of the buffer as +off=0xval chunks
+        const offset = meta.buf - native_context.stage.backing;
+        let words = 0;
+        let chunk = [];
+        for (let off = 0; off < meta.len; off += 8) {
+          const lo = stage_view.getUint32(offset + off, true);
+          const hi = stage_view.getUint32(offset + off + 4, true);
+          if (lo === 0 && hi === 0) continue;
+          words++;
+          chunk.push('+' + off.toString(16) + '=0x' + hi.toString(16).padStart(8, '0') + lo.toString(16).padStart(8, '0'));
+          if (chunk.length >= 16) {
+            beacon('KRECON-SPARSE', meta.name + ' ' + chunk.join('|'));
+            flush_beacons();
+            chunk.length = 0;
+          }
+        }
+        if (chunk.length) {
+          beacon('KRECON-SPARSE', meta.name + ' ' + chunk.join('|'));
+          flush_beacons();
+        }
+        group.push(meta.name + '=sparse words=' + words);
+      }
+      flush();
     } else if (meta.kind === 'hex') {
       const length = Math.min(meta.len, meta.name === 'kinfo0' ? 96 : 64);
       group.push(meta.name + '=' + (err || krecon_stage_hex(meta.buf, length)));
