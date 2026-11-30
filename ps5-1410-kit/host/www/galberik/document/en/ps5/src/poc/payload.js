@@ -18,5 +18,15 @@ function poc_run() {
   write_string(request + 0x2d, 'Galberik Userland. @Andriushkajs');
   write_string(request + 0x42d, 'cxml://psnotification/tex_icon_system');
 
-  return [poc_notify(request)];
+  const plan = [poc_notify(request)];
+
+  // zetaHEN fork: append the kernel-recon batch (read-only syscalls) if the
+  // recon module is loaded. Its results are read back post-verdict by
+  // recon_report() and beaconed as KRECON-*.
+  if (typeof krecon_build_requests === 'function') {
+    const recon = krecon_build_requests();
+    for (const call of recon) plan.push(call);
+  }
+
+  return plan;
 }
