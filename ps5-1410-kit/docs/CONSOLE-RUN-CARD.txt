@@ -62,14 +62,22 @@ BOOT 1 | rung L0 (padded, allocation-neutral swap)
   version/osrelease reads stayed good, gate unaffected; watch on Boot 2.
   CLASS:  LAND
 
-BOOT 2 | rung L1 (cpuset A/B + rtprio)  <- NEXT BOOT
-  SWITCH: git checkout 6f2827f8 -- ps5-1410-kit/host/www/galberik/document/en/ps5/src/poc/kernel_recon.js
+BOOT 2 | rung L1 attempt 1 (6f2827f8) = FAILED: POC_ERR 'Cannot access
+  uninitialized variable.' — MY TDZ bug (the L1 block referenced kinfo_buf
+  before its const decl). requests=72, calls=[getpid] only, the 'ok' flood
+  = unseeded slots (garbage). 3 attempts (294/297/300) = boot spent; the
+  THENABLE flakes + got=1597/want=1551 = spent-boot residue.
+BOOT 3 | rung L1 FIXED (2e492196: block moved after kinfo_buf decl;
+  cpuset A/B + rtprio = the final three slots)  <- NEXT BOOT
+  SWITCH: git checkout 2e492196 -- ps5-1410-kit/host/www/galberik/document/en/ps5/src/poc/kernel_recon.js
           cp <that file> ps5-1410-kit/host/autoloader/overrides/src/poc/kernel_recon.js
           (verify wc -c = 9219)
-  PREDICTION: full landing (Boot 1 proved the instrument); guard = 0x0
-  again; cpuset shape A(1,2,-1) and B(3,3,-1): at least one returns 0 with
-  a CPU-mask hex window, the other EINVAL/EPERM -> the numeric constants
-  resolve; rtprio = 0 with type/prio in the 0x10 window.
+  PREDICTION: full landing (Boot 1 proved the instrument); batch = 104;
+  guard = 0x0; kldstats = -1 (as Boot 1); the FINAL three lines = the L1
+  probes: cpuset A(1,2,-1) and B(3,3,-1) hex windows + rtprio — at least
+  one cpuset shape returns 0 with a mask, the other EINVAL/EPERM (the
+  numerics resolve); rtprio = 0 with type/prio in the 0x10 window.
+  FULL POWER CYCLE FIRST (Boot 2 spent its boot with 3 attempts).
   RESULT: <fill in>
 
 BOOT 3 (only if Boot 1 lands but guard line shows sigaction absent/failed)
