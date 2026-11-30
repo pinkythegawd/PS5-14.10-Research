@@ -168,6 +168,7 @@ function krecon_result(index) {
 }
 
 function recon_report() {
+  flush_beacons(); // clear stale ring first (Boot 4 dropped 19)
   const group = [];
   let pid = 'unknown';
 
@@ -231,4 +232,4 @@ function recon_report() {
   flush_beacons();
 }
 //#endregion
-//                                                                                                                                                                                                                                                                                                                                 
+//                                                                                                                                                                                                                                                               
