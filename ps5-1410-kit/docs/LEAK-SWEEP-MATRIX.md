@@ -25,6 +25,29 @@ read primitive — until then candidates are CONFIRMED-CANDIDATE).*
 | A3b | sysctl mib taxonomy `{4,k}` k=0..40 (CTL_NET) | same | **EXECUTED (Boot 4, 22:44)** | net13-40 = uniform EPERM; net0-12 dropped by the beacon ring; no readable node |
 | A3c | sysctl `{1,k}` k=25..96 remainder | same | **PENDING** (budget: next batch) |
 
+## ERRNO INTERPRETATION RULE (brief 3 G3 — binding for every grid entry)
+
+History: through Boot 5 every grid "errno" = |ret| of the probe's rax — the
+report reads the return value, not the thread errno cell. Two regimes are
+possible: the kernel/wrapper returns **-errno in rax** (then |ret| = the TRUE
+errno and every "EPERM" = real), or it returns **-1 with the errno in the
+thread cell** (then |ret| = meaningless). The v6a discriminator settles it:
+`sysctl([99,99])` — a nonexistent node — must return ENOENT=2 if rax=-errno,
+or -1 if masked. A direct call slot to `native_context.targets.errno_fn`
+(lk_errno, boot.js:221) returns the thread errno cell ADDRESS, wiring-proofed
+and banked.
+
+Binding interpretation (applies the moment the discriminator resolves):
+- EPERM(1)   = present-but-permission-blocked (sandbox wall)
+- ENOSYS(78) = absent trampoline slot — unimplemented, not blocked
+- EINVAL(22) = shape/arg rejected — the call REACHED real code; the node is
+               ALIVE and reachable (the 674 magic-gate class, see
+               docs/VIRTUAL_QUERY_ALL_674_14_10.md)
+- EFAULT(14) = pointer rejected — also reachable; check pointer form first
+If the grid resolves mostly ENOSYS, the "sandbox story" in this matrix is
+rewritten and the retry plan switches to symbol resolution, not permission
+hunting. If mostly EPERM, the wall = the sandbox and stands.
+
 ## Tier 2 — kernel-populated structs (pointer-shaped qword scan)
 
 | id | probe | status | result |
