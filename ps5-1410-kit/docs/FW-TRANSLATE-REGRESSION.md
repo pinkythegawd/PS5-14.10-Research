@@ -53,6 +53,19 @@ silently with -1/EPERM once the layout shifts. TEST: v6a beacons the
 translate's ret; if it is -1, next iteration derives the formula from the
 session-1 captures and tests a 0x3-form read on one hw node.
 
+## MEASURED (Boot 6-REDO, 23:14, run 357)
+
+The translate's ret = visible and = **-1**. The translate itself is the
+failing half; the read never gets a valid mib. Hypothesis (c) is
+strengthened: the fixed 0x300000000 magic no longer hits whatever the
+kernel-side path expects (layout-dependent per the 674 precedent), OR the
+translate path is sandbox-gated in a way session 1's boots did not hit.
+Next probe (one slot): the translate with the name in the OLD position and
+the magic in the NEW position, or the derived-formula test if a session-1
+capture of the resolved mib turns up. Until then the fw datum = cosmetic:
+the build-string gate (version/osrelease reads) carries the FW
+verification without the translate.
+
 ## What v6a changes
 
 - The translate's meta: skip -> val, name:''. Its return lands in the
