@@ -98,6 +98,18 @@ async function main() {
   }
 
   logger.info(`pid = ${result.verdict}`);
+
+  // Kernel recon: read-only syscall-surface experiment. Runs strictly after
+  // the verdict is settled, so its failures can never invalidate the verdict;
+  // every finding is beaconed (KRECON-*), never thrown.
+  try {
+    await load_script('src/poc/kernel_recon.js');
+    await kernel_recon();
+    logger.info('kernel recon complete — see host captures/beacons_*.log');
+  } catch (error) {
+    beacon('KRECON-FAIL', 'load/run: ' + String((error && error.message) || error).slice(0, 120));
+    flush_beacons();
+  }
 }
 //#endregion
 
