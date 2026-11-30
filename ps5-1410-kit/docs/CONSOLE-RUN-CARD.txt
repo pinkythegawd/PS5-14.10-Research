@@ -159,6 +159,27 @@ BOOT 6-REDO | rung v6a AGAIN (the tree = unchanged, still synced)  <- NEXT BOOT
   mid-flood. CLASS: PARTIAL (the measurement infra, not the chain)
   LESSON: the report = ~25 sendBeacons = the browser drops ~half under
   load -> v6c = ONE beacon for the whole report (the attribution fix).
+TESTER BOOTS (2026-11-30 08:35-08:42, beacons_20261130.log) | arw.js
+  rev=packed-winnerview-self-read1, 3 boots x 1 attempt = ALL
+  INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT. THE DATUMS:
+  T1 08:35 winner idx=27 table=0x1001be7440 off=0x3440 sidx/didx=1529;
+      drift got=1516 want=1529 = -13
+  T2 08:38 winner idx=39 table=0x1001a26f40 off=0x2f40 sidx/didx=1517;
+      drift got=1524 want=1517 = +7
+  T3 08:42 winner idx=39 table=0x1001a36f40 off=0x2f40 sidx/didx=1517;
+      drift got=1524 want=1517 = +7 (IDENTICAL to T2)
+  READS: (1) the winner view leaks USERLAND heap addresses (0x1xxxxxxxx
+  = the JS heap region) — real, in-run, but not kernel. (2) The dash
+  index = BIMODAL per boot state: 1529 (T1) vs 1517 (T2/T3) = two
+  attractor states, the same family as the CAL_INDEX_DRIFT got/want
+  pairs. (3) T2 and T3 = DETERMINISTIC within the 1517 state: got=1524
+  want=1517 both times, and the two runs' addresses differ by exactly
+  0x10000 (one page) with every internal offset identical (tableOff
+  0x2f40, idx 39) = ASLR shifts the page base, the internal layout =
+  deterministic. (4) The +7 drift in that state = SYSTEMATIC, not
+  noise — the self-read mis-targets by a fixed amount in the 1517
+  state; a fixed offset adjustment or a winner-index re-derivation in
+  arw.js is the candidate fix. CLASS: INCONCLUSIVE x3, reproducible.
 BOOT 7-REDO | rung v6c = the P0 on the single-beacon report  <- NEXT BOOT
   Prediction: full landing; batch = 107; ONE report beacon arrives
   complete; the P0 = attributable: socket(2,2,0) / socket(28,2,0) /
