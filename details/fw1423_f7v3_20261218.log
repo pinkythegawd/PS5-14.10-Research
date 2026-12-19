@@ -1,0 +1,484 @@
+C:\Users\MikePinku\Downloads\V14.00-v14.23-Research\tools\browser_runner>python serve.py --port 443
+Serving https://0.0.0.0:443/
+Authoritative capture: C:\Users\MikePinku\Downloads\V14.00-v14.23-Research\tools\browser_runner\beacon_logs\capture-cac034d4-ae7b-42ec-af64-89378c3b6437.jsonl
+Secondary beacon log: C:\Users\MikePinku\Downloads\V14.00-v14.23-Research\tools\browser_runner\beacon_logs\beacons_cac034d4-ae7b-42ec-af64-89378c3b6437.log
+[21:44:32] 192.168.2.197 "GET /document/en/ps5/ HTTP/1.1" 200 -
+[21:44:37] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:37.150] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648311087
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648311087 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.182] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648311088
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648311088 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.249] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648311088
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648311088 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.282] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648311088
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648311088 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.346] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648311088
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648311088 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.391] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648311088
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648311088 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.465] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648311088
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648311088 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.510] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648311089
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648311089 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.568] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648311089
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648311089 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.595] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648311089
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648311089 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.660] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648311089
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648311089 HTTP/1.1" 204 -
+[2026-12-18 21:44:37.682] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648311090
+[21:44:37] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648311090 HTTP/1.1" 204 -
+[21:44:38] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:38.770] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648312722
+[21:44:38] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648312722 HTTP/1.1" 204 -
+[2026-12-18 21:44:38.808] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648312723
+[21:44:38] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648312723 HTTP/1.1" 204 -
+[2026-12-18 21:44:38.885] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648312723
+[21:44:38] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648312723 HTTP/1.1" 204 -
+[2026-12-18 21:44:38.911] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648312723
+[21:44:38] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648312723 HTTP/1.1" 204 -
+[2026-12-18 21:44:38.976] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648312723
+[21:44:38] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648312723 HTTP/1.1" 204 -
+[2026-12-18 21:44:39.004] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648312723
+[21:44:39] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648312723 HTTP/1.1" 204 -
+[2026-12-18 21:44:39.091] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648312723
+[21:44:39] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648312723 HTTP/1.1" 204 -
+[2026-12-18 21:44:39.109] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648312724
+[21:44:39] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648312724 HTTP/1.1" 204 -
+[2026-12-18 21:44:39.188] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648312724
+[21:44:39] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648312724 HTTP/1.1" 204 -
+[2026-12-18 21:44:39.205] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648312724
+[21:44:39] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648312724 HTTP/1.1" 204 -
+[2026-12-18 21:44:39.288] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648312724
+[21:44:39] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648312724 HTTP/1.1" 204 -
+[2026-12-18 21:44:39.317] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648312724
+[21:44:39] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648312724 HTTP/1.1" 204 -
+[21:44:40] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:40.370] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648314307
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648314307 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.401] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648314307
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648314307 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.461] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.487] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.542] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.558] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.666] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.689] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.802] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.824] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.888] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648314308
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648314308 HTTP/1.1" 204 -
+[2026-12-18 21:44:40.907] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648314309
+[21:44:40] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648314309 HTTP/1.1" 204 -
+[21:44:41] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:41.837] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648315775
+[21:44:41] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648315775 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.013] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648315775
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648315775 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.097] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648315776
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648315776 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.137] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648315776
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648315776 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.205] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648315776
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648315776 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.225] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648315776
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648315776 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.292] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648315776
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648315776 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.321] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648315776
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648315776 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.390] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648315777
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648315777 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.407] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648315777
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648315777 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.487] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648315777
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648315777 HTTP/1.1" 204 -
+[2026-12-18 21:44:42.525] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648315777
+[21:44:42] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648315777 HTTP/1.1" 204 -
+[21:44:43] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:43.230] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648317161
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648317161 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.274] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648317161
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648317161 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.354] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648317161
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648317161 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.371] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648317161
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648317161 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.435] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648317162
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648317162 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.453] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648317162
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648317162 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.543] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648317162
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648317162 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.564] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648317162
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648317162 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.637] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648317162
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648317162 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.666] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648317162
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648317162 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.723] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648317162
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648317162 HTTP/1.1" 204 -
+[2026-12-18 21:44:43.738] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648317163
+[21:44:43] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648317163 HTTP/1.1" 204 -
+[21:44:44] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:44.680] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648318611
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648318611 HTTP/1.1" 204 -
+[2026-12-18 21:44:44.714] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648318612
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648318612 HTTP/1.1" 204 -
+[2026-12-18 21:44:44.790] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648318612
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648318612 HTTP/1.1" 204 -
+[2026-12-18 21:44:44.806] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648318612
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648318612 HTTP/1.1" 204 -
+[2026-12-18 21:44:44.870] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648318612
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648318612 HTTP/1.1" 204 -
+[2026-12-18 21:44:44.892] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648318612
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648318612 HTTP/1.1" 204 -
+[2026-12-18 21:44:44.953] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648318612
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648318612 HTTP/1.1" 204 -
+[2026-12-18 21:44:44.968] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648318613
+[21:44:44] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648318613 HTTP/1.1" 204 -
+[2026-12-18 21:44:45.066] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648318613
+[21:44:45] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648318613 HTTP/1.1" 204 -
+[2026-12-18 21:44:45.087] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648318613
+[21:44:45] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648318613 HTTP/1.1" 204 -
+[2026-12-18 21:44:45.142] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648318613
+[21:44:45] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648318613 HTTP/1.1" 204 -
+[2026-12-18 21:44:45.165] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648318613
+[21:44:45] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648318613 HTTP/1.1" 204 -
+[21:44:45] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:46.012] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648319929
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648319929 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.039] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648319930
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648319930 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.111] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648319930
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648319930 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.132] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648319930
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648319930 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.191] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648319930
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648319930 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.208] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648319930
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648319930 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.292] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648319930
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648319930 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.306] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648319931
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648319931 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.370] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648319931
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648319931 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.392] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648319931
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648319931 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.440] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648319931
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648319931 HTTP/1.1" 204 -
+[2026-12-18 21:44:46.457] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648319931
+[21:44:46] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648319931 HTTP/1.1" 204 -
+[21:44:47] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:47.648] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648321631
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648321631 HTTP/1.1" 204 -
+[2026-12-18 21:44:47.666] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648321631
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648321631 HTTP/1.1" 204 -
+[2026-12-18 21:44:47.741] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648321632
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648321632 HTTP/1.1" 204 -
+[2026-12-18 21:44:47.762] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648321632
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648321632 HTTP/1.1" 204 -
+[2026-12-18 21:44:47.811] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648321632
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648321632 HTTP/1.1" 204 -
+[2026-12-18 21:44:47.838] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648321632
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648321632 HTTP/1.1" 204 -
+[2026-12-18 21:44:47.968] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648321632
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648321632 HTTP/1.1" 204 -
+[2026-12-18 21:44:47.997] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648321633
+[21:44:47] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648321633 HTTP/1.1" 204 -
+[2026-12-18 21:44:48.051] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648321633
+[21:44:48] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648321633 HTTP/1.1" 204 -
+[2026-12-18 21:44:48.065] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648321633
+[21:44:48] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648321633 HTTP/1.1" 204 -
+[2026-12-18 21:44:48.130] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648321633
+[21:44:48] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648321633 HTTP/1.1" 204 -
+[2026-12-18 21:44:48.148] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648321633
+[21:44:48] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648321633 HTTP/1.1" 204 -
+[21:44:48] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:49.084] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648323049
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648323049 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.118] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648323049
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648323049 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.178] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648323050
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648323050 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.196] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648323050
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648323050 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.257] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648323050
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648323050 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.278] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648323050
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648323050 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.339] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648323050
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648323050 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.362] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648323050
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648323050 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.451] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648323051
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648323051 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.479] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648323051
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648323051 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.544] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648323051
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648323051 HTTP/1.1" 204 -
+[2026-12-18 21:44:49.563] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648323051
+[21:44:49] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648323051 HTTP/1.1" 204 -
+[21:44:50] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:50.390] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648324367
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648324367 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.423] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648324368
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648324368 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.481] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648324368
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648324368 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.505] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648324368
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648324368 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.552] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648324368
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648324368 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.578] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648324368
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648324368 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.650] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648324368
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648324368 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.671] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648324369
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648324369 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.736] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648324369
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648324369 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.757] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648324369
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648324369 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.828] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648324369
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648324369 HTTP/1.1" 204 -
+[2026-12-18 21:44:50.851] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648324369
+[21:44:50] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648324369 HTTP/1.1" 204 -
+[21:44:51] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:51.771] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648325752
+[21:44:51] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648325752 HTTP/1.1" 204 -
+[2026-12-18 21:44:51.807] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648325752
+[21:44:51] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648325752 HTTP/1.1" 204 -
+[2026-12-18 21:44:51.889] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648325753
+[21:44:51] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648325753 HTTP/1.1" 204 -
+[2026-12-18 21:44:51.942] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648325753
+[21:44:51] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648325753 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.079] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648325753
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648325753 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.103] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648325753
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648325753 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.156] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648325753
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648325753 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.173] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648325753
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648325753 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.221] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648325753
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648325753 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.237] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648325754
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648325754 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.291] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648325754
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648325754 HTTP/1.1" 204 -
+[2026-12-18 21:44:52.309] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648325754
+[21:44:52] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648325754 HTTP/1.1" 204 -
+[21:44:53] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:53.214] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648327187
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648327187 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.234] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648327187
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648327187 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.298] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648327187
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648327187 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.312] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648327187
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648327187 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.369] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648327188
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648327188 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.382] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648327188
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648327188 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.437] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648327188
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648327188 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.468] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648327188
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648327188 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.512] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648327188
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648327188 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.531] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648327188
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648327188 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.586] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648327188
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648327188 HTTP/1.1" 204 -
+[2026-12-18 21:44:53.598] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648327189
+[21:44:53] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648327189 HTTP/1.1" 204 -
+[21:44:54] 192.168.2.197 "GET /f7 HTTP/1.1" 200 -
+[2026-12-18 21:44:54.737] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=false: 1797648328705
+[21:44:54] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dfalse?d=1797648328705 HTTP/1.1" 204 -
+[2026-12-18 21:44:54.769] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648328705
+[21:44:54] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648328705 HTTP/1.1" 204 -
+[2026-12-18 21:44:54.848] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648328705
+[21:44:54] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648328705 HTTP/1.1" 204 -
+[2026-12-18 21:44:54.880] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648328705
+[21:44:54] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648328705 HTTP/1.1" 204 -
+[2026-12-18 21:44:54.952] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648328705
+[21:44:54] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648328705 HTTP/1.1" 204 -
+[2026-12-18 21:44:54.977] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648328705
+[21:44:54] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648328705 HTTP/1.1" 204 -
+[2026-12-18 21:44:55.042] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648328706
+[21:44:55] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648328706 HTTP/1.1" 204 -
+[2026-12-18 21:44:55.071] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648328706
+[21:44:55] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648328706 HTTP/1.1" 204 -
+[2026-12-18 21:44:55.140] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648328706
+[21:44:55] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648328706 HTTP/1.1" 204 -
+[2026-12-18 21:44:55.155] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648328706
+[21:44:55] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648328706 HTTP/1.1" 204 -
+[2026-12-18 21:44:55.216] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648328706
+[21:44:55] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648328706 HTTP/1.1" 204 -
+[2026-12-18 21:44:55.233] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648328706
+[21:44:55] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648328706 HTTP/1.1" 204 -
+[21:44:55] 192.168.2.197 "GET /document/en/ps5/ HTTP/1.1" 200 -
+[21:44:56] 192.168.2.197 "GET /document/en/ps5/ HTTP/1.1" 200 -
+[21:44:59] 192.168.2.197 "GET /f7?full=1 HTTP/1.1" 200 -
+[2026-12-18 21:44:59.284] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=true: 1797648333243
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dtrue?d=1797648333243 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.313] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648333243
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648333243 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.371] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.394] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.446] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.463] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.516] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.537] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.587] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.603] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.672] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648333244
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648333244 HTTP/1.1" 204 -
+[2026-12-18 21:44:59.696] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648333245
+[21:44:59] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648333245 HTTP/1.1" 204 -
+[21:45:00] 192.168.2.197 "GET /f7?full=1 HTTP/1.1" 200 -
+[2026-12-18 21:45:00.984] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=true: 1797648334945
+[21:45:00] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dtrue?d=1797648334945 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.017] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648334945
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648334945 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.075] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648334945
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648334945 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.096] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648334945
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648334945 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.163] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648334945
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648334945 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.179] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648334945
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648334945 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.251] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648334945
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648334945 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.266] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648334946
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648334946 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.326] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648334946
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648334946 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.342] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648334946
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648334946 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.396] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648334946
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648334946 HTTP/1.1" 204 -
+[2026-12-18 21:45:01.413] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648334946
+[21:45:01] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648334946 HTTP/1.1" 204 -
+[21:45:02] 192.168.2.197 "GET /f7?full=1 HTTP/1.1" 200 -
+[2026-12-18 21:45:02.514] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=true: 1797648336479
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dtrue?d=1797648336479 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.539] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648336479
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648336479 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.604] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.619] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.680] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.707] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.755] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.772] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.832] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.847] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.904] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648336480
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648336480 HTTP/1.1" 204 -
+[2026-12-18 21:45:02.923] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648336481
+[21:45:02] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648336481 HTTP/1.1" 204 -
+[21:45:03] 192.168.2.197 "GET /f7?full=1 HTTP/1.1" 200 -
+[2026-12-18 21:45:03.848] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=true: 1797648337814
+[21:45:03] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dtrue?d=1797648337814 HTTP/1.1" 204 -
+[2026-12-18 21:45:03.899] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648337814
+[21:45:03] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648337814 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.040] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.057] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.127] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.162] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.238] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.261] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.346] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.361] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.435] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648337815
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648337815 HTTP/1.1" 204 -
+[2026-12-18 21:45:04.457] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648337816
+[21:45:04] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648337816 HTTP/1.1" 204 -
+[21:45:05] 192.168.2.197 "GET /f7?full=1 HTTP/1.1" 200 -
+[2026-12-18 21:45:05.328] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=true: 1797648339299
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dtrue?d=1797648339299 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.376] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648339299
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648339299 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.443] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648339299
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648339299 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.459] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648339299
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648339299 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.523] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648339299
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648339299 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.540] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648339299
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648339299 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.588] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648339300
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648339300 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.605] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648339300
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648339300 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.665] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648339300
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648339300 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.691] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648339300
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648339300 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.741] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648339300
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648339300 HTTP/1.1" 204 -
+[2026-12-18 21:45:05.756] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648339301
+[21:45:05] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648339301 HTTP/1.1" 204 -
+[21:45:06] 192.168.2.197 "GET /f7?full=1 HTTP/1.1" 200 -
+[2026-12-18 21:45:06.764] BEACON 192.168.2.197: F7-F7-START-Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 canvas_risky=false full=true: 1797648340733
+[21:45:06] 192.168.2.197 "GET /beacon/F7-F7-START-Mozilla%2F5.0%20(PlayStation%3B%20PlayStation%205%2F14.23)%20AppleWebKit%2F605.1.15%20(KHTML%2C%20like%20Gecko)%20Version%2F17.0%20Safari%2F605.1.15%20canvas_risky%3Dfalse%20full%3Dtrue?d=1797648340733 HTTP/1.1" 204 -
+[2026-12-18 21:45:06.791] BEACON 192.168.2.197: F7-F7-A-START-enumerate bmr: 1797648340734
+[21:45:06] 192.168.2.197 "GET /beacon/F7-F7-A-START-enumerate%20bmr?d=1797648340734 HTTP/1.1" 204 -
+[2026-12-18 21:45:06.887] BEACON 192.168.2.197: F7-F7-A-OBJS-inner=object bmr=object: 1797648340734
+[21:45:06] 192.168.2.197 "GET /beacon/F7-F7-A-OBJS-inner%3Dobject%20bmr%3Dobject?d=1797648340734 HTTP/1.1" 204 -
+[2026-12-18 21:45:06.905] BEACON 192.168.2.197: F7-F7-A-PROPS-canvas:object, transferFromImageBitmap:function: 1797648340734
+[21:45:06] 192.168.2.197 "GET /beacon/F7-F7-A-PROPS-canvas%3Aobject%2C%20transferFromImageBitmap%3Afunction?d=1797648340734 HTTP/1.1" 204 -
+[2026-12-18 21:45:06.954] BEACON 192.168.2.197: F7-F7-A-PROTO-constructor, canvas, transferFromImageBitmap: 1797648340734
+[21:45:06] 192.168.2.197 "GET /beacon/F7-F7-A-PROTO-constructor%2C%20canvas%2C%20transferFromImageBitmap?d=1797648340734 HTTP/1.1" 204 -
+[2026-12-18 21:45:06.982] BEACON 192.168.2.197: F7-F7-A-CANVAS-skipped (default; use ?canvas=1 — old-FW/new-FW SEGV channel): 1797648340734
+[21:45:06] 192.168.2.197 "GET /beacon/F7-F7-A-CANVAS-skipped%20(default%3B%20use%20%3Fcanvas%3D1%20%E2%80%94%20old-FW%2Fnew-FW%20SEGV%20channel)?d=1797648340734 HTTP/1.1" 204 -
+[2026-12-18 21:45:07.045] BEACON 192.168.2.197: F7-F7-A-DONE-survived: 1797648340734
+[21:45:07] 192.168.2.197 "GET /beacon/F7-F7-A-DONE-survived?d=1797648340734 HTTP/1.1" 204 -
+[2026-12-18 21:45:07.105] BEACON 192.168.2.197: F7-F7-D-START-re-getContext: 1797648340735
+[21:45:07] 192.168.2.197 "GET /beacon/F7-F7-D-START-re-getContext?d=1797648340735 HTTP/1.1" 204 -
+[2026-12-18 21:45:07.202] BEACON 192.168.2.197: F7-F7-D-2D-getContext(2d) returned null same_as_inner=false: 1797648340735
+[21:45:07] 192.168.2.197 "GET /beacon/F7-F7-D-2D-getContext(2d)%20returned%20null%20same_as_inner%3Dfalse?d=1797648340735 HTTP/1.1" 204 -
+[2026-12-18 21:45:07.232] BEACON 192.168.2.197: F7-F7-D-BMR-getContext(bmr) returned object same_as_orig=true: 1797648340735
+[21:45:07] 192.168.2.197 "GET /beacon/F7-F7-D-BMR-getContext(bmr)%20returned%20object%20same_as_orig%3Dtrue?d=1797648340735 HTTP/1.1" 204 -
+[2026-12-18 21:45:07.289] BEACON 192.168.2.197: F7-F7-D-WEBGL-getContext(webgl) returned null: 1797648340735
+[21:45:07] 192.168.2.197 "GET /beacon/F7-F7-D-WEBGL-getContext(webgl)%20returned%20null?d=1797648340735 HTTP/1.1" 204 -
+[2026-12-18 21:45:07.312] BEACON 192.168.2.197: F7-F7-F-START-drawImage cross-canvas: 1797648340735
+[21:45:07] 192.168.2.197 "GET /beacon/F7-F7-F-START-drawImage%20cross-canvas?d=1797648340735 HTTP/1.1" 204 -
+[21:45:07] 192.168.2.197 "GET /document/en/ps5/ HTTP/1.1" 200 -
+[21:45:08] 192.168.2.197 "GET /document/en/ps5/ HTTP/1.1" 200 -

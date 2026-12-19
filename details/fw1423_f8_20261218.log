@@ -1,0 +1,10 @@
+f8 run 2026-12-18 21:47 (serve.py capture-cab290a8) — 13 boots, all identical:
+START -> P0-START -> P0-PRE -> SILENCE (native SEGV in readFields, pre-spray).
+Browser auto-reloaded ~1.5s per death. P1-P6 never reached.
+VERDICT: reading the dangling context's fields BEFORE same-type reclaim =
+SEGV 13/13. Freed block's internal pointers (state stack/canvas ref) are
+dangling at trigger time; getters that dereference them fault. The same-type
+spray "repairs" the object by re-initializing those pointers — the pre-spray
+free-list baseline read is unreachable. f8 P0 hypothesis dead; P1-P5
+intermediate-reclaim reads would face the same deref gauntlet unless the
+candidate object supplies valid pointers at those offsets.

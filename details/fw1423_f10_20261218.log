@@ -1,0 +1,13 @@
+f10 run 2026-12-18 21:56-21:57 (serve.py capture-71481be7) — 4 boots, ALL COMPLETE (DONE x4), 0 crashes.
+Every arm x every boot: groom=0 ptrs=0 oddPixels=0.
+- CTL (valid APNG): LOADED 4x4; F-SCAN/C-SCAN clean — control baseline holds.
+- A1a trunc-idat: LOADED 4x4 (decoder TOLERANT — no reject); scans clean.
+- A1b bad-crc-noiend: LOADED 4x4; scans clean.
+- A1c dim-mismatch: LOADED 4x4; scans clean.
+- A2 combo: ALIAS spray[7] (deterministic 4/4); ALIASPX/INNERPX scans clean;
+  FIELDS {"lw":9001.5,"ml":10,"ga":1} — sentinel exact, no pointer reinterpretation.
+VERDICT per PASTAWITHPESTO_CROSSREF pre-registered criterion:
+leak-in-neither => V674 APNG-overread claim JOINS THE DEAD LIST at the
+tested malformation classes (trunc-IDAT / bad-CRC+no-IEND / fcTL-dim /
+combo-on-aliased-canvas), 14.23, 4/4 boots, with groom-pattern detector
+and valid-APNG control both behaving as required.

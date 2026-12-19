@@ -1,0 +1,131 @@
+[21:10:40] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:10:40] LOG MAINJS-LOADED
+[21:10:40] MAINJS loaded
+[21:10:40] LOG JS-ERR SyntaxError: Unexpected identifier 'dumps' @https://manuals.playstation.net/document/en/ps5/src/firmware/offsets/14.23.js?v=1797646274384:11
+[21:10:40] JSERR SyntaxError: Unexpected identifier 'dumps'|https://manuals.playstation.net/document/en/ps5/src/firmware/offsets/14.23.js?v=1797646274384:11
+[21:10:48] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:10:48] LOG MAINJS-LOADED
+[21:10:48] MAINJS loaded
+[21:10:48] LOG JS-ERR SyntaxError: Unexpected identifier 'dumps' @https://manuals.playstation.net/document/en/ps5/src/firmware/offsets/14.23.js?v=1797646282358:11
+[21:10:48] JSERR SyntaxError: Unexpected identifier 'dumps'|https://manuals.playstation.net/document/en/ps5/src/firmware/offsets/14.23.js?v=1797646282358:11
+[21:11:33] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:11:33] LOG MAINJS-LOADED
+[21:11:33] MAINJS loaded
+[21:11:34] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=800|faceSpray=300|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010011a
+[21:11:34] SETUP independentContexts=800|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:11:34] LOAD_ENTER arm=trigger
+[21:11:34] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=300|strings=800|copies=800|stages=0
+[21:11:34] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:11:34] RESOLVE faces=2
+[21:11:34] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:11:34] LOG [+] trigger armed
+[21:11:37] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:11:38] LOG MAINJS-LOADED
+[21:11:38] MAINJS loaded
+[21:11:38] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=800|faceSpray=300|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010032c
+[21:11:38] SETUP independentContexts=800|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:11:38] LOAD_ENTER arm=trigger
+[21:11:38] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=300|strings=800|copies=800|stages=0
+[21:11:38] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:11:38] RESOLVE faces=2
+[21:11:38] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:11:38] LOG [+] trigger armed
+[21:11:39] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:11:39] LOG MAINJS-LOADED
+[21:11:39] MAINJS loaded
+[21:11:40] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=800|faceSpray=300|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010015c
+[21:11:40] SETUP independentContexts=800|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:11:40] LOAD_ENTER arm=trigger
+[21:11:40] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=300|strings=800|copies=800|stages=0
+[21:11:40] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:11:40] RESOLVE faces=2
+[21:11:40] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:11:40] LOG [+] trigger armed
+[21:12:58] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:12:58] LOG MAINJS-LOADED
+[21:12:58] MAINJS loaded
+[21:12:59] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:12:59] LOG [+] trigger armed
+[21:12:59] LOAD_ENTER arm=trigger
+[21:12:59] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:12:59] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:12:59] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010082a
+[21:12:59] RESOLVE faces=2
+[21:12:59] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:04] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:13:04] LOG MAINJS-LOADED
+[21:13:04] MAINJS loaded
+[21:13:05] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:13:05] LOG [+] trigger armed
+[21:13:05] LOAD_ENTER arm=trigger
+[21:13:05] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:13:05] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:05] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010050e
+[21:13:05] RESOLVE faces=2
+[21:13:06] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:06] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:13:06] LOG MAINJS-LOADED
+[21:13:06] MAINJS loaded
+[21:13:07] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x00100580
+[21:13:07] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:13:07] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:07] LOG [+] trigger armed
+[21:13:07] RESOLVE faces=2
+[21:13:07] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:07] LOAD_ENTER arm=trigger
+[21:13:07] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:13:08] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:13:08] LOG MAINJS-LOADED
+[21:13:08] MAINJS loaded
+[21:13:09] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:13:09] LOG [+] trigger armed
+[21:13:09] LOAD_ENTER arm=trigger
+[21:13:09] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:13:09] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:09] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010066c
+[21:13:09] RESOLVE faces=2
+[21:13:09] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:09] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:13:09] LOG MAINJS-LOADED
+[21:13:09] MAINJS loaded
+[21:13:10] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:13:10] LOG [+] trigger armed
+[21:13:10] LOAD_ENTER arm=trigger
+[21:13:10] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:13:10] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:10] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010004a
+[21:13:10] RESOLVE faces=2
+[21:13:10] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:11] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:13:11] LOG MAINJS-LOADED
+[21:13:11] MAINJS loaded
+[21:13:11] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x00100b4c
+[21:13:11] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:13:11] LOAD_ENTER arm=trigger
+[21:13:11] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:13:12] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:12] RESOLVE faces=2
+[21:13:12] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:12] LOG [+] trigger armed
+[21:13:12] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:13:12] LOG MAINJS-LOADED
+[21:13:12] MAINJS loaded
+[21:13:13] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:13:13] LOG [+] trigger armed
+[21:13:13] LOAD_ENTER arm=trigger
+[21:13:13] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:13:13] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:13] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x0010051e
+[21:13:13] RESOLVE faces=2
+[21:13:13] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:15] LOG IDX-LOADED https://manuals.playstation.net/document/en/ps5/
+[21:13:15] LOG MAINJS-LOADED
+[21:13:15] MAINJS loaded
+[21:13:16] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[21:13:16] LOG [+] trigger armed
+[21:13:16] RESOLVE faces=2
+[21:13:16] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1523|earlyDashIdx=1527|stageBiasCells=11|keyNonce=0x00100c14
+[21:13:16] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:16] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[21:13:16] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[21:13:16] LOAD_ENTER arm=trigger
